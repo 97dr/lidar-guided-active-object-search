@@ -1,0 +1,2 @@
+{"states": [], "outcome": "invalid", "pose": [-0.0999999999999999, -3.6260416691044543e-31, 0.0], "likelihood_nonzero": 0, "outside": 0.15}
+{"states": ["detected", "detected", "detected", "detected", "detected", "detected", "detected", "detected"], "outcome": "confirmed", "pose": [-4.193096443457679, 1.9793206226240376, 1.6119965840469588], "likelihood_nonzero": 59, "outside": 0.12334663767084864}

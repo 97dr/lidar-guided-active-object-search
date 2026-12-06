@@ -1,0 +1,2 @@
+case,state,reason,measured_linear_mps,measured_angular_radps
+timeout,failed,Navigation timeout,0.0004975464180365097,-7.731910350068053e-13

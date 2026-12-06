@@ -1,0 +1,154 @@
+{
+  "groups": {
+    "static": {
+      "trials": 1,
+      "successes": 0,
+      "wilson95": [
+        0.0,
+        0.7934506882081973
+      ],
+      "terminations": {
+        "viewpoint_budget": 1
+      },
+      "all_runs": {
+        "elapsed_sim_s": {
+          "n": 1,
+          "median": 21.848
+        },
+        "actual_travel_m": {
+          "n": 1,
+          "median": 2.7980936221351373
+        },
+        "median_decision_ms": {
+          "n": 1,
+          "median": 52.22232800224447
+        },
+        "real_time_factor": {
+          "n": 1,
+          "median": 0.9584649319549302
+        },
+        "peak_rss_kib": {
+          "n": 1,
+          "median": 212668
+        },
+        "wall_runtime_s": {
+          "n": 1,
+          "median": 29.139265038000303
+        }
+      },
+      "successful_only": {
+        "elapsed_sim_s": {
+          "n": 0,
+          "median": null
+        },
+        "actual_travel_m": {
+          "n": 0,
+          "median": null
+        },
+        "median_decision_ms": {
+          "n": 0,
+          "median": null
+        },
+        "real_time_factor": {
+          "n": 0,
+          "median": null
+        },
+        "peak_rss_kib": {
+          "n": 0,
+          "median": null
+        },
+        "wall_runtime_s": {
+          "n": 0,
+          "median": null
+        }
+      }
+    },
+    "live": {
+      "trials": 1,
+      "successes": 0,
+      "wilson95": [
+        0.0,
+        0.7934506882081973
+      ],
+      "terminations": {
+        "no_reachable_view": 1
+      },
+      "all_runs": {
+        "elapsed_sim_s": {
+          "n": 1,
+          "median": 21.406
+        },
+        "actual_travel_m": {
+          "n": 1,
+          "median": 2.7966440766190086
+        },
+        "median_decision_ms": {
+          "n": 1,
+          "median": 126.90888500219444
+        },
+        "real_time_factor": {
+          "n": 1,
+          "median": 0.9675837229443757
+        },
+        "peak_rss_kib": {
+          "n": 1,
+          "median": 213608
+        },
+        "wall_runtime_s": {
+          "n": 1,
+          "median": 27.717556788000365
+        }
+      },
+      "successful_only": {
+        "elapsed_sim_s": {
+          "n": 0,
+          "median": null
+        },
+        "actual_travel_m": {
+          "n": 0,
+          "median": null
+        },
+        "median_decision_ms": {
+          "n": 0,
+          "median": null
+        },
+        "real_time_factor": {
+          "n": 0,
+          "median": null
+        },
+        "peak_rss_kib": {
+          "n": 0,
+          "median": null
+        },
+        "wall_runtime_s": {
+          "n": 0,
+          "median": null
+        }
+      }
+    }
+  },
+  "pairs": {
+    "l0-0": {
+      "static": {
+        "success": false,
+        "elapsed_sim_s": 21.848,
+        "actual_travel_m": 2.7980936221351373,
+        "termination": "viewpoint_budget"
+      },
+      "live": {
+        "success": false,
+        "elapsed_sim_s": 21.406,
+        "actual_travel_m": 2.7966440766190086,
+        "termination": "no_reachable_view"
+      }
+    }
+  },
+  "paired_success": {
+    "static versus live": {
+      "pairs": 1,
+      "left_only": 0,
+      "right_only": 0
+    }
+  },
+  "incomplete": 0
+}

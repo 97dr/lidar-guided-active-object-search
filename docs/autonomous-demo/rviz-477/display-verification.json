@@ -1,0 +1,14 @@
+{
+  "rviz_subscriptions": [
+    "original_path",
+    "updated_path",
+    "replan_history"
+  ],
+  "original_points": 44,
+  "latest_points": 4,
+  "history_ids": [],
+  "valid_replan_ids": [
+    2
+  ],
+  "latest_matches_plan": true
+}

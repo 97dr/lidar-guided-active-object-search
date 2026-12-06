@@ -1,0 +1,2004 @@
+{
+  "protocol": "b14-release-heldout-300s",
+  "original_sha256": "8130eb2bb838f25315b87584dd29abf2be06cfade2722a8abf22745ee3b7978b",
+  "config": {
+    "environment": "b14",
+    "start": "default",
+    "max_views": 48,
+    "sim_seconds": 300.0,
+    "max_seconds": 540.0,
+    "goal_timeout": 125.0,
+    "travel_weight": 0.0008,
+    "turn_equivalent": 0.2,
+    "outside_prior": 0.15,
+    "detection_peak": 0.82,
+    "detection_full_range": 0.85,
+    "detection_max_range": 2.4,
+    "detection_min_pixels": 2.0,
+    "detection_full_pixels": 12.0,
+    "observe": true,
+    "blocked_door": false,
+    "fixed_coverage": true,
+    "update_belief": true,
+    "live_constraints": true,
+    "live_navigation": true,
+    "adaptive_replan": true,
+    "recover_live": true,
+    "opportunistic_detection": true,
+    "contact_audit": true,
+    "autostart": true,
+    "gui": false,
+    "rviz": false
+  },
+  "evaluator_wall_limit": 590.0,
+  "workers": 4,
+  "domain_base": 100,
+  "runner_sha256": "bdabdea6a9d0cbbebe03a386703d179e5c763260a5eb3752372c0fe705470881",
+  "source_sha256": {
+    "src/active_lidar_search/active_lidar_search/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/active_lidar_search/active_lidar_search/dashboard.py": "014e5c232dd35b79730bf0ac1c4df90fe81299652f778dcea9b8fa959c3d8db1",
+    "src/active_lidar_search/active_lidar_search/node.py": "565a81dc3f2f7913e63ffb4820290301261c6861f8ae47488da8e22777a2be9d",
+    "src/active_lidar_search/active_lidar_search/presentation.py": "b25a1efd89ef37efadec857285709a8a74ebdd2c79e081cc384132fcbd853e94",
+    "src/active_lidar_search/active_lidar_search/presentation_scene.py": "eedb69ec8979d8f2c8373641cccf8d75749a750fadfb3e71af0a5038e44e0c6f",
+    "src/active_lidar_search/active_lidar_search/scenario.py": "bb0d0a69324ac8dc54c25f3364e925c558bf76f523554b90d0fbe6040be50c6c",
+    "src/active_lidar_search/active_lidar_search/search.py": "c91ce5ad2b50ee3249da750f02b3ba3ab61cde90f7f5ceaffa51aced5a3ce7c5",
+    "src/active_lidar_search/config/presentation.config": "43f23746ceaa517e8ebfad010fc3874c4cadd9a7c83d4fd03b6ad453c9ff6457",
+    "src/active_lidar_search/config/presentation.rviz": "457d0b6aa980b915cb6de991eff1612351bca29b0ce8474c5221fb57575be478",
+    "src/active_lidar_search/config/search.rviz": "3712022fdcf7d9602e973a0e7fbcd4c4b3a260a65df74ac056ffaf07886a130d",
+    "src/active_lidar_search/launch/search.launch.py": "c5fe3107303ef54ea680526cf41b923b080430e89c600be86d65b8ca8fa4fa7d",
+    "src/active_lidar_search/package.xml": "22f29553953714647ceb04b5c01b6f65b8a36a9e20c140d994f58c5d3f717797",
+    "src/active_lidar_search/resource/active_lidar_search": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/active_lidar_search/setup.cfg": "e0cf6ce06315e5d0dc5b8fc185739c45a3b27b5fe10f53a7f71b94f3c73ee216",
+    "src/active_lidar_search/setup.py": "8ac18883de1b3bd3e31e52e9f41d5a8085bd59481168ec70b579fb5f3db20f88",
+    "src/active_lidar_search/test/evaluate_clearance.py": "cdd0d831ad32a173083bdac046909bc3b58fded48c8b7d742d3e5e0a68c8ab2f",
+    "src/active_lidar_search/test/test_search.py": "a2ed7fd2d217c68d56171c87ccb4d2b3c17d05b134ff626cda5ee17b19027cbd",
+    "src/perception_sim/CMakeLists.txt": "fa81e801baed1dd52fbe8174c4f65620f3b2eefa1ae38b6031a7872722c75c2e",
+    "src/perception_sim/config/arena.rviz": "ada4632c78ce24efaef71a6e76b6703f36d564f9bdd8b4576f7d59d56f173f4c",
+    "src/perception_sim/config/bridge.yaml": "c2653891d1273a68eb46b4ef36131042840275440af59bc7340fbc4965fe6184",
+    "src/perception_sim/config/enhanced_residential.config": "69b2ffbcf4428edbb3240e578c778014f51440813fbaf4fe0224274121338825",
+    "src/perception_sim/config/enhanced_residential.rviz": "70bb16fb6207c102ee3bb00a0577330c66ad3f1085b7b053eaf8d5d722e858e7",
+    "src/perception_sim/config/multiroom14_residential.config": "e9058b69ffdbfaf3742ddf97201eff4a0ae887ffdf8e270de370b53d5bed728b",
+    "src/perception_sim/config/multiroom14_residential.rviz": "dc03e972c8758abce409d3fe65615a6c50862d864f224b175232d084db51dbca",
+    "src/perception_sim/config/multiroom_residential.config": "18d30fb4f30e7a5a36c17cdb20ebf94254cb57c3c24fcc69855bf5f0b3b50e3b",
+    "src/perception_sim/config/multiroom_residential.rviz": "f9b8f71ee080a2bff1992c9fcb165a8f839cfc4ca1b57a8167a199c295466e47",
+    "src/perception_sim/config/residential.config": "0bd524dc3b0240187a1e9b61a84664170da3d19b729bd8b7f08dcd3ebbd27796",
+    "src/perception_sim/config/residential.rviz": "03ce1762c0aa4dfca13f433ba982cf5f3fdd1516d1878a9263f9d42b03699ccc",
+    "src/perception_sim/config/residential_active_search.rviz": "7f31766044ba4bce41451be8f0f4701053d29bdcdf22c83519810af8e279c57d",
+    "src/perception_sim/config/residential_demo.rviz": "e21c075824065fb25df0e1ae7842662fd1db544f73507fe40a726ab6a0b405ac",
+    "src/perception_sim/config/residential_navigation.rviz": "29e1ace425c948e3a41269fadd32bd5a07a3dbd9077e9546b22f7889f09a5220",
+    "src/perception_sim/config/residential_observation.rviz": "9a0b4908afd33930236db1f7a52d76d48c5b9a65ecaa17146801ded782075bd6",
+    "src/perception_sim/config/rgbd_bridge.yaml": "239fa87bd315bd3958ba6d01472a434d60596c1e929c421fa61376b25dcccfac",
+    "src/perception_sim/launch/arena.launch.py": "c0acffac7a326028a3491acac4a922adf7ae8218ce9cf92bf563ba382b12d584",
+    "src/perception_sim/launch/enhanced_residential_observation.launch.py": "c778dfa3944175b41a8dbe91f6429c261540ddd895bcd37388dc775c4fbae69e",
+    "src/perception_sim/launch/multiroom_search.launch.py": "714f47bee30877f691023309e896c7c4bf877a8b874663a58a9b0042368ace3c",
+    "src/perception_sim/launch/residential.launch.py": "aa54d58693c5118cdf295aff199e24e4463ffa4b039fcab349a1852b42316ad2",
+    "src/perception_sim/launch/residential_active_search.launch.py": "8029b51196622baa2e8d834bc99531bda7f19c81fe32b6033c18c0a1560a281e",
+    "src/perception_sim/launch/residential_navigation.launch.py": "011ff9a4e84d20b4292a18c830a92835162b2a8f631c291e51cb8b1f7c905590",
+    "src/perception_sim/launch/residential_observation.launch.py": "670bed51e8bb1279386873146944b1fc667804648ef4df764fc35e58bbbb2daf",
+    "src/perception_sim/maps/enhanced_lidar_slice.pgm": "e12fe3bafd9858a69473f5fe5e7566e33edd06fea6ae5d75dd168d6d393e026a",
+    "src/perception_sim/maps/enhanced_lidar_slice.yaml": "2cacbd8178c992e73f152f505c7cb88d576cc9e3fa3d2acd673b566d6e6aabf6",
+    "src/perception_sim/maps/enhanced_residential.pgm": "d8d13a642454fbfff16a8406ce16998a606e1ca4c01f99ef13d3bf580eb48afb",
+    "src/perception_sim/maps/enhanced_residential.yaml": "5fb4f0a8a71c7fe83fda36a588d563a8650256a983472dd020c07eade4eece56",
+    "src/perception_sim/maps/multiroom14_collision.pgm": "244379ce9d4d5cb15a02a50af391a8155dd2bdb090999fd2b112062d3650247e",
+    "src/perception_sim/maps/multiroom14_collision.yaml": "91eb5bc7eb5a5ed597243e116f8060c08cf50a6105431e6abcfd0a690a85d1ff",
+    "src/perception_sim/maps/multiroom14_lidar_slice.pgm": "a95eb3b69dd6d2c1cbfe514182880d407f6919c930d61f03b998728f4fb956d5",
+    "src/perception_sim/maps/multiroom14_lidar_slice.yaml": "343944c76546a6b4b4677a8fe0d8f9e7f29ef3fc147b8371aa3236938d48fb48",
+    "src/perception_sim/maps/multiroom_collision.pgm": "b29c76b2008c948475564972c7c63ae8d7f61356bd3fb0cf721cf8ba49a52670",
+    "src/perception_sim/maps/multiroom_collision.yaml": "b001057fc64663709ab608935ad0f9a1a0ccf0b9791357ecab46ee1ab1a565b1",
+    "src/perception_sim/maps/multiroom_lidar_slice.pgm": "bee8c209ece4b620fe252df68e2ef37e7e46ccc0ed540fe22356ae4b067a7b21",
+    "src/perception_sim/maps/multiroom_lidar_slice.yaml": "f0f77a55371e4be5febe0ebc31acd30f8c05c606a782243f048e2297e458e148",
+    "src/perception_sim/models/apartment_assets/LICENSE-AWS.txt": "ddf9b5d9dd2fded18653e0ca4c5934008d4faea1161d754493b54a23c25eac14",
+    "src/perception_sim/models/apartment_assets/SOURCES.md": "68dbf41f62025ea779c9737e78eee476953b48394ce82c418ae58a728ed03e81",
+    "src/perception_sim/models/apartment_assets/breakfast_bar/materials/textures/aws_ReadingDesk_01.png": "fc720fe6a63ab4483e668e986e80bc095429ea497bfc3a6ca96b121e52f0dfb2",
+    "src/perception_sim/models/apartment_assets/breakfast_bar/meshes/aws_ReadingDesk_01_visual.DAE": "8ac89e83e82411e847f36068b4ff4fbf8890644b4f4abefa19da74e77f7e1f50",
+    "src/perception_sim/models/apartment_assets/coffee_table/materials/textures/aws_BalconyTable_01.png": "55ed2ccddfcdbf665d8328eb5b3ac7d5e0837c069be5e1f756d47586a80e3464",
+    "src/perception_sim/models/apartment_assets/coffee_table/meshes/aws_BalconyTable_01_visual.DAE": "6509fac0ed02a9a86ff2ac4c8883d6c0c9afc775794089eb29e84b284ff43a03",
+    "src/perception_sim/models/apartment_assets/dining_chair/materials/textures/aws_ChairA_01.png": "80369d365081b818f68adf7c4e5c514184cf6e9a8b8cfed4867ef10e5ebef168",
+    "src/perception_sim/models/apartment_assets/dining_chair/meshes/aws_ChairA_01_visual.DAE": "4ed2db86c9d9c67e3c864ff5b9b375d93153ff45a54bcfa6b7732a1ed95541f7",
+    "src/perception_sim/models/apartment_assets/dining_table/materials/textures/aws_KitchenTable_01.png": "ffbe7df9f3d93969b0f8966c424d1156b020363ea40e7b9ff89a32725463a4e5",
+    "src/perception_sim/models/apartment_assets/dining_table/meshes/aws_KitchenTable_01_visual.DAE": "55b48c21245b6d06222507fd836d8cb20ed1ce1705a8442ec5530907920d48f4",
+    "src/perception_sim/models/apartment_assets/kitchen/materials/textures/aws_KitchenCabinet_01.png": "68d0cc8e38a11adc0d9798dc4dfed92a5c45dbf342b26f7929fe57db05a46821",
+    "src/perception_sim/models/apartment_assets/kitchen/meshes/aws_KitchenCabinet_01_visual.DAE": "23462c7c14d940416e16c6b4b03eed43a54379e06662808f666bf5b2aab9035e",
+    "src/perception_sim/models/apartment_assets/oak_floor/materials/textures/aws_FloorB_01.png": "943cac901efdb091ddfb35028ceed2f4e71759ec76f699e11ba448cc1729ac92",
+    "src/perception_sim/models/apartment_assets/oak_floor/meshes/aws_FloorB_01_visual.DAE": "7918368a1d4d4426f1dfb6575b1b268a7b1d82dee909a0cb5692d11ac53207a7",
+    "src/perception_sim/models/apartment_assets/refrigerator/materials/textures/aws_Refrigerator_01.png": "b7da573291fbbd8f47872a6f700974ce68e367eed868c6e0df768d784d8bb2f8",
+    "src/perception_sim/models/apartment_assets/refrigerator/materials/textures/aws_Refrigerator_02.png": "3c57cd595659b49acbc93f43125da8f4dcd8344485c1774e63ebbd69691e6be3",
+    "src/perception_sim/models/apartment_assets/refrigerator/meshes/aws_Refrigerator_01_visual.DAE": "f371af0d328c7990961a6299ba51fc1eaf2ffbd54ab7577f2914ddfea542bcf1",
+    "src/perception_sim/models/apartment_assets/rug/materials/textures/aws_Carpet_01.png": "277623f80de9e81bf853dff5fdc404e475d4316d03a82858dd8b682eb5043451",
+    "src/perception_sim/models/apartment_assets/rug/meshes/aws_Carpet_01_visual.DAE": "266ca5a023c23f7e4d9377853ab2f9f44753d3adf7edf584b3a2a8ef9ab45a1f",
+    "src/perception_sim/models/apartment_assets/sofa/materials/textures/aws_Sofa_01.png": "6b58288bc4e42d58573f28cecb89215d3e561489660e07961b5a75795714a236",
+    "src/perception_sim/models/apartment_assets/sofa/meshes/aws_Sofa_01_visual.DAE": "7bee9ad50a4fbc3de8fa5640c5ee39fa66a440a9d1b81fabd8bd6b2660c7e8d8",
+    "src/perception_sim/models/apartment_assets/television/materials/textures/aws_TV_01.png": "4aefc84a2cdab461269c5265308c2e224578e971cdeeb4c79e66af300b7c0efb",
+    "src/perception_sim/models/apartment_assets/television/meshes/aws_TV_01_visual.DAE": "1373e889e7eef6ac51ae63d6ee0ffb35f0498f32277054f5981f57ab449e5d39",
+    "src/perception_sim/models/apartment_assets/tv_stand/materials/textures/aws_TVCabinet_01.png": "fc720fe6a63ab4483e668e986e80bc095429ea497bfc3a6ca96b121e52f0dfb2",
+    "src/perception_sim/models/apartment_assets/tv_stand/meshes/aws_TVCabinet_01_visual.DAE": "4c11cae0328bf466bd08e832807542a348171f65f33b8fdf18aaa13e2f0d3e2d",
+    "src/perception_sim/models/television_remote/model.sdf": "37574a56dafed3aecc16c2b7b8544241c667e773a271aeafc0818d56c4dee0a8",
+    "src/perception_sim/package.xml": "c75418d187ed91fcd67f198e52706851bf847c08efd7ee46f07945a54d86ea6c",
+    "src/perception_sim/perception_sim/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/perception_sim/perception_sim/demo_dashboard.py": "1b75854a761294a9ab6137e094953dc9b95b0388ca449bc202d30d8b170f0f8f",
+    "src/perception_sim/perception_sim/multiroom_scenarios.py": "756cf27888076c8cf0898b7d0d286b6b63fba8214b232d91cadc5d03aad8367f",
+    "src/perception_sim/perception_sim/navigation.py": "e7b56d646c149c4c30e9ae26b1479efc91886a50ee77a3716d7ddfeb0a978538",
+    "src/perception_sim/perception_sim/randomized_apartment.py": "7d31cf030cf97004a63a971be07cd6cc743da636ed93316bfbdb3fa558c9a5bb",
+    "src/perception_sim/perception_sim/residential_target.py": "2d8a2160dd0db83bcad65989f15414e041c47cb1a8a2a798c252b3590fdd1a81",
+    "src/perception_sim/perception_sim/scan_localization.py": "a520fd2497f3a177624f5ed352bd3836dd8ee8c34714948596e5f87f9affee49",
+    "src/perception_sim/perception_sim/search_geometry.py": "557b0a16dd1030622babf62fc443474bf8a36dc1fb28cd42411f32eb0237c755",
+    "src/perception_sim/perception_sim/search_visualization.py": "2cfcd021e19414c62eeaea7da5178a80f1de9feaa69cd031cdf924787e13ba71",
+    "src/perception_sim/perception_sim/target_detection.py": "a5bb96986aabf01fbc9ecb34bbb0439afee4eb2368ac834b62f238b17d78a44a",
+    "src/perception_sim/perception_sim/viewpoint_search.py": "1ab1d3b8395bc62e063147a28dd87c05f651910799037b410e88337e90f2ea15",
+    "src/perception_sim/scripts/check_sim.py": "1b754695005bee4431760f552955048adba2087d8fa26edee63b6395f53238ce",
+    "src/perception_sim/scripts/residential_active_search": "7dfa1529d23589b01c6a722f875833f59d61e73b4284ea061dfdd96343c28b5b",
+    "src/perception_sim/scripts/residential_navigator": "f166e90a6ee1f510ca931628e8715819725304728f54ff3ede4076a43e78a9fb",
+    "src/perception_sim/scripts/target_observer": "b96284bcea574599d3b6e2d4c3d8b2540adf8475d0d3cf33050425e7dc4e3763",
+    "src/perception_sim/test/adaptive_capture.py": "1da843029215f91b5f1661c2711d48fb01f36a552b7b30a0434a6e8d60cf53b8",
+    "src/perception_sim/test/aggregate_phase4c.py": "0c841f5100d461c255805dbd8ff84abcd32f29ead7fa87be310f0de037a6f3ce",
+    "src/perception_sim/test/audit_enhanced_layout.py": "6b032c76c98eacb33ff0ebd48a43240f66fa5a77c0b4688d6b9581e10cea6d92",
+    "src/perception_sim/test/audit_leakage.py": "9b4d49f815c76abce957fd8002e009ea4c1d28480ccfd1ded221179b5b6fdba2",
+    "src/perception_sim/test/audit_multiroom.py": "0ad0d9bdfabd9ad09510a4fd914e7f40c61606c57ae3b58808a17e1467d1f751",
+    "src/perception_sim/test/audit_multiroom_pilot.py": "f403188bdc443c1b301535e4e1c1d41a2e6a527c8fba0eb49dcfd562fcebb56e",
+    "src/perception_sim/test/audit_phase5.py": "adb93e25c25764414bacee67b9e0fdab79832aab713e28e3e1661ced751ef9dd",
+    "src/perception_sim/test/build_environment_b.py": "eb5e59f98c91c653e2cb5b6053de7e1efd5d68bdabb708e10a3bc537b6afb9b2",
+    "src/perception_sim/test/build_multiroom14.py": "2af0583a02a21bf412a270f02c51c2b8a8085d7710c3a5e6375bcac3089b7f8e",
+    "src/perception_sim/test/check_active_search.py": "d2fb2a1a885847fddd1cdbfa5605dda1ed587e4b00260d502b4e97877bafa0dc",
+    "src/perception_sim/test/check_enhanced_sim.py": "8f27b548f7d5b415439a12f9bef1d3cd591ffa13e87906160e01c6044aa107af",
+    "src/perception_sim/test/check_navigation.py": "640fd78fd1296eb6eacd386c08d4c19311b231cff6adb3706ea24adbfed26ac9",
+    "src/perception_sim/test/check_opportunistic.py": "97a75ec31824053b7a9634d9004762e9fec440b51f307c5171f76a44f2793644",
+    "src/perception_sim/test/check_phase58_detour.py": "419d6463b06ae758f04bb339abc584c630f21c7cb70d282a30dad4ea99965802",
+    "src/perception_sim/test/check_phase5_dashboard.py": "acb1b1faa16a33e6b3272993f167da176229383effe964b9a9efc10e57c84196",
+    "src/perception_sim/test/check_plan_history.py": "a20dfbcaf3425f9013998a5ed057396592b7673c7a5872294f7619825d6d0e18",
+    "src/perception_sim/test/diagnose_phase4c.py": "4b5d0396f78d03f10b798aa7f03b26071f2003ed9b9c5c5e636bd256f175f6e8",
+    "src/perception_sim/test/evaluate_navigation.py": "2a390fcde38431003617ecdbe2d18ebca1a6d38e347fb1e4af7a34300fe760e9",
+    "src/perception_sim/test/leakage_audit_hook/bin/gz": "1d4dcbf06f7b6a60949d31bb786d6cdf8b3bb5c07e6d31e39ab73d4d1057a707",
+    "src/perception_sim/test/leakage_audit_hook/sitecustomize.py": "885c001f63d4ef99e83e73a9daf64ee246f85146b2502b2ce5e07d970c19e6c9",
+    "src/perception_sim/test/phase4c_metrics.py": "e647d89b03c083d4dd2098b59d30a0962c6becca33bb6ddd845ab00d45bd6fc8",
+    "src/perception_sim/test/phase58_budgets.py": "7b9b38f01cb78b1540027ddca33abb63df799263aac44b166fc2aa4c10a00135",
+    "src/perception_sim/test/phase58_coverage.py": "5c82b4db7a463f2e0b4a9617cbb4c8837b1b976894200fa21452e6abdd5a1651",
+    "src/perception_sim/test/phase58_protocol.py": "65555b343d92be2754bd7b429ed72fca0a0dd6054e177977775633ae68469379",
+    "src/perception_sim/test/phase5_capture.py": "3a783aa83399bd4fc6e1c8e588f43905656a5e25ea6ddf2a5af1d5478202492f",
+    "src/perception_sim/test/phase5_gate.py": "4bbdea1cf285171a64e947c88c777a8070b2a8f3474d496b37b56266d008c507",
+    "src/perception_sim/test/prepare_wheel_contact_trial.py": "e2a721abe3d1517d9b5e643c07fecd2413c6083260fed467a73ae92fd7b12c0d",
+    "src/perception_sim/test/probe_phase4c.py": "230a311018eb771c23a42820f2557f8276e64c842f1ecf6b4f43a0a895d52ad9",
+    "src/perception_sim/test/record_safety_motion.py": "833c9f23d17387d7a866a36597031a0c5ff460b7ef4aed1a607f0017b76d21ec",
+    "src/perception_sim/test/replay_leakage_audit.py": "a6333e882c59b5c530b71deb179684821cc5cae64d4f9381e52d293c364873c5",
+    "src/perception_sim/test/report_adaptive.py": "8fe513b2c806db79f002f42bc9a64d70d94b6c9bd1e496a0ace485d982c237d9",
+    "src/perception_sim/test/report_opportunistic.py": "747901f4aa718b1bf1d40943e880c8febaafaa0ffe450bda4529ef7ece3f3560",
+    "src/perception_sim/test/report_phase5.py": "2602ffe44d61968f03c444acea1454546ee12193b23bd170d488d858c1f80e3e",
+    "src/perception_sim/test/report_phase56.py": "7a4f000d220fac2005cf79784b6f833ff7bd7abbf7e0581a15c80c736e3477ec",
+    "src/perception_sim/test/report_plan_safety.py": "45e5cb43a3aae0ac234671fb7792d6ea0f3d6efbde626dd7ca17984962c69a35",
+    "src/perception_sim/test/run_adaptive.py": "07c2fd93edfab1b42c2d37df4c2746e88f3e9c0c1d32539f0b674657772c66ef",
+    "src/perception_sim/test/run_autonomous_demo.py": "b75413bea7c625b523cc15a17e2485bb71d8cd1eb1c4f25abc9cc27535e82a29",
+    "src/perception_sim/test/run_multiroom.py": "0a41689f4b128bb77f777cf30261c9eeb47484bfe05688388e82b5232e242480",
+    "src/perception_sim/test/run_opportunistic_trial.py": "89e3bf3876103126bc886d0930ddbd6f129dc3e3e2920fd30c9cdd619764b1ed",
+    "src/perception_sim/test/run_phase4c.py": "887cfbb43105adf1809efbb7d846a10c2908aa33d88efbb000e804af747270d6",
+    "src/perception_sim/test/run_phase5.py": "96c45641ab68e50f3925311a2a26a9e59c5c6ead6ea49e5b99715b3e4db3e3be",
+    "src/perception_sim/test/run_phase56.py": "f8de74a39a823ecc5ba9b47942aca0612d9a01ccb8e8001d6ce752d41ac54324",
+    "src/perception_sim/test/run_phase58.py": "56b5d7e01d79e2a94341702bcf9eb96ebec94761b9f04c74fb51b86ec7129b8f",
+    "src/perception_sim/test/safety_trace.py": "6ef7d25264ee68678eb373eebf93827b41d36656b88e28163b9d130835dba985",
+    "src/perception_sim/test/test_adaptive_replan.py": "ba35ee070964c2218ece29ef2d876bcec9b4ee3eb1b4f98c11cbb9d292b99271",
+    "src/perception_sim/test/test_live_routes.py": "90073f05d0e45421a2c6b4bf0e625f7fcfea53e95adc327c81654949c1898f4e",
+    "src/perception_sim/test/test_multiroom.py": "02ab9c6286eb757b113eb8678913acf4eafff627630d9a57349c25e88c4370dd",
+    "src/perception_sim/test/test_multiroom14.py": "df1d56a45d8d88c0c1ff04b625d9d5c8218fc1a48866609a1a25ae06c2bf07ad",
+    "src/perception_sim/test/test_navigation.py": "60ff101c4ef1a9ca8166c48867bd55ae1c677767c942cf7fca2b513208b2239e",
+    "src/perception_sim/test/test_opportunistic_detection.py": "3898b61806b98ca2406a8c4c1576db880635ac464cdb4179542be449f2df78d3",
+    "src/perception_sim/test/test_phase4c.py": "75bf32324b9f02e2ae96b7bbb2ca60e9d4e47d87d267e34c2a178bcc97aa7124",
+    "src/perception_sim/test/test_phase5.py": "061a364410946305c123e4cd74721066e1d79c0f6889c4b7978f9c2efdd4b644",
+    "src/perception_sim/test/test_plan_history.py": "d4d43482b9edcca850afce2cd60d2efb52317eb5972d2247f2a3ba821b04b58b",
+    "src/perception_sim/test/test_randomized_apartment.py": "92d9dc6a9ffeb256d289ee27650651db2ba919a7b766968305c8a2f28f6ad082",
+    "src/perception_sim/test/test_target_detection.py": "36ba9675a6dabc309e532ff2d41313cd93c83c539018dca3ae14e786fb18ccfd",
+    "src/perception_sim/test/test_viewpoint_search.py": "fbafc040155085a57073a0a9ba947b1941dea38d301d246f769656bccbaf31b2",
+    "src/perception_sim/test/verify_multiroom14.py": "7f172770e8abb728c8e6ffc626cc58249b5ecfa4f7c81d1532f4db8c32355807",
+    "src/perception_sim/test/verify_phase56.py": "d5f661b038d7bcb7bfd5c6acfbbe368ea3abeab218997de220dae33963e2d61d",
+    "src/perception_sim/worlds/arena.sdf": "2afef22a23b3b65b5fc9308a870d2903c13d8814c3bea204cdf25e129a8950c2",
+    "src/perception_sim/worlds/enhanced_residential.sdf": "6ccc48e3007797e16f11aee9a9160844ff2df2f798ece88438f800fc35f2d0f5",
+    "src/perception_sim/worlds/multiroom14_residential.sdf": "3d98b09756b223be3847183a332989f7920059395f54303a17e7ae358b36c586",
+    "src/perception_sim/worlds/multiroom_residential.sdf": "04cd207fdad75c9aea74e9b9844ae9bffddddff573982bb465017f10cd722fda",
+    "src/perception_sim/worlds/residential.sdf": "674de21aaf7e134d01992c277873bc147d19f311f92a6b3b649bddb635c4ca98"
+  },
+  "scenarios": [
+    {
+      "id": "l0-0",
+      "level": 0,
+      "clutter_seed": 61000,
+      "target_seed": 71000,
+      "target": "-3.951426238847334,3.1203761241484522,0.376,109.0315268250423",
+      "target_room": "living",
+      "region": "surface",
+      "clutter": [],
+      "geometric_views": 30,
+      "difficulty": "broader",
+      "gazebo_seed": 31000,
+      "order": [
+        "fixed",
+        "nearest",
+        "nbv"
+      ]
+    },
+    {
+      "id": "l0-1",
+      "level": 0,
+      "clutter_seed": 61001,
+      "target_seed": 71001,
+      "target": "-1.9314113013679968,-3.9011495855846197,0.0,170.29568206391247",
+      "target_room": "bedroom",
+      "region": "any",
+      "clutter": [],
+      "geometric_views": 17,
+      "difficulty": "broader",
+      "gazebo_seed": 31001,
+      "order": [
+        "nearest",
+        "nbv",
+        "fixed"
+      ]
+    },
+    {
+      "id": "l0-2",
+      "level": 0,
+      "clutter_seed": 61002,
+      "target_seed": 71002,
+      "target": "2.385257370904455,3.8615984652085937,0.008,59.915694075831404",
+      "target_room": "kitchen",
+      "region": "any",
+      "clutter": [],
+      "geometric_views": 34,
+      "difficulty": "broader",
+      "gazebo_seed": 31002,
+      "order": [
+        "nbv",
+        "fixed",
+        "nearest"
+      ]
+    },
+    {
+      "id": "l0-3",
+      "level": 0,
+      "clutter_seed": 61003,
+      "target_seed": 71003,
+      "target": "1.3872830193195171,-1.6308676839031404,0.0,159.52238172912274",
+      "target_room": "dining",
+      "region": "any",
+      "clutter": [],
+      "geometric_views": 21,
+      "difficulty": "broader",
+      "gazebo_seed": 31003,
+      "order": [
+        "fixed",
+        "nearest",
+        "nbv"
+      ]
+    },
+    {
+      "id": "l0-4",
+      "level": 0,
+      "clutter_seed": 61004,
+      "target_seed": 71004,
+      "target": "-5.422724792063856,3.426828604423451,0.005000000000000001,117.64507199072241",
+      "target_room": "living",
+      "region": "any",
+      "clutter": [],
+      "geometric_views": 22,
+      "difficulty": "broader",
+      "gazebo_seed": 31004,
+      "order": [
+        "nearest",
+        "nbv",
+        "fixed"
+      ]
+    },
+    {
+      "id": "l1-0",
+      "level": 1,
+      "clutter_seed": 61005,
+      "target_seed": 71005,
+      "target": "-4.6878927562920545,-2.3384781677284416,0.0,-54.305660854512546",
+      "target_room": "bedroom",
+      "region": "adjacent",
+      "clutter": [
+        [
+          "carton",
+          [
+            1.9647387792272992,
+            -3.307961095516795
+          ],
+          [
+            0.43,
+            0.34,
+            0.36
+          ],
+          ".59 .41 .24 1"
+        ],
+        [
+          "suitcase",
+          [
+            -1.8536412212510305,
+            -2.88885217753922
+          ],
+          [
+            0.6,
+            0.28,
+            0.49
+          ],
+          ".19 .27 .33 1"
+        ],
+        [
+          "storage_bin",
+          [
+            -2.7937977261323828,
+            -3.0994433301453017
+          ],
+          [
+            0.45,
+            0.34,
+            0.32
+          ],
+          ".25 .39 .42 1"
+        ]
+      ],
+      "geometric_views": 16,
+      "difficulty": "broader",
+      "gazebo_seed": 31005,
+      "order": [
+        "nbv",
+        "fixed",
+        "nearest"
+      ]
+    },
+    {
+      "id": "l1-1",
+      "level": 1,
+      "clutter_seed": 61006,
+      "target_seed": 71006,
+      "target": "2.146376897464134,3.86790544703773,0.008,125.45742045403055",
+      "target_room": "kitchen",
+      "region": "any",
+      "clutter": [
+        [
+          "carton",
+          [
+            -1.9420564911932932,
+            3.830627263877143
+          ],
+          [
+            0.43,
+            0.34,
+            0.36
+          ],
+          ".59 .41 .24 1"
+        ],
+        [
+          "suitcase",
+          [
+            2.06174713081142,
+            -3.4331544846764164
+          ],
+          [
+            0.6,
+            0.28,
+            0.49
+          ],
+          ".19 .27 .33 1"
+        ],
+        [
+          "storage_bin",
+          [
+            5.9280387970215385,
+            -2.8434884181128783
+          ],
+          [
+            0.45,
+            0.34,
+            0.32
+          ],
+          ".25 .39 .42 1"
+        ]
+      ],
+      "geometric_views": 36,
+      "difficulty": "broader",
+      "gazebo_seed": 31006,
+      "order": [
+        "fixed",
+        "nearest",
+        "nbv"
+      ]
+    },
+    {
+      "id": "l1-2",
+      "level": 1,
+      "clutter_seed": 61007,
+      "target_seed": 71007,
+      "target": "4.897589643271721,-4.357869078330824,0.0,112.00490506811805",
+      "target_room": "dining",
+      "region": "any",
+      "clutter": [
+        [
+          "carton",
+          [
+            1.8442394095251933,
+            -4.367604654753495
+          ],
+          [
+            0.43,
+            0.34,
+            0.36
+          ],
+          ".59 .41 .24 1"
+        ],
+        [
+          "suitcase",
+          [
+            2.1503579568949283,
+            -3.281551593401422
+          ],
+          [
+            0.6,
+            0.28,
+            0.49
+          ],
+          ".19 .27 .33 1"
+        ],
+        [
+          "storage_bin",
+          [
+            -2.6151296760943823,
+            3.574668715032458
+          ],
+          [
+            0.45,
+            0.34,
+            0.32
+          ],
+          ".25 .39 .42 1"
+        ]
+      ],
+      "geometric_views": 10,
+      "difficulty": "broader",
+      "gazebo_seed": 31007,
+      "order": [
+        "nearest",
+        "nbv",
+        "fixed"
+      ]
+    },
+    {
+      "id": "l1-3",
+      "level": 1,
+      "clutter_seed": 61008,
+      "target_seed": 71008,
+      "target": "-3.8352523845248565,4.396518907251772,0.0,45.62728637820858",
+      "target_room": "living",
+      "region": "any",
+      "clutter": [
+        [
+          "carton",
+          [
+            -1.983411116366102,
+            -2.8177408617210586
+          ],
+          [
+            0.43,
+            0.34,
+            0.36
+          ],
+          ".59 .41 .24 1"
+        ],
+        [
+          "suitcase",
+          [
+            2.0991650917589704,
+            -3.7662286748325493
+          ],
+          [
+            0.6,
+            0.28,
+            0.49
+          ],
+          ".19 .27 .33 1"
+        ],
+        [
+          "storage_bin",
+          [
+            1.5238219591168516,
+            -2.3993940627301806
+          ],
+          [
+            0.45,
+            0.34,
+            0.32
+          ],
+          ".25 .39 .42 1"
+        ]
+      ],
+      "geometric_views": 29,
+      "difficulty": "broader",
+      "gazebo_seed": 31008,
+      "order": [
+        "nbv",
+        "fixed",
+        "nearest"
+      ]
+    },
+    {
+      "id": "l1-4",
+      "level": 1,
+      "clutter_seed": 61009,
+      "target_seed": 71009,
+      "target": "-4.65677258472959,-2.1402847304075463,0.0,47.48052135264464",
+      "target_room": "bedroom",
+      "region": "any",
+      "clutter": [
+        [
+          "carton",
+          [
+            1.3373593397774286,
+            -3.7959499879075915
+          ],
+          [
+            0.43,
+            0.34,
+            0.36
+          ],
+          ".59 .41 .24 1"
+        ],
+        [
+          "suitcase",
+          [
+            -2.1326576009745315,
+            -3.417466441917779
+          ],
+          [
+            0.6,
+            0.28,
+            0.49
+          ],
+          ".19 .27 .33 1"
+        ],
+        [
+          "storage_bin",
+          [
+            3.1074447872915245,
+            -3.8984347729224886
+          ],
+          [
+            0.45,
+            0.34,
+            0.32
+          ],
+          ".25 .39 .42 1"
+        ]
+      ],
+      "geometric_views": 23,
+      "difficulty": "broader",
+      "gazebo_seed": 31009,
+      "order": [
+        "fixed",
+        "nearest",
+        "nbv"
+      ]
+    },
+    {
+      "id": "l2-0",
+      "level": 2,
+      "clutter_seed": 61010,
+      "target_seed": 71010,
+      "target": "3.9232227464403735,2.6072343250698946,0.008,-23.289814101766584",
+      "target_room": "kitchen",
+      "region": "adjacent",
+      "clutter": [
+        [
+          "carton",
+          [
+            2.5698340185117816,
+            -3.789447036900805
+          ],
+          [
+            0.43,
+            0.34,
+            0.36
+          ],
+          ".59 .41 .24 1"
+        ],
+        [
+          "suitcase",
+          [
+            5.838072051387184,
+            -2.6551676438284897
+          ],
+          [
+            0.6,
+            0.28,
+            0.49
+          ],
+          ".19 .27 .33 1"
+        ],
+        [
+          "storage_bin",
+          [
+            -1.8489539215421926,
+            -3.117142918038742
+          ],
+          [
+            0.45,
+            0.34,
+            0.32
+          ],
+          ".25 .39 .42 1"
+        ],
+        [
+          "laundry_basket",
+          [
+            -2.212774546728995,
+            3.8749464344309965
+          ],
+          [
+            0.47,
+            0.39,
+            0.42
+          ],
+          ".72 .72 .65 1"
+        ],
+        [
+          "stool",
+          [
+            -3.049952380137423,
+            -2.998497953859067
+          ],
+          [
+            0.36,
+            0.36,
+            0.46
+          ],
+          ".39 .28 .20 1"
+        ],
+        [
+          "moving_carton",
+          [
+            -1.2963987135982817,
+            2.2017241804083145
+          ],
+          [
+            0.5,
+            0.38,
+            0.55
+          ],
+          ".57 .40 .25 1"
+        ],
+        [
+          "carton",
+          [
+            1.338503705893899,
+            -3.8310853562697167
+          ],
+          [
+            0.43,
+            0.34,
+            0.36
+          ],
+          ".59 .41 .24 1"
+        ]
+      ],
+      "geometric_views": 29,
+      "difficulty": "broader",
+      "gazebo_seed": 31010,
+      "order": [
+        "nearest",
+        "nbv",
+        "fixed"
+      ]
+    },
+    {
+      "id": "l2-1",
+      "level": 2,
+      "clutter_seed": 61011,
+      "target_seed": 71011,
+      "target": "4.4467054551840635,-3.23003012964369,0.785720595,79.53036251258699",
+      "target_room": "dining",
+      "region": "any",
+      "clutter": [
+        [
+          "carton",
+          [
+            2.3625684202603816,
+            -3.6180357146913713
+          ],
+          [
+            0.43,
+            0.34,
+            0.36
+          ],
+          ".59 .41 .24 1"
+        ],
+        [
+          "suitcase",
+          [
+            -2.3910689672242835,
+            3.799445583756172
+          ],
+          [
+            0.6,
+            0.28,
+            0.49
+          ],
+          ".19 .27 .33 1"
+        ],
+        [
+          "storage_bin",
+          [
+            -2.6003153409995514,
+            -2.378194532787042
+          ],
+          [
+            0.45,
+            0.34,
+            0.32
+          ],
+          ".25 .39 .42 1"
+        ],
+        [
+          "laundry_basket",
+          [
+            6.265393431323871,
+            -2.7568257520021273
+          ],
+          [
+            0.47,
+            0.39,
+            0.42
+          ],
+          ".72 .72 .65 1"
+        ],
+        [
+          "stool",
+          [
+            -2.7093183139836583,
+            -3.571945489757718
+          ],
+          [
+            0.36,
+            0.36,
+            0.46
+          ],
+          ".39 .28 .20 1"
+        ],
+        [
+          "moving_carton",
+          [
+            -2.3358564874622925,
+            2.3118534543295617
+          ],
+          [
+            0.5,
+            0.38,
+            0.55
+          ],
+          ".57 .40 .25 1"
+        ],
+        [
+          "carton",
+          [
+            2.8183259979314537,
+            -2.72893074390537
+          ],
+          [
+            0.43,
+            0.34,
+            0.36
+          ],
+          ".59 .41 .24 1"
+        ]
+      ],
+      "geometric_views": 0,
+      "difficulty": "lattice_unobservable",
+      "gazebo_seed": 31011,
+      "order": [
+        "nbv",
+        "fixed",
+        "nearest"
+      ]
+    },
+    {
+      "id": "l2-2",
+      "level": 2,
+      "clutter_seed": 61012,
+      "target_seed": 71012,
+      "target": "-5.873543544770382,4.357815764739281,0.0,-154.91353035066822",
+      "target_room": "living",
+      "region": "under",
+      "clutter": [
+        [
+          "carton",
+          [
+            5.873038260843139,
+            -3.343960488324572
+          ],
+          [
+            0.43,
+            0.34,
+            0.36
+          ],
+          ".59 .41 .24 1"
+        ],
+        [
+          "suitcase",
+          [
+            1.4503606356975807,
+            -2.635153864074902
+          ],
+          [
+            0.6,
+            0.28,
+            0.49
+          ],
+          ".19 .27 .33 1"
+        ],
+        [
+          "storage_bin",
+          [
+            1.8791371058075823,
+            -4.211978666482563
+          ],
+          [
+            0.45,
+            0.34,
+            0.32
+          ],
+          ".25 .39 .42 1"
+        ],
+        [
+          "laundry_basket",
+          [
+            -2.44155249732648,
+            3.3901175448764844
+          ],
+          [
+            0.47,
+            0.39,
+            0.42
+          ],
+          ".72 .72 .65 1"
+        ],
+        [
+          "stool",
+          [
+            -2.230929949078127,
+            2.4228921842972433
+          ],
+          [
+            0.36,
+            0.36,
+            0.46
+          ],
+          ".39 .28 .20 1"
+        ],
+        [
+          "moving_carton",
+          [
+            -1.884095439659239,
+            -3.3209769056496325
+          ],
+          [
+            0.5,
+            0.38,
+            0.55
+          ],
+          ".57 .40 .25 1"
+        ],
+        [
+          "carton",
+          [
+            6.263283282101507,
+            -2.470620634781998
+          ],
+          [
+            0.43,
+            0.34,
+            0.36
+          ],
+          ".59 .41 .24 1"
+        ]
+      ],
+      "geometric_views": 6,
+      "difficulty": "limited",
+      "gazebo_seed": 31012,
+      "order": [
+        "fixed",
+        "nearest",
+        "nbv"
+      ]
+    },
+    {
+      "id": "l2-3",
+      "level": 2,
+      "clutter_seed": 61013,
+      "target_seed": 71013,
+      "target": "-2.062247797902392,-3.394287183450198,0.0,-56.58195712318089",
+      "target_room": "bedroom",
+      "region": "any",
+      "clutter": [
+        [
+          "carton",
+          [
+            6.4115222291441585,
+            -3.277886076209003
+          ],
+          [
+            0.43,
+            0.34,
+            0.36
+          ],
+          ".59 .41 .24 1"
+        ],
+        [
+          "suitcase",
+          [
+            2.6344600036654855,
+            -2.427150091900166
+          ],
+          [
+            0.6,
+            0.28,
+            0.49
+          ],
+          ".19 .27 .33 1"
+        ],
+        [
+          "storage_bin",
+          [
+            2.7849202938813677,
+            -3.138491838045323
+          ],
+          [
+            0.45,
+            0.34,
+            0.32
+          ],
+          ".25 .39 .42 1"
+        ],
+        [
+          "laundry_basket",
+          [
+            1.4970662897138736,
+            -3.0331520023669922
+          ],
+          [
+            0.47,
+            0.39,
+            0.42
+          ],
+          ".72 .72 .65 1"
+        ],
+        [
+          "stool",
+          [
+            -3.2068158751557054,
+            -2.3397062175166505
+          ],
+          [
+            0.36,
+            0.36,
+            0.46
+          ],
+          ".39 .28 .20 1"
+        ],
+        [
+          "moving_carton",
+          [
+            -2.410801986333591,
+            3.367916462582146
+          ],
+          [
+            0.5,
+            0.38,
+            0.55
+          ],
+          ".57 .40 .25 1"
+        ],
+        [
+          "carton",
+          [
+            -1.392983044308445,
+            3.1232258444472194
+          ],
+          [
+            0.43,
+            0.34,
+            0.36
+          ],
+          ".59 .41 .24 1"
+        ]
+      ],
+      "geometric_views": 13,
+      "difficulty": "broader",
+      "gazebo_seed": 31013,
+      "order": [
+        "nearest",
+        "nbv",
+        "fixed"
+      ]
+    },
+    {
+      "id": "l2-4",
+      "level": 2,
+      "clutter_seed": 61014,
+      "target_seed": 71014,
+      "target": "0.322771621572919,4.623536080960695,0.008,-155.80559269010465",
+      "target_room": "kitchen",
+      "region": "any",
+      "clutter": [
+        [
+          "carton",
+          [
+            6.357419236056697,
+            -4.3975686845746385
+          ],
+          [
+            0.43,
+            0.34,
+            0.36
+          ],
+          ".59 .41 .24 1"
+        ],
+        [
+          "suitcase",
+          [
+            1.3583467672814304,
+            -2.6678841963168765
+          ],
+          [
+            0.6,
+            0.28,
+            0.49
+          ],
+          ".19 .27 .33 1"
+        ],
+        [
+          "storage_bin",
+          [
+            2.248154266900058,
+            -2.454861443387482
+          ],
+          [
+            0.45,
+            0.34,
+            0.32
+          ],
+          ".25 .39 .42 1"
+        ],
+        [
+          "laundry_basket",
+          [
+            -3.0427950480489434,
+            -2.6195408742868356
+          ],
+          [
+            0.47,
+            0.39,
+            0.42
+          ],
+          ".72 .72 .65 1"
+        ],
+        [
+          "stool",
+          [
+            -2.8068008709504415,
+            3.2368946763418878
+          ],
+          [
+            0.36,
+            0.36,
+            0.46
+          ],
+          ".39 .28 .20 1"
+        ],
+        [
+          "moving_carton",
+          [
+            -2.1148801982008596,
+            -3.2939408387747102
+          ],
+          [
+            0.5,
+            0.38,
+            0.55
+          ],
+          ".57 .40 .25 1"
+        ],
+        [
+          "carton",
+          [
+            -1.5164177598292614,
+            3.8166964656219777
+          ],
+          [
+            0.43,
+            0.34,
+            0.36
+          ],
+          ".59 .41 .24 1"
+        ]
+      ],
+      "geometric_views": 29,
+      "difficulty": "broader",
+      "gazebo_seed": 31014,
+      "order": [
+        "nbv",
+        "fixed",
+        "nearest"
+      ]
+    },
+    {
+      "id": "l3-0",
+      "level": 3,
+      "clutter_seed": 61015,
+      "target_seed": 71015,
+      "target": "5.097365319968172,-3.3602670970616777,0.785720595,-136.94328364060223",
+      "target_room": "dining",
+      "region": "surface",
+      "clutter": [
+        [
+          "carton",
+          [
+            3.1072863277622664,
+            -4.0773851300204065
+          ],
+          [
+            0.43,
+            0.34,
+            0.36
+          ],
+          ".59 .41 .24 1"
+        ],
+        [
+          "suitcase",
+          [
+            2.1197377072513435,
+            -3.6465181774270112
+          ],
+          [
+            0.6,
+            0.28,
+            0.49
+          ],
+          ".19 .27 .33 1"
+        ],
+        [
+          "storage_bin",
+          [
+            -1.872478254177139,
+            -2.2412271061429396
+          ],
+          [
+            0.45,
+            0.34,
+            0.32
+          ],
+          ".25 .39 .42 1"
+        ],
+        [
+          "laundry_basket",
+          [
+            1.9508090708581305,
+            -2.5671469253972896
+          ],
+          [
+            0.47,
+            0.39,
+            0.42
+          ],
+          ".72 .72 .65 1"
+        ],
+        [
+          "stool",
+          [
+            6.17560808405154,
+            -2.8327086063341724
+          ],
+          [
+            0.36,
+            0.36,
+            0.46
+          ],
+          ".39 .28 .20 1"
+        ],
+        [
+          "moving_carton",
+          [
+            -3.59843271117696,
+            -2.704067112065603
+          ],
+          [
+            0.5,
+            0.38,
+            0.55
+          ],
+          ".57 .40 .25 1"
+        ],
+        [
+          "carton",
+          [
+            -1.939040655447223,
+            -3.0850198331895338
+          ],
+          [
+            0.43,
+            0.34,
+            0.36
+          ],
+          ".59 .41 .24 1"
+        ],
+        [
+          "suitcase",
+          [
+            -1.7846335865852971,
+            2.2920969768100417
+          ],
+          [
+            0.6,
+            0.28,
+            0.49
+          ],
+          ".19 .27 .33 1"
+        ],
+        [
+          "storage_bin",
+          [
+            -2.3479392731599535,
+            3.8927906949069255
+          ],
+          [
+            0.45,
+            0.34,
+            0.32
+          ],
+          ".25 .39 .42 1"
+        ],
+        [
+          "laundry_basket",
+          [
+            2.7872867011488127,
+            -2.288500410600271
+          ],
+          [
+            0.47,
+            0.39,
+            0.42
+          ],
+          ".72 .72 .65 1"
+        ],
+        [
+          "stool",
+          [
+            -2.8502160889651647,
+            -3.429135794640683
+          ],
+          [
+            0.36,
+            0.36,
+            0.46
+          ],
+          ".39 .28 .20 1"
+        ],
+        [
+          "moving_carton",
+          [
+            -1.414341677560973,
+            3.1869170836242553
+          ],
+          [
+            0.5,
+            0.38,
+            0.55
+          ],
+          ".57 .40 .25 1"
+        ]
+      ],
+      "geometric_views": 0,
+      "difficulty": "lattice_unobservable",
+      "gazebo_seed": 31015,
+      "order": [
+        "fixed",
+        "nearest",
+        "nbv"
+      ]
+    },
+    {
+      "id": "l3-1",
+      "level": 3,
+      "clutter_seed": 61016,
+      "target_seed": 71016,
+      "target": "-5.672330287368694,4.104463662559299,0.005000000000000001,-95.54518478014273",
+      "target_room": "living",
+      "region": "any",
+      "clutter": [
+        [
+          "carton",
+          [
+            -2.5205139062795743,
+            -2.961478548506408
+          ],
+          [
+            0.43,
+            0.34,
+            0.36
+          ],
+          ".59 .41 .24 1"
+        ],
+        [
+          "suitcase",
+          [
+            6.098123545911306,
+            -2.562390021652853
+          ],
+          [
+            0.6,
+            0.28,
+            0.49
+          ],
+          ".19 .27 .33 1"
+        ],
+        [
+          "storage_bin",
+          [
+            1.3780909978115954,
+            -3.357467892606654
+          ],
+          [
+            0.45,
+            0.34,
+            0.32
+          ],
+          ".25 .39 .42 1"
+        ],
+        [
+          "laundry_basket",
+          [
+            3.1455878420503565,
+            -3.9037678135175704
+          ],
+          [
+            0.47,
+            0.39,
+            0.42
+          ],
+          ".72 .72 .65 1"
+        ],
+        [
+          "stool",
+          [
+            -2.5460100808696082,
+            2.533183376769218
+          ],
+          [
+            0.36,
+            0.36,
+            0.46
+          ],
+          ".39 .28 .20 1"
+        ],
+        [
+          "moving_carton",
+          [
+            2.2051540708277093,
+            -4.333623521045681
+          ],
+          [
+            0.5,
+            0.38,
+            0.55
+          ],
+          ".57 .40 .25 1"
+        ],
+        [
+          "carton",
+          [
+            -2.559941509096962,
+            -3.6890125891508534
+          ],
+          [
+            0.43,
+            0.34,
+            0.36
+          ],
+          ".59 .41 .24 1"
+        ],
+        [
+          "suitcase",
+          [
+            -1.34959394483168,
+            3.1037705249787733
+          ],
+          [
+            0.6,
+            0.28,
+            0.49
+          ],
+          ".19 .27 .33 1"
+        ],
+        [
+          "storage_bin",
+          [
+            -3.676650750551266,
+            -3.066156160973599
+          ],
+          [
+            0.45,
+            0.34,
+            0.32
+          ],
+          ".25 .39 .42 1"
+        ],
+        [
+          "laundry_basket",
+          [
+            -2.3089397224745873,
+            3.7435707710787947
+          ],
+          [
+            0.47,
+            0.39,
+            0.42
+          ],
+          ".72 .72 .65 1"
+        ],
+        [
+          "stool",
+          [
+            -1.5473821316401617,
+            -2.801361974057328
+          ],
+          [
+            0.36,
+            0.36,
+            0.46
+          ],
+          ".39 .28 .20 1"
+        ],
+        [
+          "moving_carton",
+          [
+            6.2410806302418775,
+            -3.955069912055591
+          ],
+          [
+            0.5,
+            0.38,
+            0.55
+          ],
+          ".57 .40 .25 1"
+        ]
+      ],
+      "geometric_views": 12,
+      "difficulty": "broader",
+      "gazebo_seed": 31016,
+      "order": [
+        "nearest",
+        "nbv",
+        "fixed"
+      ]
+    },
+    {
+      "id": "l3-2",
+      "level": 3,
+      "clutter_seed": 61017,
+      "target_seed": 71017,
+      "target": "-4.16782708068717,-3.6557071572661624,0.0,99.4456852785012",
+      "target_room": "bedroom",
+      "region": "any",
+      "clutter": [
+        [
+          "carton",
+          [
+            2.830259445952712,
+            -2.6888992045297555
+          ],
+          [
+            0.43,
+            0.34,
+            0.36
+          ],
+          ".59 .41 .24 1"
+        ],
+        [
+          "suitcase",
+          [
+            -1.622163014878975,
+            2.212715152215768
+          ],
+          [
+            0.6,
+            0.28,
+            0.49
+          ],
+          ".19 .27 .33 1"
+        ],
+        [
+          "storage_bin",
+          [
+            6.158033115383033,
+            -4.1544092467618094
+          ],
+          [
+            0.45,
+            0.34,
+            0.32
+          ],
+          ".25 .39 .42 1"
+        ],
+        [
+          "laundry_basket",
+          [
+            -2.3027546510049968,
+            -2.3425465385855984
+          ],
+          [
+            0.47,
+            0.39,
+            0.42
+          ],
+          ".72 .72 .65 1"
+        ],
+        [
+          "stool",
+          [
+            -2.5351024364908827,
+            3.768364499966732
+          ],
+          [
+            0.36,
+            0.36,
+            0.46
+          ],
+          ".39 .28 .20 1"
+        ],
+        [
+          "moving_carton",
+          [
+            -2.8548682318286995,
+            -3.3673990594942422
+          ],
+          [
+            0.5,
+            0.38,
+            0.55
+          ],
+          ".57 .40 .25 1"
+        ],
+        [
+          "carton",
+          [
+            1.6220636871869294,
+            -3.329072999723188
+          ],
+          [
+            0.43,
+            0.34,
+            0.36
+          ],
+          ".59 .41 .24 1"
+        ],
+        [
+          "suitcase",
+          [
+            6.290114685870939,
+            -2.454169263491549
+          ],
+          [
+            0.6,
+            0.28,
+            0.49
+          ],
+          ".19 .27 .33 1"
+        ],
+        [
+          "storage_bin",
+          [
+            -1.6142383843961001,
+            -3.6941477324614276
+          ],
+          [
+            0.45,
+            0.34,
+            0.32
+          ],
+          ".25 .39 .42 1"
+        ],
+        [
+          "laundry_basket",
+          [
+            2.9558740362613145,
+            -3.4339265623828163
+          ],
+          [
+            0.47,
+            0.39,
+            0.42
+          ],
+          ".72 .72 .65 1"
+        ],
+        [
+          "stool",
+          [
+            -2.6090772178615893,
+            2.21688691804225
+          ],
+          [
+            0.36,
+            0.36,
+            0.46
+          ],
+          ".39 .28 .20 1"
+        ],
+        [
+          "moving_carton",
+          [
+            -3.7246509871502744,
+            -2.476991570086671
+          ],
+          [
+            0.5,
+            0.38,
+            0.55
+          ],
+          ".57 .40 .25 1"
+        ]
+      ],
+      "geometric_views": 2,
+      "difficulty": "limited",
+      "gazebo_seed": 31017,
+      "order": [
+        "nbv",
+        "fixed",
+        "nearest"
+      ]
+    },
+    {
+      "id": "l3-3",
+      "level": 3,
+      "clutter_seed": 61018,
+      "target_seed": 71018,
+      "target": "2.367053464701413,3.671974973732495,0.008,90.51723773361083",
+      "target_room": "kitchen",
+      "region": "any",
+      "clutter": [
+        [
+          "carton",
+          [
+            3.173627052561133,
+            -3.941140919759004
+          ],
+          [
+            0.43,
+            0.34,
+            0.36
+          ],
+          ".59 .41 .24 1"
+        ],
+        [
+          "suitcase",
+          [
+            2.1394987205214813,
+            -3.424567782802007
+          ],
+          [
+            0.6,
+            0.28,
+            0.49
+          ],
+          ".19 .27 .33 1"
+        ],
+        [
+          "storage_bin",
+          [
+            3.14135786767653,
+            -2.861872449192644
+          ],
+          [
+            0.45,
+            0.34,
+            0.32
+          ],
+          ".25 .39 .42 1"
+        ],
+        [
+          "laundry_basket",
+          [
+            -2.324768923167505,
+            2.6257290828965854
+          ],
+          [
+            0.47,
+            0.39,
+            0.42
+          ],
+          ".72 .72 .65 1"
+        ],
+        [
+          "stool",
+          [
+            2.22332328590283,
+            -4.089162611018763
+          ],
+          [
+            0.36,
+            0.36,
+            0.46
+          ],
+          ".39 .28 .20 1"
+        ],
+        [
+          "moving_carton",
+          [
+            -1.3120205686837334,
+            -3.756077486982507
+          ],
+          [
+            0.5,
+            0.38,
+            0.55
+          ],
+          ".57 .40 .25 1"
+        ],
+        [
+          "carton",
+          [
+            -1.6211291260139706,
+            -2.845763439352361
+          ],
+          [
+            0.43,
+            0.34,
+            0.36
+          ],
+          ".59 .41 .24 1"
+        ],
+        [
+          "suitcase",
+          [
+            6.268439372806484,
+            -4.3274239353715815
+          ],
+          [
+            0.6,
+            0.28,
+            0.49
+          ],
+          ".19 .27 .33 1"
+        ],
+        [
+          "storage_bin",
+          [
+            -2.8117539063745425,
+            -3.317001318224821
+          ],
+          [
+            0.45,
+            0.34,
+            0.32
+          ],
+          ".25 .39 .42 1"
+        ],
+        [
+          "laundry_basket",
+          [
+            6.175232696236459,
+            -3.246705485739894
+          ],
+          [
+            0.47,
+            0.39,
+            0.42
+          ],
+          ".72 .72 .65 1"
+        ],
+        [
+          "stool",
+          [
+            -3.5850612025918513,
+            -2.8299609360194813
+          ],
+          [
+            0.36,
+            0.36,
+            0.46
+          ],
+          ".39 .28 .20 1"
+        ],
+        [
+          "moving_carton",
+          [
+            1.8197294251009284,
+            -2.5085570072203796
+          ],
+          [
+            0.5,
+            0.38,
+            0.55
+          ],
+          ".57 .40 .25 1"
+        ]
+      ],
+      "geometric_views": 36,
+      "difficulty": "broader",
+      "gazebo_seed": 31018,
+      "order": [
+        "fixed",
+        "nearest",
+        "nbv"
+      ]
+    },
+    {
+      "id": "l3-4",
+      "level": 3,
+      "clutter_seed": 61019,
+      "target_seed": 71019,
+      "target": "5.415050085184111,-2.6053580962797542,0.0,125.73174177974718",
+      "target_room": "dining",
+      "region": "any",
+      "clutter": [
+        [
+          "carton",
+          [
+            -2.442284150948595,
+            2.508332645613798
+          ],
+          [
+            0.43,
+            0.34,
+            0.36
+          ],
+          ".59 .41 .24 1"
+        ],
+        [
+          "suitcase",
+          [
+            -1.2691039640722348,
+            3.573336951041047
+          ],
+          [
+            0.6,
+            0.28,
+            0.49
+          ],
+          ".19 .27 .33 1"
+        ],
+        [
+          "storage_bin",
+          [
+            1.4073648668846124,
+            -2.9389954373800977
+          ],
+          [
+            0.45,
+            0.34,
+            0.32
+          ],
+          ".25 .39 .42 1"
+        ],
+        [
+          "laundry_basket",
+          [
+            1.2610053931367053,
+            -4.081713981538836
+          ],
+          [
+            0.47,
+            0.39,
+            0.42
+          ],
+          ".72 .72 .65 1"
+        ],
+        [
+          "stool",
+          [
+            -3.30703276958503,
+            -2.517652461285589
+          ],
+          [
+            0.36,
+            0.36,
+            0.46
+          ],
+          ".39 .28 .20 1"
+        ],
+        [
+          "moving_carton",
+          [
+            -1.627743456660264,
+            2.837660872490674
+          ],
+          [
+            0.5,
+            0.38,
+            0.55
+          ],
+          ".57 .40 .25 1"
+        ],
+        [
+          "carton",
+          [
+            -2.1249173459914985,
+            3.563989261825342
+          ],
+          [
+            0.43,
+            0.34,
+            0.36
+          ],
+          ".59 .41 .24 1"
+        ],
+        [
+          "suitcase",
+          [
+            -1.3123145639350975,
+            -2.903907780876625
+          ],
+          [
+            0.6,
+            0.28,
+            0.49
+          ],
+          ".19 .27 .33 1"
+        ],
+        [
+          "storage_bin",
+          [
+            6.410421205020774,
+            -4.023222867028745
+          ],
+          [
+            0.45,
+            0.34,
+            0.32
+          ],
+          ".25 .39 .42 1"
+        ],
+        [
+          "laundry_basket",
+          [
+            -2.829141128588046,
+            -3.286923710438878
+          ],
+          [
+            0.47,
+            0.39,
+            0.42
+          ],
+          ".72 .72 .65 1"
+        ],
+        [
+          "stool",
+          [
+            2.438362707951481,
+            -2.8195036433542837
+          ],
+          [
+            0.36,
+            0.36,
+            0.46
+          ],
+          ".39 .28 .20 1"
+        ],
+        [
+          "moving_carton",
+          [
+            2.3992306425025793,
+            -4.104136860040171
+          ],
+          [
+            0.5,
+            0.38,
+            0.55
+          ],
+          ".57 .40 .25 1"
+        ]
+      ],
+      "geometric_views": 16,
+      "difficulty": "broader",
+      "gazebo_seed": 31019,
+      "order": [
+        "nearest",
+        "nbv",
+        "fixed"
+      ]
+    }
+  ],
+  "evaluation": "Original explicit target pose plus original deterministic clutter seed; fixed order per scenario; no injected fixtures"
+}

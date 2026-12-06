@@ -1,0 +1,13 @@
+scenario,checkpoint_s,reached_result_by_s,confirmed,distinct_visited_stations,distinct_negative_stations,visited_rooms,room_sequence,covered_hypotheses,repeated,dispatched_views
+bedroom,130,130,False,4,4,1,hallway → living,339,59,9
+bedroom,240,240,False,12,12,2,hallway → living → kitchen → hallway,711,93,19
+bedroom,360,360,False,16,16,4,hallway → living → kitchen → hallway → dining → bedroom,1028,179,28
+dining,130,130,False,4,4,1,hallway → living,361,71,9
+dining,240,240,False,11,11,2,hallway → living → kitchen → hallway,655,141,18
+dining,360,351.122,True,16,16,3,hallway → living → kitchen → hallway → dining,852,182,24
+kitchen,130,130,False,5,5,1,hallway → living,341,100,10
+kitchen,240,240,False,8,8,1,hallway → living → hallway,472,176,15
+kitchen,360,360,False,14,14,3,hallway → living → hallway → bedroom → dining,816,232,24
+living,130,76.138,True,2,1,1,hallway → living,187,17,5
+living,240,76.138,True,2,1,1,hallway → living,187,17,5
+living,360,76.138,True,2,1,1,hallway → living,187,17,5

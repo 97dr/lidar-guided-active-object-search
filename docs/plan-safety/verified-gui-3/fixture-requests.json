@@ -1,0 +1,34 @@
+[
+  {
+    "action": "create",
+    "fixture": "history_carton_one",
+    "goal_id": 1,
+    "before_sim_s": 2.252,
+    "after_sim_s": 2.252,
+    "acknowledged": false
+  },
+  {
+    "action": "remove",
+    "fixture": "history_carton_one",
+    "goal_id": 1,
+    "before_sim_s": 10.936,
+    "after_sim_s": 10.936,
+    "acknowledged": false
+  },
+  {
+    "action": "create",
+    "fixture": "history_carton_two",
+    "goal_id": 2,
+    "before_sim_s": 26.878,
+    "after_sim_s": 26.878,
+    "acknowledged": false
+  },
+  {
+    "action": "remove",
+    "fixture": "history_carton_two",
+    "goal_id": 2,
+    "before_sim_s": 28.234,
+    "after_sim_s": 28.234,
+    "acknowledged": false
+  }
+]

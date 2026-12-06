@@ -1,0 +1,21 @@
+{
+  "cases": [
+    [
+      "b14-delayed",
+      "none",
+      "b14-delayed",
+      0,
+      58
+    ],
+    [
+      "b14-temporary",
+      "none",
+      "b14-temporary",
+      0,
+      58
+    ]
+  ],
+  "deadline": 100.0,
+  "attempts": 8,
+  "legacy": false
+}

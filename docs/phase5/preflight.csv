@@ -1,0 +1,13 @@
+scenario,target,start,category,ground_height_m,supporting_boxes,collision_box_overlaps
+entry-east,"0.86,-0.35,0,15",default,open,0.0,1,0
+living-rug,"-1.32,0.70,0.005,75",default,living clutter,0.005,1,0
+table-north,"-1.51,1.49,0.376,65",default,elevated,0.005,1,0
+dining-west,"1.97,-1.91,0,108",default,dining clutter,0.0,1,0
+kitchen-aisle,"2.54,1.60,0.008,105",default,kitchen clutter,0.008,1,0
+sofa-recess,"-2.86,1.88,0.005,70",default,under furniture,0.005,1,0
+entry-from-table,"0.82,0.42,0,120",table_view,open,0.0,1,0
+table-south,"-1.78,1.16,0.376,120",kitchen_view,elevated,0.005,1,0
+living-from-kitchen,"-1.27,0.84,0.005,140",kitchen_view,living clutter,0.005,1,0
+dining-east,"2.46,-2.04,0,72",kitchen_view,dining clutter,0.0,1,0
+kitchen-east,"2.72,1.33,0.008,35",table_view,kitchen clutter,0.008,1,0
+refrigerator-recess,"3.51,0.67,0.008,115",kitchen_view,behind appliance,0.008,1,0

@@ -1,0 +1,2 @@
+case,state,reason,measured_linear_mps,measured_angular_radps
+stale,failed,Stale or missing LiDAR,0.0,0.0

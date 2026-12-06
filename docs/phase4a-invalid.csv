@@ -1,0 +1,2 @@
+case,state,reason,measured_linear_mps,measured_angular_radps
+invalid,rejected,Goal has insufficient clearance or is outside the map,1.3063531164704232e-17,-1.314881120481502e-18

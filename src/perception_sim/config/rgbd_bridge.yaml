@@ -1,0 +1,36 @@
+- ros_topic_name: /rgbd/image
+  gz_topic_name: /rgbd/image
+  ros_type_name: sensor_msgs/msg/Image
+  gz_type_name: gz.msgs.Image
+  direction: GZ_TO_ROS
+  qos_profile: SENSOR_DATA
+  lazy: true
+  frame_id: rgbd_optical_frame
+
+- ros_topic_name: /rgbd/depth_image
+  gz_topic_name: /rgbd/depth_image
+  ros_type_name: sensor_msgs/msg/Image
+  gz_type_name: gz.msgs.Image
+  direction: GZ_TO_ROS
+  qos_profile: SENSOR_DATA
+  lazy: true
+  frame_id: rgbd_optical_frame
+
+- ros_topic_name: /rgbd/camera_info
+  gz_topic_name: /rgbd/camera_info
+  ros_type_name: sensor_msgs/msg/CameraInfo
+  gz_type_name: gz.msgs.CameraInfo
+  direction: GZ_TO_ROS
+  qos_profile: SENSOR_DATA
+  lazy: true
+  frame_id: rgbd_optical_frame
+
+# Native Harmonic point coordinates use +X forward, +Y left, +Z up.
+- ros_topic_name: /rgbd/points
+  gz_topic_name: /rgbd/points
+  ros_type_name: sensor_msgs/msg/PointCloud2
+  gz_type_name: gz.msgs.PointCloudPacked
+  direction: GZ_TO_ROS
+  qos_profile: SENSOR_DATA
+  lazy: true
+  frame_id: rgbd_link

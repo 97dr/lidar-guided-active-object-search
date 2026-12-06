@@ -1,0 +1,1235 @@
+{
+  "cases": [
+    {
+      "case": "table",
+      "run": "run-00",
+      "pose": [
+        -0.0999999999999999,
+        -4.365696334086567e-31,
+        0.0
+      ],
+      "initial_outcome": "invalid",
+      "initial_frame_statuses": [],
+      "raw_spawn_negative_frames": 12,
+      "prior_sha256": "c3f9a512569e00417bd3d376a86261f4fe6b057301f5ae4bb19cc2b4d3e976fb",
+      "candidates_sha256": "86390b372272846bdd0d5ff4faceaaa22bffb09394005c7eb495ae00d868a9b7",
+      "cache_sha256": "c8c2def7825d8978b60136cb0c9257549f2ecc012f3d3dc2d5f0675bdc539659",
+      "posterior_sha256": "c3f9a512569e00417bd3d376a86261f4fe6b057301f5ae4bb19cc2b4d3e976fb",
+      "raw_scan_sha256": "f3412da00cecbc9d4069a130ec022f21ba775df5598e6d78525fdfa69b370a35",
+      "live_hits": 0,
+      "selected_id": 314,
+      "selected_pose": [
+        -4.225,
+        2.0250000000000004,
+        1.5707963267948966
+      ],
+      "expected_detection": 0.010170048051025874,
+      "path_cost_m": 5.315254326381652,
+      "utility": 0.005666517177633368,
+      "first_path": [
+        [
+          -0.0999999999999999,
+          -1.0320355561192838e-30
+        ],
+        [
+          -3.075,
+          0.375
+        ],
+        [
+          -3.375,
+          0.5750000000000002
+        ],
+        [
+          -3.775,
+          1.375
+        ],
+        [
+          -4.225,
+          2.0250000000000004
+        ]
+      ],
+      "first_path_sha256": "4acb3e3d1c028e115bec087b37e2584af1fb143bc4ce46581b05baa478558a50",
+      "first_path_length_m": 5.0440930456266475,
+      "termination": "target_confirmed",
+      "scan_equal": true,
+      "same_scan_finite_mask": true,
+      "max_scan_difference_m": 0.0,
+      "rms_scan_difference_m": 0.0
+    },
+    {
+      "case": "bedroom_floor",
+      "run": "run-01",
+      "pose": [
+        -0.0999999999999999,
+        -1.4081617334327518e-30,
+        0.0
+      ],
+      "initial_outcome": "invalid",
+      "initial_frame_statuses": [],
+      "raw_spawn_negative_frames": 11,
+      "prior_sha256": "c3f9a512569e00417bd3d376a86261f4fe6b057301f5ae4bb19cc2b4d3e976fb",
+      "candidates_sha256": "86390b372272846bdd0d5ff4faceaaa22bffb09394005c7eb495ae00d868a9b7",
+      "cache_sha256": "c8c2def7825d8978b60136cb0c9257549f2ecc012f3d3dc2d5f0675bdc539659",
+      "posterior_sha256": "c3f9a512569e00417bd3d376a86261f4fe6b057301f5ae4bb19cc2b4d3e976fb",
+      "raw_scan_sha256": "702a7b173323b97ce7468de45765572a12b83490149d40977c2bb5be201328d4",
+      "live_hits": 0,
+      "selected_id": 314,
+      "selected_pose": [
+        -4.225,
+        2.0250000000000004,
+        1.5707963267948966
+      ],
+      "expected_detection": 0.010170048051025874,
+      "path_cost_m": 5.315254326381652,
+      "utility": 0.005666517177633368,
+      "first_path": [
+        [
+          -0.0999999999999999,
+          -1.712594932003265e-30
+        ],
+        [
+          -3.075,
+          0.375
+        ],
+        [
+          -3.375,
+          0.5750000000000002
+        ],
+        [
+          -3.775,
+          1.375
+        ],
+        [
+          -4.225,
+          2.0250000000000004
+        ]
+      ],
+      "first_path_sha256": "905a924185ad4ebf215266f55d2d8b26eadc0d5b678282e7501fe4958fc44257",
+      "first_path_length_m": 5.0440930456266475,
+      "termination": "viewpoint_budget",
+      "scan_equal": false,
+      "same_scan_finite_mask": true,
+      "max_scan_difference_m": 0.03665626049041748,
+      "rms_scan_difference_m": 0.014325033873319626
+    },
+    {
+      "case": "kitchen_floor",
+      "run": "run-02",
+      "pose": [
+        -0.09999999999999991,
+        -2.8880314429279355e-31,
+        0.0
+      ],
+      "initial_outcome": "invalid",
+      "initial_frame_statuses": [],
+      "raw_spawn_negative_frames": 12,
+      "prior_sha256": "c3f9a512569e00417bd3d376a86261f4fe6b057301f5ae4bb19cc2b4d3e976fb",
+      "candidates_sha256": "86390b372272846bdd0d5ff4faceaaa22bffb09394005c7eb495ae00d868a9b7",
+      "cache_sha256": "c8c2def7825d8978b60136cb0c9257549f2ecc012f3d3dc2d5f0675bdc539659",
+      "posterior_sha256": "c3f9a512569e00417bd3d376a86261f4fe6b057301f5ae4bb19cc2b4d3e976fb",
+      "raw_scan_sha256": "1ee7fb227e921ef42eb773831f016e6213ccede8e2d3eb10366a4c2523d3a06a",
+      "live_hits": 0,
+      "selected_id": 314,
+      "selected_pose": [
+        -4.225,
+        2.0250000000000004,
+        1.5707963267948966
+      ],
+      "expected_detection": 0.010170048051025874,
+      "path_cost_m": 5.315254326381652,
+      "utility": 0.005666517177633368,
+      "first_path": [
+        [
+          -0.09499999999999989,
+          -9.57193888084356e-31
+        ],
+        [
+          -3.075,
+          0.375
+        ],
+        [
+          -3.375,
+          0.5750000000000002
+        ],
+        [
+          -3.775,
+          1.375
+        ],
+        [
+          -4.225,
+          2.0250000000000004
+        ]
+      ],
+      "first_path_sha256": "eb8027635e31271a6ce2e79cbe42b2be18ca076260c80668f43dcfff37445a54",
+      "first_path_length_m": 5.049053856111382,
+      "termination": "viewpoint_budget",
+      "scan_equal": false,
+      "same_scan_finite_mask": true,
+      "max_scan_difference_m": 0.051831960678100586,
+      "rms_scan_difference_m": 0.014086447656154633
+    },
+    {
+      "case": "dining",
+      "run": "run-03",
+      "pose": [
+        -0.0999999999999999,
+        -6.593051257165508e-31,
+        0.0
+      ],
+      "initial_outcome": "invalid",
+      "initial_frame_statuses": [],
+      "raw_spawn_negative_frames": 15,
+      "prior_sha256": "c3f9a512569e00417bd3d376a86261f4fe6b057301f5ae4bb19cc2b4d3e976fb",
+      "candidates_sha256": "86390b372272846bdd0d5ff4faceaaa22bffb09394005c7eb495ae00d868a9b7",
+      "cache_sha256": "c8c2def7825d8978b60136cb0c9257549f2ecc012f3d3dc2d5f0675bdc539659",
+      "posterior_sha256": "c3f9a512569e00417bd3d376a86261f4fe6b057301f5ae4bb19cc2b4d3e976fb",
+      "raw_scan_sha256": "90e36f1d615549c328b3ea8fb55288821d3af0802f00391de779066682999527",
+      "live_hits": 0,
+      "selected_id": 314,
+      "selected_pose": [
+        -4.225,
+        2.0250000000000004,
+        1.5707963267948966
+      ],
+      "expected_detection": 0.010170048051025874,
+      "path_cost_m": 5.315254326381652,
+      "utility": 0.005666517177633368,
+      "first_path": [
+        [
+          -0.1049999999999999,
+          -1.5620164030970842e-30
+        ],
+        [
+          -3.075,
+          0.375
+        ],
+        [
+          -3.375,
+          0.5750000000000002
+        ],
+        [
+          -3.775,
+          1.375
+        ],
+        [
+          -4.225,
+          2.0250000000000004
+        ]
+      ],
+      "first_path_sha256": "ef67c43e5558b5dbe45aff2c642ce7f2a2cfc8acfdb1dd987bd60de8b2e6e7ad",
+      "first_path_length_m": 5.039132365540722,
+      "termination": "viewpoint_budget",
+      "scan_equal": false,
+      "same_scan_finite_mask": true,
+      "max_scan_difference_m": 0.04663538932800293,
+      "rms_scan_difference_m": 0.015127758495509624
+    },
+    {
+      "case": "none",
+      "run": "run-04",
+      "pose": [
+        -0.09999999999999991,
+        -2.186253326087027e-31,
+        0.0
+      ],
+      "initial_outcome": "invalid",
+      "initial_frame_statuses": [],
+      "raw_spawn_negative_frames": 14,
+      "prior_sha256": "c3f9a512569e00417bd3d376a86261f4fe6b057301f5ae4bb19cc2b4d3e976fb",
+      "candidates_sha256": "86390b372272846bdd0d5ff4faceaaa22bffb09394005c7eb495ae00d868a9b7",
+      "cache_sha256": "c8c2def7825d8978b60136cb0c9257549f2ecc012f3d3dc2d5f0675bdc539659",
+      "posterior_sha256": "c3f9a512569e00417bd3d376a86261f4fe6b057301f5ae4bb19cc2b4d3e976fb",
+      "raw_scan_sha256": "f3412da00cecbc9d4069a130ec022f21ba775df5598e6d78525fdfa69b370a35",
+      "live_hits": 0,
+      "selected_id": 314,
+      "selected_pose": [
+        -4.225,
+        2.0250000000000004,
+        1.5707963267948966
+      ],
+      "expected_detection": 0.010170048051025874,
+      "path_cost_m": 5.315254326381652,
+      "utility": 0.005666517177633368,
+      "first_path": [
+        [
+          -0.0999999999999999,
+          -1.1870233327824342e-30
+        ],
+        [
+          -3.075,
+          0.375
+        ],
+        [
+          -3.375,
+          0.5750000000000002
+        ],
+        [
+          -3.775,
+          1.375
+        ],
+        [
+          -4.225,
+          2.0250000000000004
+        ]
+      ],
+      "first_path_sha256": "5c6a23877a06849621521ca1d27a60d34c0df89553075b61a6d8698a1e519535",
+      "first_path_length_m": 5.0440930456266475,
+      "termination": "viewpoint_budget",
+      "scan_equal": true,
+      "same_scan_finite_mask": true,
+      "max_scan_difference_m": 0.0,
+      "rms_scan_difference_m": 0.0
+    }
+  ],
+  "top10": {
+    "table": [
+      {
+        "id": 314,
+        "pose": [
+          -4.225,
+          2.0250000000000004,
+          1.5707963267948966
+        ],
+        "expected_detection": 0.010170048051025874,
+        "path_cost_m": 5.315254326381652,
+        "turn_equivalent_m": 0.3141592653589793,
+        "utility": 0.005666517177633368,
+        "visible_hypotheses": 57,
+        "covered_mass": 0.024056603773584904
+      },
+      {
+        "id": 323,
+        "pose": [
+          -3.375,
+          2.0250000000000004,
+          2.356194490192345
+        ],
+        "expected_detection": 0.009995736306808039,
+        "path_cost_m": 4.96317279836452,
+        "turn_equivalent_m": 0.47123889803846897,
+        "utility": 0.005648206949685647,
+        "visible_hypotheses": 60,
+        "covered_mass": 0.025322740814299895
+      },
+      {
+        "id": 208,
+        "pose": [
+          -0.8250000000000002,
+          0.3250000000000002,
+          0.0
+        ],
+        "expected_detection": 0.006086081101930429,
+        "path_cost_m": 0.859619407771256,
+        "turn_equivalent_m": 0.0,
+        "utility": 0.0053983855757134235,
+        "visible_hypotheses": 39,
+        "covered_mass": 0.016459781529294934
+      },
+      {
+        "id": 216,
+        "pose": [
+          0.025000000000000355,
+          0.3250000000000002,
+          0.0
+        ],
+        "expected_detection": 0.0054930582908947765,
+        "path_cost_m": 0.37677669529663693,
+        "turn_equivalent_m": 0.0,
+        "utility": 0.005191636934657467,
+        "visible_hypotheses": 37,
+        "covered_mass": 0.015615690168818273
+      },
+      {
+        "id": 392,
+        "pose": [
+          -5.075,
+          2.875000000000001,
+          0.0
+        ],
+        "expected_detection": 0.010186690086283368,
+        "path_cost_m": 6.51733585439878,
+        "turn_equivalent_m": 0.0,
+        "utility": 0.004972821402764343,
+        "visible_hypotheses": 57,
+        "covered_mass": 0.024056603773584904
+      },
+      {
+        "id": 305,
+        "pose": [
+          -5.075,
+          2.0250000000000004,
+          0.7853981633974483
+        ],
+        "expected_detection": 0.009873702188410341,
+        "path_cost_m": 6.048097038856269,
+        "turn_equivalent_m": 0.15707963267948966,
+        "utility": 0.004909560851181734,
+        "visible_hypotheses": 62,
+        "covered_mass": 0.026166832174776555
+      },
+      {
+        "id": 224,
+        "pose": [
+          0.8750000000000009,
+          0.3250000000000002,
+          0.0
+        ],
+        "expected_detection": 0.0057740192587014336,
+        "path_cost_m": 1.1096194077712558,
+        "turn_equivalent_m": 0.0,
+        "utility": 0.004886323732484429,
+        "visible_hypotheses": 40,
+        "covered_mass": 0.016881827209533268
+      },
+      {
+        "id": 212,
+        "pose": [
+          -0.8250000000000002,
+          0.3250000000000002,
+          -3.141592653589793
+        ],
+        "expected_detection": 0.005910587514130549,
+        "path_cost_m": 0.859619407771256,
+        "turn_equivalent_m": 0.6283185307179586,
+        "utility": 0.004720237163339178,
+        "visible_hypotheses": 38,
+        "covered_mass": 0.016037735849056604
+      },
+      {
+        "id": 204,
+        "pose": [
+          -1.6749999999999998,
+          0.3250000000000002,
+          -3.141592653589793
+        ],
+        "expected_detection": 0.006556051707391413,
+        "path_cost_m": 1.7096194077712565,
+        "turn_equivalent_m": 0.6283185307179586,
+        "utility": 0.004685701356600041,
+        "visible_hypotheses": 45,
+        "covered_mass": 0.01899205561072492
+      },
+      {
+        "id": 240,
+        "pose": [
+          2.575,
+          0.3250000000000002,
+          0.0
+        ],
+        "expected_detection": 0.006914770240928282,
+        "path_cost_m": 2.8096194077712537,
+        "turn_equivalent_m": 0.0,
+        "utility": 0.004667074714711279,
+        "visible_hypotheses": 45,
+        "covered_mass": 0.01899205561072492
+      }
+    ],
+    "bedroom_floor": [
+      {
+        "id": 314,
+        "pose": [
+          -4.225,
+          2.0250000000000004,
+          1.5707963267948966
+        ],
+        "expected_detection": 0.010170048051025874,
+        "path_cost_m": 5.315254326381652,
+        "turn_equivalent_m": 0.3141592653589793,
+        "utility": 0.005666517177633368,
+        "visible_hypotheses": 57,
+        "covered_mass": 0.024056603773584904
+      },
+      {
+        "id": 323,
+        "pose": [
+          -3.375,
+          2.0250000000000004,
+          2.356194490192345
+        ],
+        "expected_detection": 0.009995736306808039,
+        "path_cost_m": 4.96317279836452,
+        "turn_equivalent_m": 0.47123889803846897,
+        "utility": 0.005648206949685647,
+        "visible_hypotheses": 60,
+        "covered_mass": 0.025322740814299895
+      },
+      {
+        "id": 208,
+        "pose": [
+          -0.8250000000000002,
+          0.3250000000000002,
+          0.0
+        ],
+        "expected_detection": 0.006086081101930429,
+        "path_cost_m": 0.859619407771256,
+        "turn_equivalent_m": 0.0,
+        "utility": 0.0053983855757134235,
+        "visible_hypotheses": 39,
+        "covered_mass": 0.016459781529294934
+      },
+      {
+        "id": 216,
+        "pose": [
+          0.025000000000000355,
+          0.3250000000000002,
+          0.0
+        ],
+        "expected_detection": 0.0054930582908947765,
+        "path_cost_m": 0.37677669529663693,
+        "turn_equivalent_m": 0.0,
+        "utility": 0.005191636934657467,
+        "visible_hypotheses": 37,
+        "covered_mass": 0.015615690168818273
+      },
+      {
+        "id": 392,
+        "pose": [
+          -5.075,
+          2.875000000000001,
+          0.0
+        ],
+        "expected_detection": 0.010186690086283368,
+        "path_cost_m": 6.51733585439878,
+        "turn_equivalent_m": 0.0,
+        "utility": 0.004972821402764343,
+        "visible_hypotheses": 57,
+        "covered_mass": 0.024056603773584904
+      },
+      {
+        "id": 305,
+        "pose": [
+          -5.075,
+          2.0250000000000004,
+          0.7853981633974483
+        ],
+        "expected_detection": 0.009873702188410341,
+        "path_cost_m": 6.048097038856269,
+        "turn_equivalent_m": 0.15707963267948966,
+        "utility": 0.004909560851181734,
+        "visible_hypotheses": 62,
+        "covered_mass": 0.026166832174776555
+      },
+      {
+        "id": 224,
+        "pose": [
+          0.8750000000000009,
+          0.3250000000000002,
+          0.0
+        ],
+        "expected_detection": 0.0057740192587014336,
+        "path_cost_m": 1.1096194077712558,
+        "turn_equivalent_m": 0.0,
+        "utility": 0.004886323732484429,
+        "visible_hypotheses": 40,
+        "covered_mass": 0.016881827209533268
+      },
+      {
+        "id": 212,
+        "pose": [
+          -0.8250000000000002,
+          0.3250000000000002,
+          -3.141592653589793
+        ],
+        "expected_detection": 0.005910587514130549,
+        "path_cost_m": 0.859619407771256,
+        "turn_equivalent_m": 0.6283185307179586,
+        "utility": 0.004720237163339178,
+        "visible_hypotheses": 38,
+        "covered_mass": 0.016037735849056604
+      },
+      {
+        "id": 204,
+        "pose": [
+          -1.6749999999999998,
+          0.3250000000000002,
+          -3.141592653589793
+        ],
+        "expected_detection": 0.006556051707391413,
+        "path_cost_m": 1.7096194077712565,
+        "turn_equivalent_m": 0.6283185307179586,
+        "utility": 0.004685701356600041,
+        "visible_hypotheses": 45,
+        "covered_mass": 0.01899205561072492
+      },
+      {
+        "id": 240,
+        "pose": [
+          2.575,
+          0.3250000000000002,
+          0.0
+        ],
+        "expected_detection": 0.006914770240928282,
+        "path_cost_m": 2.8096194077712537,
+        "turn_equivalent_m": 0.0,
+        "utility": 0.004667074714711279,
+        "visible_hypotheses": 45,
+        "covered_mass": 0.01899205561072492
+      }
+    ],
+    "kitchen_floor": [
+      {
+        "id": 314,
+        "pose": [
+          -4.225,
+          2.0250000000000004,
+          1.5707963267948966
+        ],
+        "expected_detection": 0.010170048051025874,
+        "path_cost_m": 5.315254326381652,
+        "turn_equivalent_m": 0.3141592653589793,
+        "utility": 0.005666517177633368,
+        "visible_hypotheses": 57,
+        "covered_mass": 0.024056603773584904
+      },
+      {
+        "id": 323,
+        "pose": [
+          -3.375,
+          2.0250000000000004,
+          2.356194490192345
+        ],
+        "expected_detection": 0.009995736306808039,
+        "path_cost_m": 4.96317279836452,
+        "turn_equivalent_m": 0.47123889803846897,
+        "utility": 0.005648206949685647,
+        "visible_hypotheses": 60,
+        "covered_mass": 0.025322740814299895
+      },
+      {
+        "id": 208,
+        "pose": [
+          -0.8250000000000002,
+          0.3250000000000002,
+          0.0
+        ],
+        "expected_detection": 0.006086081101930429,
+        "path_cost_m": 0.859619407771256,
+        "turn_equivalent_m": 0.0,
+        "utility": 0.0053983855757134235,
+        "visible_hypotheses": 39,
+        "covered_mass": 0.016459781529294934
+      },
+      {
+        "id": 216,
+        "pose": [
+          0.025000000000000355,
+          0.3250000000000002,
+          0.0
+        ],
+        "expected_detection": 0.0054930582908947765,
+        "path_cost_m": 0.37677669529663693,
+        "turn_equivalent_m": 0.0,
+        "utility": 0.005191636934657467,
+        "visible_hypotheses": 37,
+        "covered_mass": 0.015615690168818273
+      },
+      {
+        "id": 392,
+        "pose": [
+          -5.075,
+          2.875000000000001,
+          0.0
+        ],
+        "expected_detection": 0.010186690086283368,
+        "path_cost_m": 6.51733585439878,
+        "turn_equivalent_m": 0.0,
+        "utility": 0.004972821402764343,
+        "visible_hypotheses": 57,
+        "covered_mass": 0.024056603773584904
+      },
+      {
+        "id": 305,
+        "pose": [
+          -5.075,
+          2.0250000000000004,
+          0.7853981633974483
+        ],
+        "expected_detection": 0.009873702188410341,
+        "path_cost_m": 6.048097038856269,
+        "turn_equivalent_m": 0.15707963267948966,
+        "utility": 0.004909560851181734,
+        "visible_hypotheses": 62,
+        "covered_mass": 0.026166832174776555
+      },
+      {
+        "id": 224,
+        "pose": [
+          0.8750000000000009,
+          0.3250000000000002,
+          0.0
+        ],
+        "expected_detection": 0.0057740192587014336,
+        "path_cost_m": 1.1096194077712558,
+        "turn_equivalent_m": 0.0,
+        "utility": 0.004886323732484429,
+        "visible_hypotheses": 40,
+        "covered_mass": 0.016881827209533268
+      },
+      {
+        "id": 212,
+        "pose": [
+          -0.8250000000000002,
+          0.3250000000000002,
+          -3.141592653589793
+        ],
+        "expected_detection": 0.005910587514130549,
+        "path_cost_m": 0.859619407771256,
+        "turn_equivalent_m": 0.6283185307179586,
+        "utility": 0.004720237163339178,
+        "visible_hypotheses": 38,
+        "covered_mass": 0.016037735849056604
+      },
+      {
+        "id": 204,
+        "pose": [
+          -1.6749999999999998,
+          0.3250000000000002,
+          -3.141592653589793
+        ],
+        "expected_detection": 0.006556051707391413,
+        "path_cost_m": 1.7096194077712565,
+        "turn_equivalent_m": 0.6283185307179586,
+        "utility": 0.004685701356600041,
+        "visible_hypotheses": 45,
+        "covered_mass": 0.01899205561072492
+      },
+      {
+        "id": 240,
+        "pose": [
+          2.575,
+          0.3250000000000002,
+          0.0
+        ],
+        "expected_detection": 0.006914770240928282,
+        "path_cost_m": 2.8096194077712537,
+        "turn_equivalent_m": 0.0,
+        "utility": 0.004667074714711279,
+        "visible_hypotheses": 45,
+        "covered_mass": 0.01899205561072492
+      }
+    ],
+    "dining": [
+      {
+        "id": 314,
+        "pose": [
+          -4.225,
+          2.0250000000000004,
+          1.5707963267948966
+        ],
+        "expected_detection": 0.010170048051025874,
+        "path_cost_m": 5.315254326381652,
+        "turn_equivalent_m": 0.3141592653589793,
+        "utility": 0.005666517177633368,
+        "visible_hypotheses": 57,
+        "covered_mass": 0.024056603773584904
+      },
+      {
+        "id": 323,
+        "pose": [
+          -3.375,
+          2.0250000000000004,
+          2.356194490192345
+        ],
+        "expected_detection": 0.009995736306808039,
+        "path_cost_m": 4.96317279836452,
+        "turn_equivalent_m": 0.47123889803846897,
+        "utility": 0.005648206949685647,
+        "visible_hypotheses": 60,
+        "covered_mass": 0.025322740814299895
+      },
+      {
+        "id": 208,
+        "pose": [
+          -0.8250000000000002,
+          0.3250000000000002,
+          0.0
+        ],
+        "expected_detection": 0.006086081101930429,
+        "path_cost_m": 0.859619407771256,
+        "turn_equivalent_m": 0.0,
+        "utility": 0.0053983855757134235,
+        "visible_hypotheses": 39,
+        "covered_mass": 0.016459781529294934
+      },
+      {
+        "id": 216,
+        "pose": [
+          0.025000000000000355,
+          0.3250000000000002,
+          0.0
+        ],
+        "expected_detection": 0.0054930582908947765,
+        "path_cost_m": 0.37677669529663693,
+        "turn_equivalent_m": 0.0,
+        "utility": 0.005191636934657467,
+        "visible_hypotheses": 37,
+        "covered_mass": 0.015615690168818273
+      },
+      {
+        "id": 392,
+        "pose": [
+          -5.075,
+          2.875000000000001,
+          0.0
+        ],
+        "expected_detection": 0.010186690086283368,
+        "path_cost_m": 6.51733585439878,
+        "turn_equivalent_m": 0.0,
+        "utility": 0.004972821402764343,
+        "visible_hypotheses": 57,
+        "covered_mass": 0.024056603773584904
+      },
+      {
+        "id": 305,
+        "pose": [
+          -5.075,
+          2.0250000000000004,
+          0.7853981633974483
+        ],
+        "expected_detection": 0.009873702188410341,
+        "path_cost_m": 6.048097038856269,
+        "turn_equivalent_m": 0.15707963267948966,
+        "utility": 0.004909560851181734,
+        "visible_hypotheses": 62,
+        "covered_mass": 0.026166832174776555
+      },
+      {
+        "id": 224,
+        "pose": [
+          0.8750000000000009,
+          0.3250000000000002,
+          0.0
+        ],
+        "expected_detection": 0.0057740192587014336,
+        "path_cost_m": 1.1096194077712558,
+        "turn_equivalent_m": 0.0,
+        "utility": 0.004886323732484429,
+        "visible_hypotheses": 40,
+        "covered_mass": 0.016881827209533268
+      },
+      {
+        "id": 212,
+        "pose": [
+          -0.8250000000000002,
+          0.3250000000000002,
+          -3.141592653589793
+        ],
+        "expected_detection": 0.005910587514130549,
+        "path_cost_m": 0.859619407771256,
+        "turn_equivalent_m": 0.6283185307179586,
+        "utility": 0.004720237163339178,
+        "visible_hypotheses": 38,
+        "covered_mass": 0.016037735849056604
+      },
+      {
+        "id": 204,
+        "pose": [
+          -1.6749999999999998,
+          0.3250000000000002,
+          -3.141592653589793
+        ],
+        "expected_detection": 0.006556051707391413,
+        "path_cost_m": 1.7096194077712565,
+        "turn_equivalent_m": 0.6283185307179586,
+        "utility": 0.004685701356600041,
+        "visible_hypotheses": 45,
+        "covered_mass": 0.01899205561072492
+      },
+      {
+        "id": 240,
+        "pose": [
+          2.575,
+          0.3250000000000002,
+          0.0
+        ],
+        "expected_detection": 0.006914770240928282,
+        "path_cost_m": 2.8096194077712537,
+        "turn_equivalent_m": 0.0,
+        "utility": 0.004667074714711279,
+        "visible_hypotheses": 45,
+        "covered_mass": 0.01899205561072492
+      }
+    ],
+    "none": [
+      {
+        "id": 314,
+        "pose": [
+          -4.225,
+          2.0250000000000004,
+          1.5707963267948966
+        ],
+        "expected_detection": 0.010170048051025874,
+        "path_cost_m": 5.315254326381652,
+        "turn_equivalent_m": 0.3141592653589793,
+        "utility": 0.005666517177633368,
+        "visible_hypotheses": 57,
+        "covered_mass": 0.024056603773584904
+      },
+      {
+        "id": 323,
+        "pose": [
+          -3.375,
+          2.0250000000000004,
+          2.356194490192345
+        ],
+        "expected_detection": 0.009995736306808039,
+        "path_cost_m": 4.96317279836452,
+        "turn_equivalent_m": 0.47123889803846897,
+        "utility": 0.005648206949685647,
+        "visible_hypotheses": 60,
+        "covered_mass": 0.025322740814299895
+      },
+      {
+        "id": 208,
+        "pose": [
+          -0.8250000000000002,
+          0.3250000000000002,
+          0.0
+        ],
+        "expected_detection": 0.006086081101930429,
+        "path_cost_m": 0.859619407771256,
+        "turn_equivalent_m": 0.0,
+        "utility": 0.0053983855757134235,
+        "visible_hypotheses": 39,
+        "covered_mass": 0.016459781529294934
+      },
+      {
+        "id": 216,
+        "pose": [
+          0.025000000000000355,
+          0.3250000000000002,
+          0.0
+        ],
+        "expected_detection": 0.0054930582908947765,
+        "path_cost_m": 0.37677669529663693,
+        "turn_equivalent_m": 0.0,
+        "utility": 0.005191636934657467,
+        "visible_hypotheses": 37,
+        "covered_mass": 0.015615690168818273
+      },
+      {
+        "id": 392,
+        "pose": [
+          -5.075,
+          2.875000000000001,
+          0.0
+        ],
+        "expected_detection": 0.010186690086283368,
+        "path_cost_m": 6.51733585439878,
+        "turn_equivalent_m": 0.0,
+        "utility": 0.004972821402764343,
+        "visible_hypotheses": 57,
+        "covered_mass": 0.024056603773584904
+      },
+      {
+        "id": 305,
+        "pose": [
+          -5.075,
+          2.0250000000000004,
+          0.7853981633974483
+        ],
+        "expected_detection": 0.009873702188410341,
+        "path_cost_m": 6.048097038856269,
+        "turn_equivalent_m": 0.15707963267948966,
+        "utility": 0.004909560851181734,
+        "visible_hypotheses": 62,
+        "covered_mass": 0.026166832174776555
+      },
+      {
+        "id": 224,
+        "pose": [
+          0.8750000000000009,
+          0.3250000000000002,
+          0.0
+        ],
+        "expected_detection": 0.0057740192587014336,
+        "path_cost_m": 1.1096194077712558,
+        "turn_equivalent_m": 0.0,
+        "utility": 0.004886323732484429,
+        "visible_hypotheses": 40,
+        "covered_mass": 0.016881827209533268
+      },
+      {
+        "id": 212,
+        "pose": [
+          -0.8250000000000002,
+          0.3250000000000002,
+          -3.141592653589793
+        ],
+        "expected_detection": 0.005910587514130549,
+        "path_cost_m": 0.859619407771256,
+        "turn_equivalent_m": 0.6283185307179586,
+        "utility": 0.004720237163339178,
+        "visible_hypotheses": 38,
+        "covered_mass": 0.016037735849056604
+      },
+      {
+        "id": 204,
+        "pose": [
+          -1.6749999999999998,
+          0.3250000000000002,
+          -3.141592653589793
+        ],
+        "expected_detection": 0.006556051707391413,
+        "path_cost_m": 1.7096194077712565,
+        "turn_equivalent_m": 0.6283185307179586,
+        "utility": 0.004685701356600041,
+        "visible_hypotheses": 45,
+        "covered_mass": 0.01899205561072492
+      },
+      {
+        "id": 240,
+        "pose": [
+          2.575,
+          0.3250000000000002,
+          0.0
+        ],
+        "expected_detection": 0.006914770240928282,
+        "path_cost_m": 2.8096194077712537,
+        "turn_equivalent_m": 0.0,
+        "utility": 0.004667074714711279,
+        "visible_hypotheses": 45,
+        "covered_mass": 0.01899205561072492
+      }
+    ]
+  },
+  "replay": [
+    {
+      "evaluation_label": "table",
+      "evaluation_target_pose": [
+        -4.1,
+        3.15,
+        0.376,
+        90.0
+      ],
+      "selected_id": 314,
+      "utility": 0.005666517177633368
+    },
+    {
+      "evaluation_label": "bedroom_floor",
+      "evaluation_target_pose": [
+        -4.05,
+        -2.55,
+        0.0,
+        0.0
+      ],
+      "selected_id": 314,
+      "utility": 0.005666517177633368
+    },
+    {
+      "evaluation_label": "kitchen_floor",
+      "evaluation_target_pose": [
+        4.85,
+        2.7,
+        0.008,
+        90.0
+      ],
+      "selected_id": 314,
+      "utility": 0.005666517177633368
+    },
+    {
+      "evaluation_label": "dining",
+      "evaluation_target_pose": [
+        3.24,
+        -3.55,
+        0.0,
+        90.0
+      ],
+      "selected_id": 314,
+      "utility": 0.005666517177633368
+    },
+    {
+      "evaluation_label": "none",
+      "evaluation_target_pose": null,
+      "selected_id": 314,
+      "utility": 0.005666517177633368
+    }
+  ],
+  "canonical_files": {
+    "multiroom14_residential.sdf": "3d98b09756b223be3847183a332989f7920059395f54303a17e7ae358b36c586",
+    "multiroom14_collision.yaml": "91eb5bc7eb5a5ed597243e116f8060c08cf50a6105431e6abcfd0a690a85d1ff",
+    "multiroom14_collision.pgm": "244379ce9d4d5cb15a02a50af391a8155dd2bdb090999fd2b112062d3650247e",
+    "multiroom14_lidar_slice.yaml": "343944c76546a6b4b4677a8fe0d8f9e7f29ef3fc147b8371aa3236938d48fb48",
+    "multiroom14_lidar_slice.pgm": "a95eb3b69dd6d2c1cbfe514182880d407f6919c930d61f03b998728f4fb956d5"
+  },
+  "historical": {
+    "logged_first": {
+      "kind": "decision",
+      "policy": "nbv",
+      "decision": 2,
+      "sim_s": 1.416,
+      "pose": [
+        -0.0949999999999999,
+        -2.152734829659977e-31,
+        0.0
+      ],
+      "entropy_before": 6.88940545009272,
+      "outside_before": 0.15,
+      "candidate_count": 552,
+      "reachable_count": 552,
+      "selected_id": 314,
+      "selected_pose": [
+        -4.225,
+        2.0250000000000004,
+        1.5707963267948966
+      ],
+      "expected_detection": 0.010170048051025874,
+      "travel_m": 5.318950235701858,
+      "rotation_equivalent_m": 0.3141592653589793,
+      "utility": 0.0056635604501772034,
+      "planning_ms": 202.92949900249369,
+      "path_cost_ms": 195.02218100024038,
+      "visibility_ms": 3.250608999223914,
+      "explanation": "Highest eligible utility 0.00566 = 0.01017 - 0.0008 \u00d7 (5.319 m + 0.314 m)",
+      "alternate": {
+        "id": 323,
+        "pose": [
+          -3.375,
+          2.0250000000000004,
+          2.356194490192345
+        ],
+        "expected_detection": 0.009995736306808039,
+        "travel_m": 4.966868707684727,
+        "rotation_equivalent_m": 0.47123889803846897,
+        "utility": 0.005645250222229482
+      },
+      "predicted_a_star_m": 5.049053856111382,
+      "best_using_pre_observation_belief": null,
+      "live_hits": 0,
+      "candidate_headings_excluded_by_live": 0,
+      "shortlist_routes_rejected_by_live": 0,
+      "best_without_live_evidence": null,
+      "best_with_live_evidence": 314,
+      "nominal_best_excluded_by_live": false
+    },
+    "selected_likelihood_by_support": {
+      "coffee_table": {
+        "nonzero_hypotheses": 12,
+        "expected_detection": 0.003922066574892197
+      },
+      "floor": {
+        "nonzero_hypotheses": 45,
+        "expected_detection": 0.006247981113142148
+      }
+    },
+    "first_observation": {
+      "kind": "result",
+      "policy": "nbv",
+      "decision": 1,
+      "sim_s": 0.362,
+      "pose": [
+        -0.09499999999999993,
+        -1.4225621472258147e-31,
+        0.0
+      ],
+      "entropy_before": 6.88940545009272,
+      "outside_before": 0.15,
+      "candidate_count": 552,
+      "reachable_count": null,
+      "selected_id": null,
+      "selected_pose": [
+        -0.09499999999999993,
+        -1.4225621472258147e-31,
+        0.0
+      ],
+      "expected_detection": null,
+      "travel_m": 0.0,
+      "rotation_equivalent_m": 0.0,
+      "utility": null,
+      "planning_ms": 0.0,
+      "path_cost_ms": 0.0,
+      "visibility_ms": 0.0,
+      "explanation": "Observe the shared initial pose",
+      "observation": "invalid",
+      "navigation": "initial_pose",
+      "entropy_after": 6.88940545009272,
+      "outside_after": 0.15,
+      "frames": 0,
+      "capture_s": null,
+      "likelihood_nonzero": null,
+      "observed_position": null
+    },
+    "best_by_room": {
+      "hallway": {
+        "id": 208,
+        "pose": [
+          -0.8250000000000002,
+          0.3250000000000002,
+          0.0
+        ],
+        "probability": 0.006086081101930429,
+        "geometric_visible": 141,
+        "nonzero_likelihood": 39,
+        "covered_prior_mass": 0.016459781529294934,
+        "path_cost_m": 0.8633153170914619,
+        "turn_equivalent_m": 0.0,
+        "travel_penalty": 0.0006906522536731695,
+        "utility": 0.005395428848257259
+      },
+      "living": {
+        "id": 314,
+        "pose": [
+          -4.225,
+          2.0250000000000004,
+          1.5707963267948966
+        ],
+        "probability": 0.010170048051025874,
+        "geometric_visible": 79,
+        "nonzero_likelihood": 57,
+        "covered_prior_mass": 0.024056603773584904,
+        "path_cost_m": 5.318950235701858,
+        "turn_equivalent_m": 0.3141592653589793,
+        "travel_penalty": 0.00450648760084867,
+        "utility": 0.0056635604501772034
+      },
+      "kitchen": {
+        "id": 290,
+        "pose": [
+          3.425,
+          1.1749999999999998,
+          1.5707963267948966
+        ],
+        "probability": 0.007347417507458674,
+        "geometric_visible": 123,
+        "nonzero_likelihood": 54,
+        "covered_prior_mass": 0.022790466732869902,
+        "path_cost_m": 4.322858481160443,
+        "turn_equivalent_m": 0.3141592653589793,
+        "travel_penalty": 0.003709614197215538,
+        "utility": 0.003637803310243136
+      },
+      "bedroom": {
+        "id": 96,
+        "pose": [
+          -3.375,
+          -2.225,
+          0.0
+        ],
+        "probability": 0.007334687510219079,
+        "geometric_visible": 166,
+        "nonzero_likelihood": 55,
+        "covered_prior_mass": 0.023212512413108233,
+        "path_cost_m": 6.981082270057816,
+        "turn_equivalent_m": 0.0,
+        "travel_penalty": 0.005584865816046253,
+        "utility": 0.0017498216941728264
+      },
+      "dining": {
+        "id": 148,
+        "pose": [
+          2.575,
+          -2.225,
+          -3.141592653589793
+        ],
+        "probability": 0.007360340473854238,
+        "geometric_visible": 178,
+        "nonzero_likelihood": 53,
+        "covered_prior_mass": 0.022368421052631572,
+        "path_cost_m": 7.866361365414873,
+        "turn_equivalent_m": 0.6283185307179586,
+        "travel_penalty": 0.006795743916906265,
+        "utility": 0.0005645965569479727
+      }
+    }
+  }
+}

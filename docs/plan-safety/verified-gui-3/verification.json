@@ -1,0 +1,100 @@
+{
+  "terminals": [
+    {
+      "goal_id": 1,
+      "state": "succeeded",
+      "reason": "Goal and heading reached",
+      "ready_to_observe": false,
+      "localization_ok": true,
+      "health": "",
+      "live_route_hits": 0,
+      "plan_id": 1,
+      "pending_replan_id": null,
+      "replan_count": 1,
+      "path_length_m": 1.709415165967737,
+      "planning_ms": 0.6586180002159381,
+      "scan_match_ms": 4.199125000013737,
+      "scan_inliers": 1.0
+    },
+    {
+      "goal_id": 2,
+      "state": "succeeded",
+      "reason": "Goal and heading reached",
+      "ready_to_observe": false,
+      "localization_ok": true,
+      "health": "",
+      "live_route_hits": 0,
+      "plan_id": 2,
+      "pending_replan_id": null,
+      "replan_count": 2,
+      "path_length_m": 1.625371364232633,
+      "planning_ms": 0.4280469997866021,
+      "scan_match_ms": 4.2682210000748455,
+      "scan_inliers": 1.0
+    },
+    {
+      "goal_id": 3,
+      "state": "succeeded",
+      "reason": "Goal and heading reached",
+      "ready_to_observe": false,
+      "localization_ok": true,
+      "health": "",
+      "live_route_hits": 0,
+      "plan_id": null,
+      "pending_replan_id": null,
+      "replan_count": 2,
+      "path_length_m": 1.4848616421801941,
+      "planning_ms": 0.5045190000600996,
+      "scan_match_ms": 3.2283580003422685,
+      "scan_inliers": 1.0
+    }
+  ],
+  "historical_ids": [
+    1
+  ],
+  "original_marker_points": 20,
+  "latest_marker_points": 2,
+  "latest_plan_id": 2,
+  "fixture_requests": [
+    {
+      "action": "create",
+      "fixture": "history_carton_one",
+      "goal_id": 1,
+      "before_sim_s": 2.252,
+      "after_sim_s": 2.252,
+      "acknowledged": false
+    },
+    {
+      "action": "remove",
+      "fixture": "history_carton_one",
+      "goal_id": 1,
+      "before_sim_s": 10.936,
+      "after_sim_s": 10.936,
+      "acknowledged": false
+    },
+    {
+      "action": "create",
+      "fixture": "history_carton_two",
+      "goal_id": 2,
+      "before_sim_s": 26.878,
+      "after_sim_s": 26.878,
+      "acknowledged": false
+    },
+    {
+      "action": "remove",
+      "fixture": "history_carton_two",
+      "goal_id": 2,
+      "before_sim_s": 28.234,
+      "after_sim_s": 28.234,
+      "acknowledged": false
+    }
+  ],
+  "rviz_path_subscriptions": [
+    "/navigation/original_path",
+    "/navigation/replan_history",
+    "/navigation/trajectory",
+    "/navigation/updated_path"
+  ],
+  "screenshot_saved": false,
+  "explicit_reset_cleared_all_marker_layers": true
+}

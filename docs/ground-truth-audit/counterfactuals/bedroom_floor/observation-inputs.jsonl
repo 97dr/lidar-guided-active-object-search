@@ -1,0 +1,3 @@
+{"states": [], "outcome": "invalid", "pose": [-0.10499999999999998, -2.2035811973300568e-31, 0.0], "likelihood_nonzero": 0, "outside": 0.15}
+{"states": ["negative", "negative", "negative", "negative", "negative", "negative", "negative", "negative"], "outcome": "negative", "pose": [-4.201780923400907, 1.9851179822321532, 1.6063943655381143], "likelihood_nonzero": 59, "outside": 0.15150895777440432}
+{"states": ["negative", "negative", "negative", "negative", "negative", "negative", "negative", "negative"], "outcome": "negative", "pose": [-4.159780923401189, 1.9781179822253034, -0.7482321989922456], "likelihood_nonzero": 44, "outside": 0.15254249380251633}

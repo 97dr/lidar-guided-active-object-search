@@ -1,0 +1,52 @@
+{
+  "scenario": "l2-0",
+  "seed": null,
+  "target": "3.9232227464403735,2.6072343250698946,0.008,-23.289814101766584",
+  "policy": "fixed",
+  "budget": 16,
+  "travel_weight": 0.0008,
+  "live_constraints": true,
+  "reference_marker_m": [
+    3.962718963934262,
+    2.590232889728269,
+    0.032
+  ],
+  "fixtures": null,
+  "start_pose": "default",
+  "sim_seconds": 130.0,
+  "wall_runtime_s": 46.40932308600168,
+  "evaluator_exit": 0,
+  "target_category": null,
+  "termination": "target_confirmed",
+  "success": true,
+  "attempts": 6,
+  "elapsed_sim_s": 41.99,
+  "actual_travel_m": 3.6536597463918374,
+  "truth_samples": 2334,
+  "requested_movements": 5,
+  "successful_movements": 5,
+  "navigation_failures": 0,
+  "invalid_observations": 0,
+  "entropy": 6.614187979989342,
+  "unobserved_mass": 0.8390435688218931,
+  "median_decision_ms": 14.05774799786741,
+  "localization_error_m": 0.018950635857375307,
+  "replans_after_navigation_failure": 0,
+  "shortlist_routes_rejected_by_live": 0,
+  "selected_ids": [
+    216,
+    224,
+    232,
+    240,
+    250
+  ],
+  "live_exclusions": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "terminal_candidate_exclusions": null,
+  "terminal_planning_ms": null
+}

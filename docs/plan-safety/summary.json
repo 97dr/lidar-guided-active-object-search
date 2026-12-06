@@ -1,0 +1,395 @@
+{
+  "verified-gui-1": {
+    "contact_messages": {
+      "/world/residential/model/rover/link/right_wheel/sensor/audit_right_wheel_collision/contact": 23862,
+      "/world/residential/model/rover/link/left_wheel/sensor/audit_left_wheel_collision/contact": 23862,
+      "/world/residential/model/rover/link/base_link/sensor/audit_base_link_rear_ball/contact": 23861
+    },
+    "native_pose_samples": 2664,
+    "obstructions": [
+      {
+        "goal": 1,
+        "fixture": "history_carton_one",
+        "insertion_request_s": 0.308,
+        "removal_ack_s": 9.062,
+        "presence_window_s": [
+          0.318,
+          9.08
+        ],
+        "initial_clearance_m": 0.9039913585765236,
+        "min_circle_clearance_m": 0.2026327793602149,
+        "fixture_contact_samples": 0,
+        "first_contact_s": null,
+        "obstacle_s": 0.5780000000000001,
+        "stop_s": 9.044,
+        "settled_s": 9.656,
+        "replan_ms": 1.012201000321511,
+        "replan_event": "path_replanned",
+        "former_box_min_circle_gap_m": -0.28600699292150183,
+        "nearest_residual_at_detection_m": 1.1839213371276152,
+        "settling_latency_s": 0.6120000000000001,
+        "native_low_speed_latency_s": 0.4000000000000057,
+        "first_zero_cmd_receipt_sim_s": 9.076,
+        "first_low_velocity_sample_s": null,
+        "truth_motion_after_stop_m": 0.047502368740415635,
+        "odom_peak_angular_after_request_radps": 0.0005702644708235496,
+        "odom_peak_speed_after_request_mps": 0.21977272064575146,
+        "cmd_samples_during_hold": 0,
+        "odom_samples_during_hold": 1,
+        "nonzero_cmd_samples_during_hold": 0
+      },
+      {
+        "goal": 2,
+        "fixture": "history_carton_two",
+        "insertion_request_s": 24.892,
+        "removal_ack_s": 26.132,
+        "presence_window_s": [
+          24.904,
+          28.572
+        ],
+        "initial_clearance_m": 0.9236595108449956,
+        "min_circle_clearance_m": 0.20407626576839272,
+        "fixture_contact_samples": 0,
+        "first_contact_s": null,
+        "obstacle_s": 25.16,
+        "stop_s": 28.56,
+        "settled_s": 29.274,
+        "replan_ms": 0.5191529999137856,
+        "replan_event": "path_replanned",
+        "former_box_min_circle_gap_m": -0.28600699292150183,
+        "nearest_residual_at_detection_m": 1.2042068029980175,
+        "settling_latency_s": 0.7140000000000022,
+        "native_low_speed_latency_s": 0.4000000000000057,
+        "first_zero_cmd_receipt_sim_s": 28.58,
+        "first_low_velocity_sample_s": null,
+        "truth_motion_after_stop_m": 0.04492132274663803,
+        "odom_peak_angular_after_request_radps": 0.00020477779387528288,
+        "odom_peak_speed_after_request_mps": 0.2199183856253839,
+        "cmd_samples_during_hold": 0,
+        "odom_samples_during_hold": 1,
+        "nonzero_cmd_samples_during_hold": 0
+      }
+    ],
+    "navigation_outcomes": [
+      "succeeded",
+      "succeeded",
+      "succeeded"
+    ],
+    "final": null
+  },
+  "verified-gui-2": {
+    "contact_messages": {
+      "/world/residential/model/rover/link/right_wheel/sensor/audit_right_wheel_collision/contact": 23852,
+      "/world/residential/model/rover/link/left_wheel/sensor/audit_left_wheel_collision/contact": 23852,
+      "/world/residential/model/rover/link/base_link/sensor/audit_base_link_rear_ball/contact": 23851
+    },
+    "native_pose_samples": 2658,
+    "obstructions": [
+      {
+        "goal": 1,
+        "fixture": "history_carton_one",
+        "insertion_request_s": 0.404,
+        "removal_ack_s": 9.122,
+        "presence_window_s": [
+          0.414,
+          9.122
+        ],
+        "initial_clearance_m": 0.9039919266381273,
+        "min_circle_clearance_m": 0.21619714011613117,
+        "fixture_contact_samples": 0,
+        "first_contact_s": null,
+        "obstacle_s": 0.646,
+        "stop_s": 9.112,
+        "settled_s": 9.758,
+        "replan_ms": 0.4538050002338423,
+        "replan_event": "path_replanned",
+        "former_box_min_circle_gap_m": -0.28600699292150183,
+        "nearest_residual_at_detection_m": 1.1876505613326607,
+        "settling_latency_s": 0.645999999999999,
+        "native_low_speed_latency_s": 0.4000000000000057,
+        "first_zero_cmd_receipt_sim_s": 9.132,
+        "first_low_velocity_sample_s": null,
+        "truth_motion_after_stop_m": 0.04379040901941866,
+        "odom_peak_angular_after_request_radps": 0.007577301289047956,
+        "odom_peak_speed_after_request_mps": 0.21698006104418424,
+        "cmd_samples_during_hold": 0,
+        "odom_samples_during_hold": 1,
+        "nonzero_cmd_samples_during_hold": 0
+      },
+      {
+        "goal": 2,
+        "fixture": "history_carton_two",
+        "insertion_request_s": 25.206,
+        "removal_ack_s": 26.968,
+        "presence_window_s": [
+          25.226,
+          28.966
+        ],
+        "initial_clearance_m": 0.9207071210385809,
+        "min_circle_clearance_m": 0.1860907119162873,
+        "fixture_contact_samples": 0,
+        "first_contact_s": null,
+        "obstacle_s": 25.432,
+        "stop_s": 28.934,
+        "settled_s": 29.58,
+        "replan_ms": 0.4445760000635346,
+        "replan_event": "path_replanned",
+        "former_box_min_circle_gap_m": -0.28600699292150183,
+        "nearest_residual_at_detection_m": 1.195114499502526,
+        "settling_latency_s": 0.6459999999999972,
+        "native_low_speed_latency_s": 0.4000000000000057,
+        "first_zero_cmd_receipt_sim_s": 28.964,
+        "first_low_velocity_sample_s": null,
+        "truth_motion_after_stop_m": 0.046199953652701124,
+        "odom_peak_angular_after_request_radps": 0.00604275973259405,
+        "odom_peak_speed_after_request_mps": 0.21759165369346078,
+        "cmd_samples_during_hold": 0,
+        "odom_samples_during_hold": 1,
+        "nonzero_cmd_samples_during_hold": 0
+      }
+    ],
+    "navigation_outcomes": [
+      "succeeded",
+      "succeeded",
+      "succeeded"
+    ],
+    "final": null
+  },
+  "verified-gui-3": {
+    "contact_messages": {
+      "/world/residential/model/rover/link/right_wheel/sensor/audit_right_wheel_collision/contact": 24685,
+      "/world/residential/model/rover/link/left_wheel/sensor/audit_left_wheel_collision/contact": 24685,
+      "/world/residential/model/rover/link/base_link/sensor/audit_base_link_rear_ball/contact": 24684
+    },
+    "native_pose_samples": 2752,
+    "obstructions": [
+      {
+        "goal": 1,
+        "fixture": "history_carton_one",
+        "insertion_request_s": 2.252,
+        "removal_ack_s": 10.936,
+        "presence_window_s": [
+          2.258,
+          10.936
+        ],
+        "initial_clearance_m": 0.9039927711454097,
+        "min_circle_clearance_m": 0.21758820590388267,
+        "fixture_contact_samples": 0,
+        "first_contact_s": null,
+        "obstacle_s": 2.414,
+        "stop_s": 10.914,
+        "settled_s": 11.526,
+        "replan_ms": 0.6586180002159381,
+        "replan_event": "path_replanned",
+        "former_box_min_circle_gap_m": -0.28600699292150183,
+        "nearest_residual_at_detection_m": 1.1948627233505071,
+        "settling_latency_s": 0.6120000000000001,
+        "native_low_speed_latency_s": 0.4000000000000057,
+        "first_zero_cmd_receipt_sim_s": 10.948,
+        "first_low_velocity_sample_s": 11.288,
+        "truth_motion_after_stop_m": 0.04797599119018416,
+        "odom_peak_angular_after_request_radps": 0.00035650908822954224,
+        "odom_peak_speed_after_request_mps": 0.21985946469395903,
+        "cmd_samples_during_hold": 11,
+        "odom_samples_during_hold": 19,
+        "nonzero_cmd_samples_during_hold": 0
+      },
+      {
+        "goal": 2,
+        "fixture": "history_carton_two",
+        "insertion_request_s": 26.878,
+        "removal_ack_s": 28.234,
+        "presence_window_s": [
+          26.882,
+          30.554
+        ],
+        "initial_clearance_m": 0.9196130564077836,
+        "min_circle_clearance_m": 0.20222172410632527,
+        "fixture_contact_samples": 0,
+        "first_contact_s": null,
+        "obstacle_s": 27.03,
+        "stop_s": 30.532,
+        "settled_s": 31.144,
+        "replan_ms": 0.4280469997866021,
+        "replan_event": "path_replanned",
+        "former_box_min_circle_gap_m": -0.28600699292150183,
+        "nearest_residual_at_detection_m": 1.2076609988167057,
+        "settling_latency_s": 0.6119999999999983,
+        "native_low_speed_latency_s": 0.4000000000000057,
+        "first_zero_cmd_receipt_sim_s": 30.562,
+        "first_low_velocity_sample_s": 30.906,
+        "truth_motion_after_stop_m": 0.04489695950226726,
+        "odom_peak_angular_after_request_radps": 0.01441217461648069,
+        "odom_peak_speed_after_request_mps": 0.21425601732651955,
+        "cmd_samples_during_hold": 11,
+        "odom_samples_during_hold": 19,
+        "nonzero_cmd_samples_during_hold": 0
+      }
+    ],
+    "navigation_outcomes": [
+      "succeeded",
+      "succeeded",
+      "succeeded"
+    ],
+    "final": null
+  },
+  "persistent-single": {
+    "contact_messages": {
+      "/world/residential/model/rover/link/right_wheel/sensor/audit_right_wheel_collision/contact": 83185,
+      "/world/residential/model/rover/link/left_wheel/sensor/audit_left_wheel_collision/contact": 83177,
+      "/world/residential/model/rover/link/base_link/sensor/audit_base_link_rear_ball/contact": 83086
+    },
+    "native_pose_samples": 9583,
+    "obstructions": [
+      {
+        "goal": 1,
+        "fixture": "adaptive-b",
+        "insertion_request_s": 1.98,
+        "removal_ack_s": null,
+        "presence_window_s": null,
+        "initial_clearance_m": 2.6729833151708737,
+        "min_circle_clearance_m": 0.06586541923736622,
+        "fixture_contact_samples": 0,
+        "first_contact_s": null,
+        "obstacle_s": 2.278,
+        "stop_s": 20.162,
+        "settled_s": 20.808,
+        "replan_ms": 221.72908099992128,
+        "replan_event": "path_replanned",
+        "nearest_residual_at_detection_m": 3.035212755203179,
+        "settling_latency_s": 0.6460000000000008,
+        "native_low_speed_latency_s": 0.4000000000000057,
+        "first_zero_cmd_receipt_sim_s": 20.19,
+        "first_low_velocity_sample_s": 20.536,
+        "truth_motion_after_stop_m": 0.04424959257590614,
+        "odom_peak_angular_after_request_radps": 0.0032859095322997018,
+        "odom_peak_speed_after_request_mps": 0.21262294604906806,
+        "cmd_samples_during_hold": 12,
+        "odom_samples_during_hold": 20,
+        "nonzero_cmd_samples_during_hold": 0
+      }
+    ],
+    "navigation_outcomes": [
+      [
+        314,
+        "succeeded"
+      ],
+      [
+        312,
+        "succeeded"
+      ]
+    ],
+    "final": {
+      "kind": "finished",
+      "policy": "nbv",
+      "outcome": "viewpoint_budget",
+      "attempts": 3,
+      "sim_s": 166.472,
+      "entropy": 6.858179257000979,
+      "outside": 0.15361201365423036,
+      "elapsed_sim_s": 165.878,
+      "unobserved_mass": 0.8073656248930383
+    }
+  },
+  "blocked": {
+    "contact_messages": {
+      "/world/residential/model/rover/link/right_wheel/sensor/audit_right_wheel_collision/contact": 29199,
+      "/world/residential/model/rover/link/left_wheel/sensor/audit_left_wheel_collision/contact": 29199,
+      "/world/residential/model/rover/link/base_link/sensor/audit_base_link_rear_ball/contact": 29197
+    },
+    "native_pose_samples": 3255,
+    "obstructions": [
+      {
+        "goal": 1,
+        "fixture": "adaptive-c",
+        "insertion_request_s": 1.8599999999999999,
+        "removal_ack_s": null,
+        "presence_window_s": [
+          1.8780000000000001,
+          58.388
+        ],
+        "initial_clearance_m": 3.970367480246514,
+        "min_circle_clearance_m": 0.13221255944500016,
+        "fixture_contact_samples": 0,
+        "first_contact_s": null,
+        "obstacle_s": 25.908,
+        "stop_s": 32.368,
+        "settled_s": 32.946,
+        "replan_ms": 9.709303999898111,
+        "replan_event": "viewpoint_unreachable",
+        "nearest_residual_at_detection_m": 1.4013028418067508,
+        "settling_latency_s": 0.5779999999999959,
+        "native_low_speed_latency_s": 0.29999999999998295,
+        "first_zero_cmd_receipt_sim_s": 32.376,
+        "first_low_velocity_sample_s": 32.674,
+        "truth_motion_after_stop_m": 0.029484657583763736,
+        "odom_peak_angular_after_request_radps": 0.09632783565006689,
+        "odom_peak_speed_after_request_mps": 0.18160847125585633,
+        "cmd_samples_during_hold": 11,
+        "odom_samples_during_hold": 18,
+        "nonzero_cmd_samples_during_hold": 0
+      }
+    ],
+    "navigation_outcomes": [
+      [
+        314,
+        "failed"
+      ],
+      [
+        323,
+        "succeeded"
+      ]
+    ],
+    "final": {
+      "kind": "finished",
+      "policy": "nbv",
+      "outcome": "viewpoint_budget",
+      "attempts": 3,
+      "sim_s": 58.398,
+      "entropy": 6.8692324456995735,
+      "outside": 0.15232937017194895,
+      "elapsed_sim_s": 57.942,
+      "unobserved_mass": 0.8246257927150129
+    }
+  },
+  "held-single": {
+    "contact_messages": {
+      "/world/residential/model/rover/link/right_wheel/sensor/audit_right_wheel_collision/contact": 37170,
+      "/world/residential/model/rover/link/left_wheel/sensor/audit_left_wheel_collision/contact": 37166,
+      "/world/residential/model/rover/link/base_link/sensor/audit_base_link_rear_ball/contact": 37142
+    },
+    "native_pose_samples": 4350,
+    "obstructions": [
+      {
+        "goal": 1,
+        "fixture": "history_carton_one",
+        "insertion_request_s": 0.254,
+        "removal_ack_s": 9.576,
+        "presence_window_s": null,
+        "initial_clearance_m": 0.9039907780456446,
+        "min_circle_clearance_m": 0.17020529213870123,
+        "fixture_contact_samples": 0,
+        "first_contact_s": null,
+        "obstacle_s": 0.442,
+        "stop_s": 8.942,
+        "settled_s": 9.554,
+        "replan_ms": 375.0917419997677,
+        "replan_event": "path_replanned",
+        "former_box_min_circle_gap_m": 0.17020529213870123,
+        "nearest_residual_at_detection_m": 1.1767483949660749,
+        "settling_latency_s": 0.6120000000000001,
+        "native_low_speed_latency_s": 0.4000000000000057,
+        "first_zero_cmd_receipt_sim_s": 8.978,
+        "first_low_velocity_sample_s": 9.316,
+        "truth_motion_after_stop_m": 0.04846334386802832,
+        "odom_peak_angular_after_request_radps": 6.151408945382062e-05,
+        "odom_peak_speed_after_request_mps": 0.21997641313049598,
+        "cmd_samples_during_hold": 12,
+        "odom_samples_during_hold": 19,
+        "nonzero_cmd_samples_during_hold": 0
+      }
+    ],
+    "navigation_outcomes": [],
+    "final": null
+  }
+}

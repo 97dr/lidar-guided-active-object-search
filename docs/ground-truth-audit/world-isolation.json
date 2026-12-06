@@ -1,0 +1,26 @@
+{
+  "table": {
+    "remote_present": true,
+    "scene_rejected_trial": "Trial target geometry must not enter the search prior",
+    "remote_removed_world_sha256": "fa72299be972c36198590339a92d1ed1b7b36f559d0cf194fea5c319fd1bbb1e"
+  },
+  "bedroom_floor": {
+    "remote_present": true,
+    "scene_rejected_trial": "Trial target geometry must not enter the search prior",
+    "remote_removed_world_sha256": "fa72299be972c36198590339a92d1ed1b7b36f559d0cf194fea5c319fd1bbb1e"
+  },
+  "kitchen_floor": {
+    "remote_present": true,
+    "scene_rejected_trial": "Trial target geometry must not enter the search prior",
+    "remote_removed_world_sha256": "fa72299be972c36198590339a92d1ed1b7b36f559d0cf194fea5c319fd1bbb1e"
+  },
+  "dining": {
+    "remote_present": true,
+    "scene_rejected_trial": "Trial target geometry must not enter the search prior",
+    "remote_removed_world_sha256": "fa72299be972c36198590339a92d1ed1b7b36f559d0cf194fea5c319fd1bbb1e"
+  },
+  "none": {
+    "remote_present": false,
+    "remote_removed_world_sha256": "fa72299be972c36198590339a92d1ed1b7b36f559d0cf194fea5c319fd1bbb1e"
+  }
+}

@@ -1,0 +1,16 @@
+/build/
+/install/
+/log/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+/backups/
+/release/
+/results/
+/artifacts/
+/.colcon/
+/.coverage
+/.venv/
+/.env
+/.env.*
+*.egg-info/

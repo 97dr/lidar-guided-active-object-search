@@ -1,0 +1,813 @@
+#!/usr/bin/env python3
+"""Settled observation events and LiDAR-guided viewpoint choice for Phase 4B."""
+from collections import deque
+import json
+import math
+from pathlib import Path
+import signal
+import tempfile
+import time
+
+from geometry_msgs.msg import PointStamped, PoseStamped
+import numpy as np
+import rclpy
+from rclpy.node import Node
+from rclpy.qos import DurabilityPolicy, QoSProfile, qos_profile_sensor_data
+from rclpy.signals import SignalHandlerOptions
+from rclpy.time import Time
+from rosgraph_msgs.msg import Clock
+from sensor_msgs.msg import CameraInfo, LaserScan
+from std_msgs.msg import String, UInt64
+from std_srvs.srv import Trigger
+from tf2_ros import Buffer, TransformException, TransformListener
+
+from perception_sim.navigation import Grid, LiveRoutes, Planner, quaternion_yaw, scan_points, wrap
+from perception_sim.search_geometry import DetectionModel, Intrinsics, Scene
+from perception_sim.search_visualization import SearchMarkers
+from perception_sim.viewpoint_search import (
+    POLICIES, Candidates, Frame, ScanEvidence, TargetBelief, TravelField, fresh_recovery_scan, limit_reason,
+    live_visibility, moving_detection, observation_event, observer_ready, rank_choices, verify_moving_detection,
+)
+
+
+def nanos(stamp):
+    return stamp.sec * 1_000_000_000 + stamp.nanosec
+
+
+def xyz(point):
+    return np.array((point.x, point.y, point.z))
+
+
+def transform_axes(transform):
+    q = transform.rotation
+    vector = np.array((q.x, q.y, q.z))
+    cross = np.array(((0., -q.z, q.y), (q.z, 0., -q.x), (-q.y, q.x, 0.)))
+    return np.eye(3) + 2 * q.w * cross + 2 * cross @ cross, xyz(transform.translation)
+
+
+def open_log(path):
+    if path:
+        return Path(path).expanduser().open('x', encoding='utf-8', buffering=1)
+    return tempfile.NamedTemporaryFile(
+        mode='w', prefix='residential-active-', suffix='.jsonl', delete=False,
+        encoding='utf-8', buffering=1,
+    )
+
+
+class ActiveSearch(Node):
+    def __init__(self):
+        super().__init__('residential_active_search')
+        self.policy = self.declare_parameter('policy', 'nbv').value
+        self.fixed_coverage = self.declare_parameter('fixed_coverage', False).value
+        self.weight = self.declare_parameter('travel_weight', .012).value
+        self.turn_equivalent = self.declare_parameter('turn_equivalent', .20).value
+        self.max_views = self.declare_parameter('max_views', 6).value
+        self.max_seconds = self.declare_parameter('max_seconds', 160.).value
+        self.update_belief = self.declare_parameter('update_belief', True).value
+        self.opportunistic = self.declare_parameter('opportunistic_detection', True).value
+        self.live_navigation = self.declare_parameter('live_navigation', False).value
+        self.live_constraints = self.declare_parameter('live_constraints', True).value
+        self.recover_live = self.declare_parameter('recover_live', False).value
+        self.blocked_at = 0
+        self.retried_block = False
+        self.goal_timeout = self.declare_parameter('goal_timeout_sec', 85.).value
+        if not math.isfinite(self.goal_timeout) or self.goal_timeout <= 0.:
+            raise ValueError('Navigation goal timeout must be positive and finite')
+        self.sim_seconds = self.declare_parameter('sim_seconds', 0.).value
+        if not math.isfinite(self.sim_seconds) or self.sim_seconds < 0.:
+            raise ValueError('Simulation budget must be finite and nonnegative')
+        self.auto = self.declare_parameter('autostart', True).value
+        self.model = DetectionModel(
+            peak=self.declare_parameter('detection_peak', .82).value,
+            full_range=self.declare_parameter('detection_full_range', .85).value,
+            max_range=self.declare_parameter('detection_max_range', 2.40).value,
+            min_pixels=self.declare_parameter('detection_min_pixels', 2.).value,
+            full_pixels=self.declare_parameter('detection_full_pixels', 12.).value,
+        )
+        self.model.validate()
+        if (self.policy not in POLICIES or self.max_views < 1
+                or not math.isfinite(self.max_seconds) or self.max_seconds <= 0.
+                or not math.isfinite(self.weight) or self.weight < 0.
+                or not math.isfinite(self.turn_equivalent) or self.turn_equivalent < 0.):
+            raise ValueError('Invalid search policy, budget or travel cost parameters')
+
+        started = time.perf_counter()
+        self.scene = Scene.load(self.declare_parameter('static_world', '').value)
+        self.planner = Planner(Grid.load(self.declare_parameter('collision_map', '').value))
+        self.travel = TravelField(self.planner)
+        self.scan_evidence = ScanEvidence(Grid.load(self.declare_parameter('lidar_prior', '').value))
+        spacing = self.declare_parameter('candidate_spacing', .65).value
+        if not math.isfinite(spacing) or spacing <= 0.:
+            raise ValueError('Candidate spacing must be positive and finite')
+        self.candidates = Candidates.sample(self.planner, spacing)
+        generation_ms = (time.perf_counter() - started) * 1000
+        self.belief = TargetBelief(self.scene.hypotheses,
+                                   self.declare_parameter('outside_prior', .15).value)
+        self.optical_frame = 'rgbd_optical_frame'
+        self.log_file = open_log(self.declare_parameter('decision_log', '').value)
+        graph = self.travel.graph
+        self.log('run', hypotheses=len(self.scene.hypotheses), candidates=len(self.candidates.poses),
+                 collision_boxes=len(self.scene.lower), graph_bytes=sum(
+                     item.nbytes for item in (graph.indptr, graph.indices, graph.data)),
+                 hypothesis_bytes=self.scene.hypotheses.nbytes, belief_bytes=self.belief.mass.nbytes,
+                 fixed_coverage=self.fixed_coverage, generation_ms=generation_ms, prior_entropy=self.belief.entropy,
+                 outside_prior=float(self.belief.mass[-1]), travel_weight=self.weight,
+                 turn_equivalent=self.turn_equivalent, max_views=self.max_views,
+                 max_seconds=self.max_seconds, sim_seconds=self.sim_seconds,
+                 update_belief=self.update_belief, live_constraints=self.live_constraints, recover_live=self.recover_live,
+                 opportunistic_detection=self.opportunistic, detection_model=self.model.__dict__)
+        self.get_logger().info(f'Decision log {self.log_file.name}')
+
+        self.tf = Buffer()
+        self.listener = TransformListener(self.tf, self)
+        self.visual = SearchMarkers(self, self.scene, self.optical_frame)
+        self.clock_ns = 0
+        self.trial_start_ns = None
+        self.covered = np.zeros(len(self.belief.mass), dtype=bool)
+        self.last_decision = {}
+        self.last_observation = None
+        self.travel_estimate = 0.
+        self.travel_pose = None
+        self.travel_history = deque(maxlen=160)
+        self.goal_start_ns = 0
+        self.opportunity = None
+        self.failed_opportunities = []
+        self.next_opportunity_ns = 0
+        self.pose = None
+        self.pose_arrived = -math.inf
+        self.calibration = self.q_cache = self.scan = None
+        self.last_scan_processed = 0
+        self.recent_hits = deque(maxlen=3)
+        self.nav = {}
+        self.nav_arrived = -math.inf
+        self.observer_frames = deque(maxlen=150)
+        self.detections = deque(maxlen=150)
+        self.eligible = np.ones(len(self.candidates.poses), dtype=bool)
+        self.attempts = 0
+        self.pending = None
+        self.obstacle_rejected_view = None
+        self.nav_goal_id = None
+        self.state = 'idle'
+        self.outcome = ''
+        self.run_start = time.monotonic()
+        self.changed_at = self.run_start
+        self.observation = None
+        self.observation_retries = 0
+        self.before_negative = None
+        self.cancel_future = None
+
+        durable = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
+        self.status_pub = self.create_publisher(String, '/active_search/status', durable)
+        self.goal_pub = self.create_publisher(PoseStamped, '/navigation/goal', 10)
+        self.cancel_goal_pub = self.create_publisher(UInt64, '/navigation/cancel_goal', 10)
+        self.cancel_nav = self.create_client(Trigger, '/navigation/cancel')
+        self.create_service(Trigger, '/active_search/start', self.start_service)
+        self.create_service(Trigger, '/active_search/cancel', self.cancel_service)
+        self.create_subscription(Clock, '/clock', self.receive_clock, qos_profile_sensor_data)
+        self.create_subscription(CameraInfo, '/rgbd/camera_info', self.receive_calibration,
+                                 qos_profile_sensor_data)
+        self.create_subscription(LaserScan, '/scan', self.receive_scan, qos_profile_sensor_data)
+        self.create_subscription(PoseStamped, '/navigation/localized_pose', self.receive_pose, 20)
+        self.create_subscription(String, '/navigation/status', self.receive_nav, durable)
+        self.create_subscription(String, '/target/status', self.receive_status, 20)
+        self.create_subscription(PointStamped, '/target/position', self.receive_detection, 20)
+        self.create_timer(.075, self.tick)
+        self.create_timer(.25, self.publish_status)
+        self.visual.publish_belief(self.belief.mass)
+        if self.auto:
+            self.start()
+
+    def log(self, kind, **payload):
+        row = {'kind': kind, 'policy': self.policy, **payload}
+        self.log_file.write(json.dumps(row, allow_nan=False) + '\n')
+
+    def state_change(self, state):
+        self.state, self.changed_at = state, time.monotonic()
+        if state == 'navigation':
+            self.travel_pose = self.pose[:2]
+            self.goal_start_ns = self.clock_ns
+        self.publish_status()
+
+    def start(self):
+        self.run_start = time.monotonic()
+        self.state_change('waiting_initial')
+
+    def start_service(self, _, response):
+        response.success = self.state == 'idle'
+        response.message = 'Search started' if response.success else 'Use a fresh launch for a new trial'
+        if response.success:
+            self.start()
+        return response
+
+    def cancel_service(self, _, response):
+        response.success = self.state not in ('idle', 'finished', 'stopping')
+        response.message = 'Search cancelled' if response.success else 'No active search'
+        if response.success:
+            self.terminate('cancelled')
+        return response
+
+    def receive_clock(self, msg):
+        self.clock_ns = nanos(msg.clock)
+
+    def receive_pose(self, msg):
+        pose = np.r_[xyz(msg.pose.position)[:2], quaternion_yaw(msg.pose.orientation)]
+        if msg.header.frame_id == 'map' and np.isfinite(pose).all():
+            if self.state in ('navigation', 'opportunity_stopping'):
+                if self.travel_pose is not None:
+                    self.travel_estimate += float(np.linalg.norm(pose[:2] - self.travel_pose))
+                self.travel_pose = pose[:2]
+            else:
+                self.travel_pose = None
+            self.pose, self.pose_arrived = pose, time.monotonic()
+            self.travel_history.append((nanos(msg.header.stamp), self.travel_estimate))
+
+    def receive_calibration(self, msg):
+        if msg.header.frame_id != self.optical_frame or any(msg.d):
+            return
+        fx, fy, cx, cy = msg.k[0], msg.k[4], msg.k[2], msg.k[5]
+        if not np.isfinite((fx, fy, cx, cy)).all() or min(fx, fy, msg.width, msg.height) <= 0.:
+            return
+        calibration = Intrinsics(fx, fy, cx, cy, msg.width, msg.height)
+        if calibration != self.calibration:
+            self.calibration, self.q_cache = calibration, None
+
+    def receive_scan(self, msg):
+        if msg.header.frame_id == 'lidar_link':
+            self.scan = msg
+
+    def receive_nav(self, msg):
+        try:
+            data = json.loads(msg.data)
+            if (not isinstance(data['goal_id'], int) or not isinstance(data['state'], str)
+                    or not isinstance(data['ready_to_observe'], bool)):
+                return
+        except (ValueError, KeyError, TypeError):
+            return
+        if (data['state'] == 'replanning' and self.nav.get('state') != 'replanning'
+                and data['goal_id'] == self.nav_goal_id and self.pending is not None):
+            self.visual.publish_original(self.pending['selected_pose'])
+        self.nav, self.nav_arrived = data, time.monotonic()
+
+    def receive_status(self, msg):
+        try:
+            data = json.loads(msg.data)
+            state = data['state']
+            stamp = data.get('stamp')
+            capture = 0 if stamp is None else stamp['sec'] * 1_000_000_000 + stamp['nanosec']
+            confidence = float(data.get('confidence') or 0.)
+            if (state not in ('detected', 'negative', 'invalid_data', 'missing_data')
+                    or not isinstance(capture, int) or capture < 0 or not math.isfinite(confidence)):
+                return
+        except (ValueError, KeyError, TypeError):
+            return
+        self.observer_frames.append((capture, time.monotonic(), state, confidence))
+
+    def receive_detection(self, msg):
+        self.detections.append((nanos(msg.header.stamp), msg))
+
+    def lookup(self, frame, capture):
+        try:
+            result = self.tf.lookup_transform('map', frame, Time(nanoseconds=capture))
+        except TransformException:
+            return None
+        return transform_axes(result.transform)
+
+    def camera_at_capture(self, capture):
+        transform = self.lookup(self.optical_frame, capture)
+        if transform is None:
+            return None
+        axes, center = transform
+        center[2] += self.scene.base_height
+        return center, axes
+
+    def update_scan_evidence(self):
+        if self.scan is None:
+            return
+        capture = nanos(self.scan.header.stamp)
+        if capture <= self.last_scan_processed or not 0 <= self.clock_ns - capture <= 600_000_000:
+            return
+        transform = self.lookup('lidar_link', capture)
+        if transform is None:
+            return
+        self.last_scan_processed = capture
+        axes, center = transform
+        points = scan_points(self.scan)
+        points = points @ axes[:2, :2].T + center[:2]
+        current = self.scan_evidence.extra_returns(points)
+        self.recent_hits.append((capture, current))
+
+    def hits(self):
+        recent = [points for stamp, points in self.recent_hits
+                  if 0 <= self.clock_ns - stamp <= 850_000_000]
+        return self.scan_evidence.confirmed(recent)
+
+    def ready(self):
+        now = time.monotonic()
+        return (self.nav.get('ready_to_observe', False) and now - self.nav_arrived < .65
+                and self.pose is not None and now - self.pose_arrived < .55
+                and self.calibration is not None and self.clock_ns > 0
+                and self.goal_pub.get_subscription_count() > 0)
+
+    def ensure_visibility(self):
+        if self.q_cache is not None:
+            return
+        started = time.perf_counter()
+        views = [self.scene.camera_at(pose) for pose in self.candidates.poses]
+        self.camera_centers = np.array([view[0] for view in views])
+        self.q_cache = np.stack([self.model.likelihood(self.scene, self.calibration, view)
+                                 for view in views])
+        self.log('visibility_cache', sim_s=self.clock_ns / 1e9,
+                 elapsed_ms=(time.perf_counter() - started) * 1000,
+                 probability_bytes=self.q_cache.nbytes)
+        self.visual.publish_frustum(self.calibration)
+
+    def begin_observation(self, initial=False, retry=False):
+        if not retry:
+            self.observation_retries = 0
+        if initial:
+            self.attempts += 1
+            self.pending = self.decision_row(
+                candidate=None, selected=self.pose.copy(), probability=None, travel_cost=0.,
+                rotation_cost=0., utility=None, reachable=None, planning_ms=0.,
+                path_cost_ms=0., visibility_ms=0., explanation='Observe the shared initial pose')
+            self.last_decision = self.pending
+            self.log('decision', **self.pending)
+        if not retry:
+            self.eligible &= self.candidates.novel(self.pose)
+        self.observation = (self.clock_ns + 150_000_000, time.monotonic(), self.nav.get('goal_id'))
+        self.state_change('observing')
+
+    def target_frame(self, capture, state, confidence, positions):
+        position = None
+        if state == 'detected' and capture in positions:
+            msg = positions[capture]
+            transform = self.lookup(msg.header.frame_id, capture)
+            if transform is not None:
+                axes, center = transform
+                value = axes @ xyz(msg.point) + center
+                value[2] += self.scene.base_height
+                if np.isfinite(value).all():
+                    position = value
+        return Frame(capture / 1e9, state, confidence, position)
+
+    def interrupt_for_target(self):
+        if (not self.opportunistic or self.clock_ns < self.next_opportunity_ns
+                or len(self.failed_opportunities) >= 8 or time.monotonic() - self.nav_arrived >= .65):
+            return
+        positions = dict(self.detections)
+        frames = [self.target_frame(capture, state, confidence, positions)
+                  for capture, receipt, state, confidence in self.observer_frames
+                  if state == 'detected' and time.monotonic() - receipt <= .75
+                  and max(self.goal_start_ns, self.clock_ns - 500_000_000) <= capture <= self.clock_ns]
+        failed_here = [point for point, stopped_at in self.failed_opportunities
+                       if np.linalg.norm(self.pose[:2] - stopped_at) <= .75]
+        pair = moving_detection(frames, self.clock_ns, self.goal_start_ns, failed_here)
+        if pair is None:
+            return
+        first, second = pair
+        first_ns = round(first.stamp * 1e9)
+        travel = next((distance for stamp, distance in reversed(self.travel_history)
+                       if self.goal_start_ns <= stamp <= first_ns), self.travel_estimate)
+        self.opportunity = dict(first_detection_s=first.stamp, trigger_capture_s=second.stamp,
+                                first_detection_travel_m=travel, point=second.position.tolist(),
+                                goal_id=self.nav_goal_id, detection_during_navigation=True,
+                                interrupted_s=self.clock_ns / 1e9)
+        self.log('navigation_interruption', **self.opportunity,
+                 traveled_since_detection_m=max(0., self.travel_estimate - travel),
+                 time_since_detection_s=self.clock_ns / 1e9 - first.stamp)
+        self.cancel_goal_pub.publish(UInt64(data=self.nav_goal_id))
+        self.state_change('opportunity_stopping')
+
+    def verify_opportunity(self, now):
+        nav_id = self.nav.get('goal_id', 0)
+        if nav_id > self.nav_goal_id:
+            self.finish_opportunity('ownership_lost')
+            return
+        if self.state == 'opportunity_stopping':
+            if self.ready() and nav_id == self.nav_goal_id and self.nav['state'] != 'navigating':
+                self.opportunity['settled_s'] = self.clock_ns / 1e9
+                self.observation = (self.clock_ns + 150_000_000, now, nav_id)
+                self.state_change('opportunity_verifying')
+            elif now - self.changed_at > 5.:
+                self.finish_opportunity('stop_timeout')
+            elif nav_id == self.nav_goal_id and self.nav['state'] == 'navigating':
+                self.cancel_goal_pub.publish(UInt64(data=nav_id))
+            return
+        started, wall, _ = self.observation
+        if not self.ready() or now - wall > 4.:
+            self.finish_opportunity('invalid')
+        elif self.clock_ns >= started + 975_000_000:
+            positions = dict(self.detections)
+            seed = self.opportunity['point']
+            frames = [self.target_frame(capture, state, confidence, positions)
+                      for capture, _, state, confidence in self.observer_frames
+                      if started <= capture <= started + 800_000_000]
+            # Only settled positives near the moving estimate can confirm this interruption.
+            positives = [frame for frame in frames if frame.position is not None
+                         and np.linalg.norm(frame.position - seed) <= .25]
+            outcome, point, stamp, rule = verify_moving_detection(positives)
+            self.finish_opportunity(outcome, point, stamp, rule)
+
+    def finish_opportunity(self, outcome, point=None, stamp=None, rule=None):
+        event = self.opportunity
+        self.log('opportunity_verification', **event, result=outcome, verification_s=self.clock_ns / 1e9,
+                 traveled_since_detection_m=max(0., self.travel_estimate - event['first_detection_travel_m']),
+                 time_since_detection_s=self.clock_ns / 1e9 - event['first_detection_s'],
+                 confirmation_capture_s=stamp, confirmation_rule=rule)
+        self.opportunity = self.observation = None
+        if outcome == 'confirmed':
+            if self.update_belief:
+                self.belief.update('confirmed', position=point)
+            self.visual.publish_belief(self.belief.mass)
+            self.visual.publish_target(point)
+            self.close_decision('confirmed', 'interrupted', capture_s=stamp,
+                                confirmation_s=self.clock_ns / 1e9, observed_position=point.tolist())
+            self.terminate('target_confirmed')
+        elif outcome in ('stop_timeout', 'ownership_lost'):
+            self.terminate('opportunity_' + outcome)
+        else:
+            self.failed_opportunities.append((np.array(event['point']), self.pose[:2].copy()))
+            self.next_opportunity_ns = self.clock_ns + 5_000_000_000
+            self.close_decision('unavailable', 'interrupted', verification=outcome)
+            self.log('opportunity_recovery', goal_id=event['goal_id'], sim_s=self.clock_ns / 1e9,
+                     action='replan', result=outcome)
+            self.nav_goal_id = None
+            self.state_change('choosing')
+
+    def record_observation(self, force_invalid=False):
+        started, wall, _ = self.observation
+        end = started + 800_000_000
+        frames = []
+        positions = dict(self.detections)
+        for capture, receipt, state, confidence in self.observer_frames:
+            if capture == 0 and receipt >= wall:
+                force_invalid = True
+            if not started <= capture <= end:
+                continue
+            frames.append(self.target_frame(capture, state, confidence, positions))
+        outcome, position, stamp = observation_event(frames) if not force_invalid else ('invalid', None, None)
+        camera = self.camera_at_capture(round(stamp * 1e9)) if stamp is not None else None
+        self.before_negative = None
+        q = None
+        if camera is None:
+            outcome = 'invalid'
+        else:
+            q = self.model.likelihood(self.scene, self.calibration, camera)
+            q = live_visibility(q, self.scene, camera[0], self.hits())
+            if outcome == 'negative':
+                self.before_negative = self.belief.mass.copy()
+                self.covered |= q > 0.
+            if self.update_belief:
+                self.belief.update(outcome, q, position)
+        if outcome == 'invalid' and self.observation_retries < 2:
+            self.observation_retries += 1
+            self.log('observation_retry', decision=self.attempts, retry=self.observation_retries,
+                     sim_s=self.clock_ns / 1e9, frames=len(frames))
+            self.observation = None
+            self.state_change('retry_observation')
+            return
+        base = self.lookup('base_link', round(stamp * 1e9)) if stamp is not None else None
+        observed_pose = None
+        if base is not None:
+            axes, center = base
+            observed_pose = [float(center[0]), float(center[1]), math.atan2(axes[1, 0], axes[0, 0])]
+        self.close_decision(outcome, 'initial_pose' if self.nav_goal_id is None else 'succeeded',
+                            frames=len(frames), capture_s=stamp, observation_pose=observed_pose,
+                            likelihood_nonzero=None if q is None else int(np.count_nonzero(q)),
+                            observed_position=None if position is None else position.tolist())
+        self.observation = None
+        self.visual.publish_belief(self.belief.mass)
+        if outcome == 'negative':
+            self.visual.publish_coverage(self.covered)
+        if outcome == 'invalid' and self.nav_goal_id is None:
+            self.attempts -= 1
+            self.terminate('initial_observation_timeout')
+        elif outcome == 'confirmed':
+            self.visual.publish_target(position)
+            self.terminate('target_confirmed')
+        else:
+            self.nav_goal_id = None
+            self.state_change('choosing')
+
+    def decision_row(self, candidate, selected, probability, travel_cost, rotation_cost, utility,
+                     reachable, planning_ms, path_cost_ms, visibility_ms, explanation, **extra):
+        return {
+            'decision': self.attempts, 'sim_s': self.clock_ns / 1e9,
+            'pose': self.pose.tolist(), 'entropy_before': self.belief.entropy,
+            'outside_before': float(self.belief.mass[-1]), 'candidate_count': len(self.candidates.poses),
+            'reachable_count': reachable, 'selected_id': candidate, 'selected_pose': selected.tolist(),
+            'expected_detection': probability, 'travel_m': travel_cost,
+            'rotation_equivalent_m': rotation_cost, 'utility': utility, 'planning_ms': planning_ms,
+            'path_cost_ms': path_cost_ms, 'visibility_ms': visibility_ms, 'explanation': explanation,
+            **extra,
+        }
+
+    def close_decision(self, result, navigation, **extra):
+        if self.pending is None:
+            return
+        self.last_observation = result
+        self.log('result', **self.pending, observation=result, navigation=navigation,
+                 entropy_after=self.belief.entropy, outside_after=float(self.belief.mass[-1]), **extra)
+        self.pending = None
+
+    def choose(self):
+        begin = time.perf_counter()
+        hits = self.hits() if self.live_constraints else np.empty((0, 2))
+        routes = LiveRoutes(self.planner, hits) if self.live_navigation and len(hits) else None
+        travel = self.travel.costs(self.pose[:2], self.candidates.cells, hits, routes)
+        travel[~self.eligible] = np.inf
+        static_travel = (self.travel.costs(self.pose[:2], self.candidates.cells, np.empty((0, 2)))
+                         if len(hits) else travel.copy())
+        excluded_by_live = int(np.count_nonzero(np.isfinite(static_travel) & self.eligible
+                                                & ~np.isfinite(travel)))
+        path_ms = (time.perf_counter() - begin) * 1000
+        visibility_started = time.perf_counter()
+        q = self.q_cache
+        if len(hits):
+            q = q.copy()
+            for i in np.flatnonzero(np.isfinite(travel)):
+                q[i] = live_visibility(q[i], self.scene, self.camera_centers[i], hits)
+        probabilities = np.einsum('ij,j->i', q, self.belief.mass)
+        visibility_ms = (time.perf_counter() - visibility_started) * 1000
+        rotation_m = self.turn_equivalent * np.abs(wrap(self.candidates.poses[:, 2] - self.pose[2]))
+        costs = travel + rotation_m if self.policy == 'nbv' else travel
+        ordered, utility = rank_choices(self.policy, self.candidates, costs, probabilities,
+                                        self.weight, self.pose[2])
+        nominal_best = None
+        if len(hits):
+            static_travel[~self.eligible] = np.inf
+            nominal_costs = static_travel + rotation_m if self.policy == 'nbv' else static_travel
+            nominal_probabilities = np.einsum('ij,j->i', self.q_cache, self.belief.mass)
+            nominal_order, _ = rank_choices(self.policy, self.candidates, nominal_costs,
+                                             nominal_probabilities, self.weight, self.pose[2])
+            if len(nominal_order):
+                nominal_best = int(nominal_order[0])
+        valid = []
+        live_route_rejections = 0
+        started = time.perf_counter()
+        for i in ordered:
+            try:
+                plan = (routes or self.planner).plan(self.pose[:2], self.candidates.poses[i, :2])
+            except ValueError:
+                if routes is None:
+                    self.eligible[i] = False
+                continue
+            if routes is None and not self.travel.path_clear(plan.points, hits):
+                live_route_rejections += 1
+                continue
+            valid.append((i, plan.length))
+            if len(valid) == 2:
+                break
+        path_ms += (time.perf_counter() - started) * 1000
+        if not valid:
+            self.log('no_candidate', sim_s=self.clock_ns / 1e9,
+                     reachable_in_grid=len(ordered), live_hits=len(hits),
+                     nearest_live_hit_m=float(np.linalg.norm(hits - self.pose[:2], axis=1).min())
+                     if len(hits) else None,
+                     excluded_by_live=excluded_by_live, best_without_live_evidence=nominal_best,
+                     shortlist_routes_rejected_by_live=live_route_rejections,
+                     planning_ms=(time.perf_counter() - begin) * 1000)
+            if self.recover_live and not self.retried_block and nominal_best is not None:
+                self.blocked_at = self.clock_ns
+                self.retried_block = True
+                self.state_change('waiting_for_scan')
+            else:
+                self.terminate('no_reachable_view')
+            return
+        if not self.ready():
+            return
+        self.retried_block = False
+        i, executable_length = valid[0]
+        selected = self.candidates.poses[i]
+        previous_best = None
+        if self.before_negative is not None:
+            before = np.einsum('ij,j->i', q, self.before_negative)
+            order_before, _ = rank_choices(self.policy, self.candidates, costs, before,
+                                           self.weight, self.pose[2])
+            if len(order_before):
+                previous_best = int(order_before[0])
+        self.before_negative = None
+        if self.policy == 'nbv':
+            explanation = (f'Highest eligible utility {utility[i]:.5f} = {probabilities[i]:.5f} '
+                           f'- {self.weight:.4f} × ({travel[i]:.3f} m + {rotation_m[i]:.3f} m)')
+        elif self.policy == 'nearest':
+            explanation = f'Lowest eligible obstacle-aware path cost {travel[i]:.3f} m'
+        else:
+            route = 'coverage sweep' if self.fixed_coverage else 'lawnmower sequence'
+            explanation = f'First reachable, unvisited pose in the fixed {route}'
+        alternate = None
+        if len(valid) > 1:
+            j = valid[1][0]
+            alternate = {'id': int(j), 'pose': self.candidates.poses[j].tolist(),
+                         'expected_detection': float(probabilities[j]), 'travel_m': float(travel[j]),
+                         'rotation_equivalent_m': float(rotation_m[j] if self.policy == 'nbv' else 0.),
+                         'utility': float(utility[j])}
+        self.attempts += 1
+        self.eligible[i] = False
+        self.pending = self.decision_row(
+            int(i), selected, float(probabilities[i]), float(travel[i]),
+            float(rotation_m[i] if self.policy == 'nbv' else 0.), float(utility[i]), len(ordered),
+            (time.perf_counter() - begin) * 1000, path_ms, visibility_ms, explanation,
+            alternate=alternate, predicted_a_star_m=executable_length,
+            navigation_goal_id=self.nav['goal_id'] + 1,
+            transition=('obstacle_viewpoint_reselection' if self.obstacle_rejected_view is not None
+                        else 'scheduled_viewpoint'),
+            best_using_pre_observation_belief=previous_best,
+            live_hits=len(hits), candidate_headings_excluded_by_live=excluded_by_live,
+            shortlist_routes_rejected_by_live=live_route_rejections,
+            best_without_live_evidence=nominal_best, best_with_live_evidence=int(ordered[0]),
+            nominal_best_excluded_by_live=(nominal_best is not None
+                                           and not np.isfinite(travel[nominal_best])),
+        )
+        self.last_decision = self.pending
+        self.log('decision', **self.pending)
+        if self.obstacle_rejected_view is not None:
+            self.log('obstacle_viewpoint_reselection', sim_s=self.clock_ns / 1e9,
+                     original_viewpoint_id=self.obstacle_rejected_view, replacement_viewpoint_id=int(i))
+            self.visual.planning_status(f'VIEWPOINT {self.obstacle_rejected_view} → {i} · LiDAR obstruction')
+            self.obstacle_rejected_view = None
+        self.get_logger().info(f'View {i} {selected.round(3)}. {explanation}')
+        self.visual.publish_candidates(self.candidates.poses[ordered])
+        self.visual.publish_selected(selected)
+        msg = PoseStamped()
+        msg.header.frame_id = 'map'
+        msg.pose.position.x, msg.pose.position.y = map(float, selected[:2])
+        msg.pose.orientation.z = math.sin(selected[2] / 2)
+        msg.pose.orientation.w = math.cos(selected[2] / 2)
+        self.nav_goal_id = self.nav['goal_id'] + 1
+        self.goal_pub.publish(msg)
+        self.state_change('navigation')
+
+    def terminate(self, reason):
+        if self.state in ('finished', 'stopping'):
+            return
+        self.outcome = reason
+        if reason == 'target_confirmed':
+            self.visual.planning_status('TARGET CONFIRMED')
+        # Never cancel a goal submitted by a different client.
+        own_goal = self.nav_goal_id is not None and self.nav.get('goal_id', 0) <= self.nav_goal_id
+        if self.state in ('navigation', 'opportunity_stopping') and own_goal:
+            self.state_change('stopping')
+        else:
+            self.complete()
+
+    def elapsed_sim(self):
+        return 0. if self.trial_start_ns is None else (self.clock_ns - self.trial_start_ns) / 1e9
+
+    def unobserved_mass(self):
+        # Exclude absence; coverage counts only hypotheses tested by a valid miss.
+        return float(self.belief.mass[:-1][~self.covered[:-1]].sum())
+
+    def complete(self):
+        self.close_decision('unavailable', self.nav.get('state', 'unknown'))
+        self.log('finished', outcome=self.outcome, attempts=self.attempts, sim_s=self.clock_ns / 1e9,
+                 entropy=self.belief.entropy, outside=float(self.belief.mass[-1]),
+                 elapsed_sim_s=self.elapsed_sim(), unobserved_mass=self.unobserved_mass())
+        self.state_change('finished')
+        self.get_logger().info(f'Search finished: {self.outcome} after {self.attempts} view attempts')
+
+    def tick(self):
+        if self.state in ('idle', 'finished'):
+            return
+        now = time.monotonic()
+        if self.state == 'stopping':
+            nav_id = self.nav.get('goal_id', 0)
+            if nav_id == self.nav_goal_id and self.nav.get('state') in ('navigating', 'replanning'):
+                if self.opportunistic:
+                    self.cancel_goal_pub.publish(UInt64(data=nav_id))
+                elif self.cancel_nav.service_is_ready() and (self.cancel_future is None
+                                                           or self.cancel_future.done()):
+                    self.cancel_future = self.cancel_nav.call_async(Trigger.Request())
+            elif nav_id >= self.nav_goal_id:
+                self.complete()
+                return
+            if now - self.changed_at > 4.:
+                self.log('cancellation_unconfirmed')
+                self.complete()
+            return
+        if now - self.run_start >= self.max_seconds:
+            self.terminate('time_budget')
+            return
+        if self.sim_seconds and self.elapsed_sim() >= self.sim_seconds:
+            self.terminate('simulation_time_budget')
+            return
+        self.update_scan_evidence()
+        if self.state == 'waiting_initial':
+            if now - self.changed_at > 20.:
+                self.terminate('startup_timeout')
+            elif self.calibration is not None and self.q_cache is None:
+                self.ensure_visibility()
+                # The executor must dispatch new sensor callbacks after cache construction.
+                self.cache_finished_at = time.monotonic()
+            elif (self.ready() and self.q_cache is not None
+                  and min(self.pose_arrived, self.nav_arrived) >= self.cache_finished_at
+                  and observer_ready(self.observer_frames, self.clock_ns, after=self.cache_finished_at)):
+                if self.policy == 'fixed' and self.fixed_coverage:
+                    self.candidates = self.candidates.coverage_sweep(self.q_cache, self.pose[:2])
+                self.trial_start_ns = self.clock_ns
+                self.begin_observation(initial=True)
+        elif self.state == 'retry_observation':
+            if now - self.changed_at > 4.:
+                if self.nav_goal_id is None:
+                    self.attempts -= 1
+                    self.terminate('initial_observation_timeout')
+                else:
+                    self.terminate('observation_readiness_timeout')
+            elif self.ready() and observer_ready(self.observer_frames, self.clock_ns, after=self.changed_at):
+                self.begin_observation(retry=True)
+        elif self.state == 'observing':
+            started, wall, nav_id = self.observation
+            lost = not self.ready() or self.nav.get('goal_id') != nav_id
+            if lost or now - wall > 4.:
+                self.record_observation(force_invalid=True)
+            elif self.clock_ns >= started + 975_000_000:
+                self.record_observation()
+        elif self.state == 'choosing':
+            limit = limit_reason(self.attempts, self.max_views, now - self.run_start, self.max_seconds)
+            if limit:
+                self.terminate(limit)
+            elif self.ready():
+                self.ensure_visibility()
+                self.choose()
+            elif now - self.changed_at > 8.:
+                self.terminate('localization_or_stop_timeout')
+        elif self.state == 'waiting_for_scan':
+            if (self.ready() and fresh_recovery_scan(self.clock_ns, self.blocked_at, self.recent_hits)):
+                self.log('live_retry', sim_s=self.clock_ns / 1e9, live_hits=len(self.hits()))
+                self.state_change('choosing')
+            elif now - self.changed_at >= 2.5:
+                self.terminate('no_reachable_view')
+        elif self.state in ('opportunity_stopping', 'opportunity_verifying'):
+            self.verify_opportunity(now)
+        elif self.state == 'navigation':
+            nav_id = self.nav.get('goal_id', 0)
+            if nav_id > self.nav_goal_id:
+                self.terminate('navigation_ownership_lost')
+            elif nav_id < self.nav_goal_id:
+                if now - self.changed_at > 3.:
+                    self.terminate('navigation_ack_timeout')
+            elif self.nav['state'] == 'succeeded' and self.ready():
+                self.begin_observation()
+            elif self.nav['state'] in ('failed', 'rejected', 'cancelled'):
+                if self.nav['state'] in ('failed', 'rejected') and self.pending is not None:
+                    reason = self.nav.get('reason', '')
+                    if reason in ('Viewpoint unreachable after live replanning',
+                                  'Live LiDAR obstacle in stopping envelope'):
+                        self.obstacle_rejected_view = self.pending['selected_id']
+                    self.visual.publish_rejected(self.pending['selected_pose'])
+                    self.visual.planning_status('SELECTING NEW VIEWPOINT')
+                self.close_decision('unavailable', self.nav['state'],
+                                    navigation_reason=self.nav.get('reason', ''))
+                self.nav_goal_id = None
+                self.state_change('choosing')
+            elif self.nav['state'] == 'navigating' and self.opportunistic:
+                self.interrupt_for_target()
+                if self.state == 'navigation' and now - self.changed_at > self.goal_timeout + 5.:
+                    self.terminate('navigation_timeout')
+            elif now - self.changed_at > self.goal_timeout + 5.:
+                self.terminate('navigation_timeout')
+
+    def publish_status(self):
+        self.status_pub.publish(String(data=json.dumps({
+            'state': self.state, 'outcome': self.outcome, 'policy': self.policy,
+            'attempts': self.attempts, 'entropy': self.belief.entropy,
+            'elapsed_sim_s': self.elapsed_sim(), 'estimated_travel_m': self.travel_estimate,
+            'expected_detection': self.last_decision.get('expected_detection'),
+            'utility': self.last_decision.get('utility'),
+            'viewpoint': self.last_decision.get('selected_pose'),
+            'viewpoint_id': self.last_decision.get('selected_id'),
+            'decision_ms': self.last_decision.get('planning_ms'),
+            'last_observation': self.last_observation,
+            'outside': float(self.belief.mass[-1]), 'log': self.log_file.name,
+        })))
+
+
+def main():
+    stop_requested = False
+
+    def request_stop(_signal, _frame):
+        nonlocal stop_requested
+        stop_requested = True
+
+    signal.signal(signal.SIGINT, request_stop)
+    signal.signal(signal.SIGTERM, request_stop)
+    rclpy.init(signal_handler_options=SignalHandlerOptions.NO)
+    node = ActiveSearch()
+    try:
+        while rclpy.ok() and not stop_requested:
+            rclpy.spin_once(node, timeout_sec=.10)
+        if node.state not in ('idle', 'finished') and rclpy.ok():
+            node.terminate('shutdown')
+            deadline = time.monotonic() + 4.3
+            while node.state != 'finished' and time.monotonic() < deadline:
+                rclpy.spin_once(node, timeout_sec=.10)
+    except rclpy.executors.ExternalShutdownException:
+        pass
+    finally:
+        node.log_file.close()
+        node.destroy_node()
+        rclpy.try_shutdown()
+
+
+if __name__ == '__main__':
+    main()

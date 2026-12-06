@@ -1,0 +1,154 @@
+{
+  "groups": {
+    "fixed-prior": {
+      "trials": 1,
+      "successes": 0,
+      "wilson95": [
+        0.0,
+        0.7934506882081973
+      ],
+      "terminations": {
+        "simulation_time_budget": 1
+      },
+      "all_runs": {
+        "elapsed_sim_s": {
+          "n": 1,
+          "median": 75.222
+        },
+        "actual_travel_m": {
+          "n": 1,
+          "median": 7.653037596532702
+        },
+        "median_decision_ms": {
+          "n": 1,
+          "median": 180.02205949960626
+        },
+        "real_time_factor": {
+          "n": 1,
+          "median": 0.9959835400431418
+        },
+        "peak_rss_kib": {
+          "n": 1,
+          "median": 211828
+        },
+        "wall_runtime_s": {
+          "n": 1,
+          "median": 81.3022354579989
+        }
+      },
+      "successful_only": {
+        "elapsed_sim_s": {
+          "n": 0,
+          "median": null
+        },
+        "actual_travel_m": {
+          "n": 0,
+          "median": null
+        },
+        "median_decision_ms": {
+          "n": 0,
+          "median": null
+        },
+        "real_time_factor": {
+          "n": 0,
+          "median": null
+        },
+        "peak_rss_kib": {
+          "n": 0,
+          "median": null
+        },
+        "wall_runtime_s": {
+          "n": 0,
+          "median": null
+        }
+      }
+    },
+    "posterior": {
+      "trials": 1,
+      "successes": 0,
+      "wilson95": [
+        0.0,
+        0.7934506882081973
+      ],
+      "terminations": {
+        "simulation_time_budget": 1
+      },
+      "all_runs": {
+        "elapsed_sim_s": {
+          "n": 1,
+          "median": 75.038
+        },
+        "actual_travel_m": {
+          "n": 1,
+          "median": 5.925173422838808
+        },
+        "median_decision_ms": {
+          "n": 1,
+          "median": 272.59801650143345
+        },
+        "real_time_factor": {
+          "n": 1,
+          "median": 0.973231876508247
+        },
+        "peak_rss_kib": {
+          "n": 1,
+          "median": 212764
+        },
+        "wall_runtime_s": {
+          "n": 1,
+          "median": 83.22722424899985
+        }
+      },
+      "successful_only": {
+        "elapsed_sim_s": {
+          "n": 0,
+          "median": null
+        },
+        "actual_travel_m": {
+          "n": 0,
+          "median": null
+        },
+        "median_decision_ms": {
+          "n": 0,
+          "median": null
+        },
+        "real_time_factor": {
+          "n": 0,
+          "median": null
+        },
+        "peak_rss_kib": {
+          "n": 0,
+          "median": null
+        },
+        "wall_runtime_s": {
+          "n": 0,
+          "median": null
+        }
+      }
+    }
+  },
+  "pairs": {
+    "l2-1": {
+      "fixed-prior": {
+        "success": false,
+        "elapsed_sim_s": 75.222,
+        "actual_travel_m": 7.653037596532702,
+        "termination": "simulation_time_budget"
+      },
+      "posterior": {
+        "success": false,
+        "elapsed_sim_s": 75.038,
+        "actual_travel_m": 5.925173422838808,
+        "termination": "simulation_time_budget"
+      }
+    }
+  },
+  "paired_success": {
+    "fixed-prior versus posterior": {
+      "pairs": 1,
+      "left_only": 0,
+      "right_only": 0
+    }
+  },
+  "incomplete": 0
+}

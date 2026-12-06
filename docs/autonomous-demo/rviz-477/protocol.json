@@ -1,0 +1,42 @@
+{
+  "args": {
+    "output": "docs/autonomous-demo/rviz-477",
+    "target_seed": 477,
+    "clutter_seed": 280,
+    "clutter_level": 3,
+    "sim_seed": 31,
+    "domain": 180,
+    "seconds": 310,
+    "static_viewpoint_scoring": false,
+    "gui": false,
+    "rviz_only": true
+  },
+  "command": [
+    "ros2",
+    "launch",
+    "perception_sim",
+    "multiroom_search.launch.py",
+    "environment:=b14",
+    "target:=random",
+    "target_seed:=477",
+    "clutter_seed:=280",
+    "clutter_level:=3",
+    "policy:=nbv",
+    "travel_weight:=0.0008",
+    "max_views:=24",
+    "goal_timeout:=125.0",
+    "sim_seconds:=310.0",
+    "max_seconds:=375.0",
+    "live_constraints:=true",
+    "live_navigation:=true",
+    "adaptive_replan:=true",
+    "recover_live:=true",
+    "opportunistic_detection:=true",
+    "contact_audit:=true",
+    "update_belief:=true",
+    "gui:=false",
+    "rviz:=true",
+    "decision_log:=/path/to/ros2_ws/docs/autonomous-demo/rviz-477/decisions.jsonl",
+    "adaptive_event_log:=/path/to/ros2_ws/docs/autonomous-demo/rviz-477/plans.jsonl"
+  ]
+}

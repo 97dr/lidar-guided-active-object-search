@@ -1,0 +1,17 @@
+{
+  "balanced_cases": 4,
+  "completed_trials": 12,
+  "valid_initial_negatives": 12,
+  "total_wall_minutes": 20.944554948166783,
+  "wall_runtime_s": [
+    45.1629587699972,
+    139.70184799900017
+  ],
+  "median_rtf": 0.9985320124633121,
+  "median_per_trial_latency_ms": 17.212065000421717,
+  "peak_rss_kib": 220036,
+  "invalid_observations": 0,
+  "invalid_window_retries": 0,
+  "median_of_run_median_localization_xy_m": 0.005786555060963939,
+  "navigation_failures": 0
+}

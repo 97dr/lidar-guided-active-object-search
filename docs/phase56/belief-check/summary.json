@@ -1,0 +1,154 @@
+{
+  "groups": {
+    "fixed-prior": {
+      "trials": 1,
+      "successes": 1,
+      "wilson95": [
+        0.2065493117918027,
+        1.0
+      ],
+      "terminations": {
+        "target_confirmed": 1
+      },
+      "all_runs": {
+        "elapsed_sim_s": {
+          "n": 1,
+          "median": 40.132
+        },
+        "actual_travel_m": {
+          "n": 1,
+          "median": 4.988726315361065
+        },
+        "median_decision_ms": {
+          "n": 1,
+          "median": 80.1307790025021
+        },
+        "real_time_factor": {
+          "n": 1,
+          "median": 0.998309958221926
+        },
+        "peak_rss_kib": {
+          "n": 1,
+          "median": 212276
+        },
+        "wall_runtime_s": {
+          "n": 1,
+          "median": 45.22324366200337
+        }
+      },
+      "successful_only": {
+        "elapsed_sim_s": {
+          "n": 1,
+          "median": 40.132
+        },
+        "actual_travel_m": {
+          "n": 1,
+          "median": 4.988726315361065
+        },
+        "median_decision_ms": {
+          "n": 1,
+          "median": 80.1307790025021
+        },
+        "real_time_factor": {
+          "n": 1,
+          "median": 0.998309958221926
+        },
+        "peak_rss_kib": {
+          "n": 1,
+          "median": 212276
+        },
+        "wall_runtime_s": {
+          "n": 1,
+          "median": 45.22324366200337
+        }
+      }
+    },
+    "posterior": {
+      "trials": 1,
+      "successes": 1,
+      "wilson95": [
+        0.2065493117918027,
+        1.0
+      ],
+      "terminations": {
+        "target_confirmed": 1
+      },
+      "all_runs": {
+        "elapsed_sim_s": {
+          "n": 1,
+          "median": 39.718
+        },
+        "actual_travel_m": {
+          "n": 1,
+          "median": 4.9911664288215984
+        },
+        "median_decision_ms": {
+          "n": 1,
+          "median": 76.53615800154512
+        },
+        "real_time_factor": {
+          "n": 1,
+          "median": 0.9935726304077046
+        },
+        "peak_rss_kib": {
+          "n": 1,
+          "median": 211816
+        },
+        "wall_runtime_s": {
+          "n": 1,
+          "median": 44.54540574699786
+        }
+      },
+      "successful_only": {
+        "elapsed_sim_s": {
+          "n": 1,
+          "median": 39.718
+        },
+        "actual_travel_m": {
+          "n": 1,
+          "median": 4.9911664288215984
+        },
+        "median_decision_ms": {
+          "n": 1,
+          "median": 76.53615800154512
+        },
+        "real_time_factor": {
+          "n": 1,
+          "median": 0.9935726304077046
+        },
+        "peak_rss_kib": {
+          "n": 1,
+          "median": 211816
+        },
+        "wall_runtime_s": {
+          "n": 1,
+          "median": 44.54540574699786
+        }
+      }
+    }
+  },
+  "pairs": {
+    "l0-0": {
+      "fixed-prior": {
+        "success": true,
+        "elapsed_sim_s": 40.132,
+        "actual_travel_m": 4.988726315361065,
+        "termination": "target_confirmed"
+      },
+      "posterior": {
+        "success": true,
+        "elapsed_sim_s": 39.718,
+        "actual_travel_m": 4.9911664288215984,
+        "termination": "target_confirmed"
+      }
+    }
+  },
+  "paired_success": {
+    "fixed-prior versus posterior": {
+      "pairs": 1,
+      "left_only": 0,
+      "right_only": 0
+    }
+  },
+  "incomplete": 0
+}

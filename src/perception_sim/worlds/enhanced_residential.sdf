@@ -1,0 +1,1670 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.9">
+  <world name="residential">
+    <scene>
+      <ambient>0.43 0.43 0.45 1</ambient>
+      <background>0.13 0.16 0.19 1</background>
+      <grid>false</grid>
+      <shadows>false</shadows>
+    </scene>
+    <physics name="default" type="ignored">
+      <max_step_size>0.002</max_step_size>
+      <real_time_factor>1</real_time_factor>
+    </physics>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics" />
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands" />
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster" />
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <light name="sun" type="directional">
+      <pose>0 0 10 0 0 0</pose>
+      <direction>-0.5 0.15 -1</direction>
+      <diffuse>0.85 0.85 0.85 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <cast_shadows>false</cast_shadows>
+    </light>
+    <model name="floor">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="body">
+        <collision name="slab">
+          <pose>0 0 -0.06 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>7.84 6.64 0.12</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="slab_visual">
+          <pose>0 0 -0.06 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>7.84 6.64 0.12</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.59 0.46 0.33 1</ambient>
+            <diffuse>0.59 0.46 0.33 1</diffuse>
+          </material>
+        </visual>
+        <collision name="kitchen_finish">
+          <pose>2.21 1.88 0.004 0 0 0</pose>
+          <geometry><box><size>3.06 2.63 0.008</size></box></geometry>
+        </collision>
+        <collision name="flat_rug">
+          <pose>-2.26 1.28 0.0025 0 0 0</pose>
+          <geometry><box><size>2.39 2.69 0.005</size></box></geometry>
+        </collision>
+        <visual name="kitchen_tile_visual">
+          <pose>2.21 1.88 0.005 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>3.06 2.63 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.68 0.70 0.69 1</ambient>
+            <diffuse>0.68 0.70 0.69 1</diffuse>
+          </material>
+        </visual>
+        <visual name="tile_joint_0_0">
+          <pose>1.06 1.88 0.0082 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003 2.63 0.0004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.52 .55 .54 1</ambient>
+            <diffuse>.52 .55 .54 1</diffuse>
+          </material>
+        </visual>
+        <visual name="tile_joint_0_1">
+          <pose>1.44 1.88 0.0082 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003 2.63 0.0004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.52 .55 .54 1</ambient>
+            <diffuse>.52 .55 .54 1</diffuse>
+          </material>
+        </visual>
+        <visual name="tile_joint_0_2">
+          <pose>1.82 1.88 0.0082 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003 2.63 0.0004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.52 .55 .54 1</ambient>
+            <diffuse>.52 .55 .54 1</diffuse>
+          </material>
+        </visual>
+        <visual name="tile_joint_0_3">
+          <pose>2.2 1.88 0.0082 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003 2.63 0.0004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.52 .55 .54 1</ambient>
+            <diffuse>.52 .55 .54 1</diffuse>
+          </material>
+        </visual>
+        <visual name="tile_joint_0_4">
+          <pose>2.58 1.88 0.0082 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003 2.63 0.0004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.52 .55 .54 1</ambient>
+            <diffuse>.52 .55 .54 1</diffuse>
+          </material>
+        </visual>
+        <visual name="tile_joint_0_5">
+          <pose>2.96 1.88 0.0082 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003 2.63 0.0004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.52 .55 .54 1</ambient>
+            <diffuse>.52 .55 .54 1</diffuse>
+          </material>
+        </visual>
+        <visual name="tile_joint_0_6">
+          <pose>3.34 1.88 0.0082 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003 2.63 0.0004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.52 .55 .54 1</ambient>
+            <diffuse>.52 .55 .54 1</diffuse>
+          </material>
+        </visual>
+        <visual name="tile_joint_1_0">
+          <pose>2.21 0.945 0.0082 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>3.06 0.003 0.0004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.52 .55 .54 1</ambient>
+            <diffuse>.52 .55 .54 1</diffuse>
+          </material>
+        </visual>
+        <visual name="tile_joint_1_1">
+          <pose>2.21 1.325 0.0082 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>3.06 0.003 0.0004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.52 .55 .54 1</ambient>
+            <diffuse>.52 .55 .54 1</diffuse>
+          </material>
+        </visual>
+        <visual name="tile_joint_1_2">
+          <pose>2.21 1.705 0.0082 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>3.06 0.003 0.0004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.52 .55 .54 1</ambient>
+            <diffuse>.52 .55 .54 1</diffuse>
+          </material>
+        </visual>
+        <visual name="tile_joint_1_3">
+          <pose>2.21 2.085 0.0082 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>3.06 0.003 0.0004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.52 .55 .54 1</ambient>
+            <diffuse>.52 .55 .54 1</diffuse>
+          </material>
+        </visual>
+        <visual name="tile_joint_1_4">
+          <pose>2.21 2.465 0.0082 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>3.06 0.003 0.0004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.52 .55 .54 1</ambient>
+            <diffuse>.52 .55 .54 1</diffuse>
+          </material>
+        </visual>
+        <visual name="tile_joint_1_5">
+          <pose>2.21 2.845 0.0082 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>3.06 0.003 0.0004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.52 .55 .54 1</ambient>
+            <diffuse>.52 .55 .54 1</diffuse>
+          </material>
+        </visual>
+        <visual name="oak_floor_mesh">
+          <pose>0 0 0.001 0 0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>model://apartment_assets/oak_floor/meshes/aws_FloorB_01_visual.DAE</uri>
+              <scale>0.41 0.58 1</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <visual name="rug_mesh">
+          <pose>-2.26 1.28 0.003 0 0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>model://apartment_assets/rug/meshes/aws_Carpet_01_visual.DAE</uri>
+              <scale>0.69 0.67 1</scale>
+            </mesh>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="cutaway_walls">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="body">
+        <collision name="west">
+          <pose>-3.86 0 0.295 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.12 6.64 0.59</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="west_visual">
+          <pose>-3.86 0 0.295 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.12 6.64 0.59</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.88 0.87 0.83 1</ambient>
+            <diffuse>0.88 0.87 0.83 1</diffuse>
+          </material>
+        </visual>
+        <collision name="east">
+          <pose>3.86 0 1.1 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.12 6.64 2.2</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="east_visual">
+          <pose>3.86 0 1.1 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.12 6.64 2.2</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.78 0.84 0.80 1</ambient>
+            <diffuse>0.78 0.84 0.80 1</diffuse>
+          </material>
+        </visual>
+        <collision name="north">
+          <pose>0 3.26 1.1 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>7.6 0.12 2.2</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="north_visual">
+          <pose>0 3.26 1.1 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>7.6 0.12 2.2</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.78 0.84 0.80 1</ambient>
+            <diffuse>0.78 0.84 0.80 1</diffuse>
+          </material>
+        </visual>
+        <collision name="south">
+          <pose>0 -3.26 0.295 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>7.6 0.12 0.59</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="south_visual">
+          <pose>0 -3.26 0.295 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>7.6 0.12 0.59</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.88 0.87 0.83 1</ambient>
+            <diffuse>0.88 0.87 0.83 1</diffuse>
+          </material>
+        </visual>
+        <collision name="kitchen_partition">
+          <pose>0.65 2.39 0.7 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.12 1.62 1.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="kitchen_partition_visual">
+          <pose>0.65 2.39 0.7 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.12 1.62 1.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.88 0.87 0.83 1</ambient>
+            <diffuse>0.88 0.87 0.83 1</diffuse>
+          </material>
+        </visual>
+        <collision name="dining_partition">
+          <pose>0.65 -2.65 0.625 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.12 1.1 1.25</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="dining_partition_visual">
+          <pose>0.65 -2.65 0.625 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.12 1.1 1.25</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.88 0.87 0.83 1</ambient>
+            <diffuse>0.88 0.87 0.83 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="sofa">
+      <static>true</static>
+      <pose>-2.76 1.69 0 0 0 0</pose>
+      <link name="body">
+        <visual name="sofa_mesh">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>model://apartment_assets/sofa/meshes/aws_Sofa_01_visual.DAE</uri>
+              <scale>0.8 0.91 0.94</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name="solid_00">
+          <pose>-0.9441142 -0.07666423 0.2476535 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.05125117 0.0541992 0.495307</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_01">
+          <pose>-0.9431468 0.2909308 0.2476534 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.05319092 0.05451097 0.4953068</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_02">
+          <pose>-0.9436714 -0.7011214 0.2476535 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.05020313 0.05575516 0.4953069</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_03">
+          <pose>-0.9423468 0.9185948 0.2476535 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.05212461 0.07369684 0.4953069</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_04">
+          <pose>-0.8483158 -0.7015274 0.4515403 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.207891 0.03766486 0.08824497</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_05">
+          <pose>-0.8483158 0.9252767 0.4515403 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.207891 0.07428558 0.08824497</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_06">
+          <pose>-0.5875674 -0.6972752 0.1041022 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.7063946 0.0345259 0.07929248</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_07">
+          <pose>-0.7564121 -0.3604186 0.6338282 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3016065 1.270856 0.3298547</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_08">
+          <pose>-0.8060503 0.5736024 0.8145376 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.1548034 0.4362341 0.1984999</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_09">
+          <pose>-0.8060503 -0.7227885 0.8145376 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.1548034 0.4511413 0.1984999</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_10">
+          <pose>-0.8060503 -0.08566962 0.8145377 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.1548034 0.4362342 0.1984998</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_11">
+          <pose>-0.7512883 0.5281042 0.6338282 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2812045 0.7985712 0.3298547</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_12">
+          <pose>-0.5907306 0.9087609 0.8145377 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3835027 0.1505801 0.1984998</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_13">
+          <pose>-0.8483158 -0.07663777 0.4515403 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.207891 0.04005952 0.08824497</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_14">
+          <pose>-0.8483158 0.2917217 0.4515403 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2078911 0.031857 0.08824494</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_15">
+          <pose>-0.4366154 -1.010913 0.5343189 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.4565223 0.2194216 0.1779284</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_16">
+          <pose>-0.5635789 -1.047733 0.2476535 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0477126 0.05457678 0.4953069</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_17">
+          <pose>-0.5534864 1.086603 0.2476535 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.05073193 0.05860802 0.4953069</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_18">
+          <pose>-0.5597139 -0.5475942 0.1017049 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.02701641 0.9666383 0.08763131</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_19">
+          <pose>-0.4665252 -1.036458 0.4515403 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.207891 0.07428575 0.08824497</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_20">
+          <pose>-0.550124 0.6965283 0.1041022 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.03085942 0.8035236 0.07929248</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_21">
+          <pose>-0.5535583 0.009016687 0.3006567 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.6861534 2.003405 0.222762</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_22">
+          <pose>-0.5563171 0.9931295 0.4515403 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.04030356 0.2364762 0.08824497</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_23">
+          <pose>-0.3055828 0.2973506 0.1628465 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.02073879 0.03539064 0.05522351</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_24">
+          <pose>-0.3055828 0.9174181 0.1633794 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.02073879 0.03539064 0.05522351</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_25">
+          <pose>-0.3052775 -0.07562423 0.1648319 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.02073879 0.03539064 0.05522351</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_26">
+          <pose>-0.2997537 -0.6960787 0.1626433 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.02073879 0.02288997 0.05522351</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_27">
+          <pose>-0.2549091 -0.6864974 0.07004033 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.04990076 0.05501012 0.1400807</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_28">
+          <pose>-0.2549091 -0.06850934 0.07004033 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.04990076 0.07020361 0.1400807</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_29">
+          <pose>-0.2549091 0.293568 0.07004033 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.04990076 0.07020361 0.1400807</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_30">
+          <pose>0.3085126 0.8548484 0.6352409 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.119713 0.3234287 0.3270292</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_31">
+          <pose>-0.5875674 -0.07607823 0.1041022 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.7063945 0.0285332 0.07929248</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_32">
+          <pose>-0.5875674 0.2931236 0.1041022 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.7063945 0.03128936 0.07929248</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_33">
+          <pose>-0.5875674 0.9147338 0.1041022 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.7063945 0.03376237 0.07929248</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_34">
+          <pose>-0.2549091 0.9136356 0.07004033 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.04990076 0.07020375 0.1400807</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_35">
+          <pose>-0.5446083 0.8557433 0.6352409 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.6758885 0.3002215 0.3270293</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_36">
+          <pose>0.04347529 0.6611149 0.1041022 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.03016458 0.7995606 0.07929248</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_37">
+          <pose>0.04223299 0.3365874 0.1621343 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.02265089 0.0255867 0.06465931</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_38">
+          <pose>0.04379768 0.9264283 0.4515403 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.03350856 0.2228377 0.08824497</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_39">
+          <pose>0.04070417 1.047653 0.2476535 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.05434286 0.06002645 0.4953069</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_40">
+          <pose>0.04489352 0.2747008 0.07084894 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.05404601 0.05476302 0.1416979</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_41">
+          <pose>0.06573682 0.9204123 0.8145377 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3835025 0.1505801 0.1984998</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_42">
+          <pose>0.5879698 0.272223 0.07084894 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.04751538 0.05411456 0.1416979</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_43">
+          <pose>0.5924427 0.9557349 0.4515403 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.05036816 0.2364762 0.08824497</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_44">
+          <pose>0.5885863 0.6591335 0.1041022 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.03092676 0.8035236 0.07929248</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_45">
+          <pose>0.5924472 0.3303537 0.1609181 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.03111265 0.03414316 0.06465931</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_46">
+          <pose>0.5924085 1.047229 0.2476535 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0499688 0.05690533 0.4953069</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_47">
+          <pose>0.3256194 0.6214296 0.3011169 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.07558 0.7798634 0.2223399</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_48">
+          <pose>0.6192888 0.9204123 0.8145377 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3835026 0.1505801 0.1984998</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_49">
+          <pose>0.9015945 0.5214481 0.4515403 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.06530615 0.2364761 0.08824497</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_50">
+          <pose>0.4641458 0.6217806 0.1024362 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.834435 0.06685701 0.07018006</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_51">
+          <pose>0.8742058 0.4874257 0.5343189 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2027623 0.5192942 0.1779285</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_52">
+          <pose>0.8954231 0.6128853 0.2476535 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.05249307 0.05453629 0.4953069</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="coffee_table">
+      <static>true</static>
+      <pose>-1.58 1.29 0 0 0 0</pose>
+      <link name="body">
+        <visual name="coffee_table_mesh">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>model://apartment_assets/coffee_table/meshes/aws_BalconyTable_01_visual.DAE</uri>
+              <scale>1.42 1.19 0.94</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name="solid_00">
+          <pose>0.001209045 -0.002245429 0.3611633 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.7992182 0.6702395 0.0296734</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_01">
+          <pose>0.0006544567 -0.001018301 0.01930523 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2662253 0.2527021 0.03861045</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_02">
+          <pose>0.001886889 0.001129744 0.1937479 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.09649688 0.08745923 0.3201458</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="tv_stand">
+      <static>true</static>
+      <pose>-2.45 -2.85 -0.02 0 0 1.570796</pose>
+      <link name="body">
+        <visual name="tv_stand_mesh">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>model://apartment_assets/tv_stand/meshes/aws_TVCabinet_01_visual.DAE</uri>
+              <scale>1 0.69 1</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name="case">
+          <pose>0.009 0 0.264 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.558 1.9182 0.484</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="television">
+      <static>true</static>
+      <pose>-2.45 -2.87 0.486 0 0 1.570796</pose>
+      <link name="body">
+        <visual name="television_mesh">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>model://apartment_assets/television/meshes/aws_TV_01_visual.DAE</uri>
+              <scale>0.95 0.95 0.82</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name="solid_00">
+          <pose>0.03674573 -0.03239854 0.3280773 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.05737867 1.2625 0.6531388</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="kitchen">
+      <static>true</static>
+      <pose>2.24 2.22 0 0 0 -1.570796</pose>
+      <link name="body">
+        <visual name="kitchen_mesh">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>model://apartment_assets/kitchen/meshes/aws_KitchenCabinet_01_visual.DAE</uri>
+              <scale>0.72 0.87 1</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name="solid_00">
+          <pose>-0.7111024 -0.001625834 0.4485695 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.4370306 2.80764 0.8971389</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_01">
+          <pose>-0.1589435 1.189945 1.098257 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.01452436 0.105434 0.07524768</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_02">
+          <pose>-0.1456019 1.269981 1.017245 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.1043534 0.05865682 0.2409506</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_03">
+          <pose>0.213622 1.133706 0.4506019 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.431868 0.5369763 0.9012037</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="breakfast_bar">
+      <static>true</static>
+      <pose>1.4 1.12 0 0 0 0</pose>
+      <link name="body">
+        <visual name="breakfast_bar_mesh">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>model://apartment_assets/breakfast_bar/meshes/aws_ReadingDesk_01_visual.DAE</uri>
+              <scale>1.15 0.87 1.19</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name="solid_00">
+          <pose>-0.003378453 0.0007690017 0.8681583 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.6119439 1.004319 0.03357266</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_01">
+          <pose>-0.253212 -0.4595162 0.427764 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.07788198 0.03808254 0.855528</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_02">
+          <pose>-0.2532119 0.4590516 0.427764 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.07788198 0.03379633 0.855528</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_03">
+          <pose>-0.004076854 -0.3566541 0.71666 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.5715859 0.2508544 0.2889957</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_04">
+          <pose>-0.00407683 0.3570993 0.71666 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.5715859 0.2447969 0.2889957</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_05">
+          <pose>0.2526593 -0.4595163 0.427764 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.07788198 0.03808258 0.855528</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_06">
+          <pose>0.2526593 0.4590515 0.427764 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.07788199 0.03379636 0.855528</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="refrigerator">
+      <static>true</static>
+      <pose>3.02 0.53 0 0 0 -1.570796</pose>
+      <link name="body">
+        <visual name="refrigerator_mesh">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>model://apartment_assets/refrigerator/meshes/aws_Refrigerator_01_visual.DAE</uri>
+              <scale>0.77 0.83 0.9</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name="solid_00">
+          <pose>0.0003722026 0.04297576 0.9119266 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8041634 0.6092668 1.705129</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_01">
+          <pose>-0.3388367 -0.07464842 0.0298116 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.09221621 0.1004847 0.0596232</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_02">
+          <pose>-0.3388367 0.2687116 0.02981159 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.09221621 0.1004847 0.05962318</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_03">
+          <pose>-0.0008678978 -0.3040962 1.023547 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.1162252 0.08934762 0.9671136</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_04">
+          <pose>0.3313537 -0.07464842 0.0298116 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.09221621 0.1004847 0.0596232</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_05">
+          <pose>0.3313537 0.2687116 0.02981159 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.09221621 0.1004847 0.05962318</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="dining_table">
+      <static>true</static>
+      <pose>2.22 -2.04 0 0 0 1.570796</pose>
+      <link name="body">
+        <visual name="dining_table_mesh">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>model://apartment_assets/dining_table/meshes/aws_KitchenTable_01_visual.DAE</uri>
+              <scale>1 0.91 0.96</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name="solid_00">
+          <pose>-0.003751464 0.6313719 0.3036865 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3380952 0.05968953 0.05080535</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_01">
+          <pose>-0.1722034 0.6296684 0.3685582 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2206239 0.09321346 0.7371163</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_02">
+          <pose>-0.1722034 -0.6321998 0.3685582 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2206239 0.103381 0.7371163</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_03">
+          <pose>0.1695827 0.6296684 0.3685582 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2129606 0.09321346 0.7371163</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_04">
+          <pose>0.1695827 -0.6321998 0.3685582 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2129606 0.103381 0.7371163</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_05">
+          <pose>-0.003751464 -0.6213282 0.3036865 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3380952 0.07437328 0.05080535</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_06">
+          <pose>0 8.19e-09 0.7504553 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.7210737 1.656571 0.07053059</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="chair_north_1">
+      <static>true</static>
+      <pose>1.81 -1.34 0 0 0 1.570796</pose>
+      <link name="body">
+        <visual name="dining_chair_mesh">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>model://apartment_assets/dining_chair/meshes/aws_ChairA_01_visual.DAE</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name="solid_00">
+          <pose>-0.01996961 -0.2159642 0.4851687 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.4223399 0.0517168 0.2938338</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_01">
+          <pose>-0.01996961 0.2083617 0.4851687 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.4223399 0.06692171 0.2938338</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_02">
+          <pose>-0.1830778 -0.2159732 0.1900865 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.07696387 0.04265709 0.3801729</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_03">
+          <pose>-0.1830778 0.2121719 0.1900865 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.07696387 0.04265721 0.380173</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_04">
+          <pose>0.154674 -0.2097413 0.1900865 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08604003 0.04265712 0.3801729</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_05">
+          <pose>0.154674 0.2059402 0.1900865 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08604003 0.04265717 0.380173</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_06">
+          <pose>0.1801824 0.0001110535 0.6227647 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.1019143 0.3973221 0.588259</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_07">
+          <pose>-0.01768848 0.002811103 0.3758245 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.4110423 0.3934784 0.07022961</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="chair_north_2">
+      <static>true</static>
+      <pose>2.64 -1.34 0 0 0 1.570796</pose>
+      <link name="body">
+        <visual name="dining_chair_mesh">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>model://apartment_assets/dining_chair/meshes/aws_ChairA_01_visual.DAE</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name="solid_00">
+          <pose>-0.01996961 -0.2159642 0.4851687 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.4223399 0.0517168 0.2938338</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_01">
+          <pose>-0.01996961 0.2083617 0.4851687 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.4223399 0.06692171 0.2938338</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_02">
+          <pose>-0.1830778 -0.2159732 0.1900865 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.07696387 0.04265709 0.3801729</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_03">
+          <pose>-0.1830778 0.2121719 0.1900865 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.07696387 0.04265721 0.380173</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_04">
+          <pose>0.154674 -0.2097413 0.1900865 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08604003 0.04265712 0.3801729</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_05">
+          <pose>0.154674 0.2059402 0.1900865 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08604003 0.04265717 0.380173</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_06">
+          <pose>0.1801824 0.0001110535 0.6227647 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.1019143 0.3973221 0.588259</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_07">
+          <pose>-0.01768848 0.002811103 0.3758245 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.4110423 0.3934784 0.07022961</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="chair_south_1">
+      <static>true</static>
+      <pose>1.81 -2.74 0 0 0 -1.570796</pose>
+      <link name="body">
+        <visual name="dining_chair_mesh">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>model://apartment_assets/dining_chair/meshes/aws_ChairA_01_visual.DAE</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name="solid_00">
+          <pose>-0.01996961 -0.2159642 0.4851687 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.4223399 0.0517168 0.2938338</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_01">
+          <pose>-0.01996961 0.2083617 0.4851687 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.4223399 0.06692171 0.2938338</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_02">
+          <pose>-0.1830778 -0.2159732 0.1900865 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.07696387 0.04265709 0.3801729</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_03">
+          <pose>-0.1830778 0.2121719 0.1900865 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.07696387 0.04265721 0.380173</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_04">
+          <pose>0.154674 -0.2097413 0.1900865 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08604003 0.04265712 0.3801729</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_05">
+          <pose>0.154674 0.2059402 0.1900865 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08604003 0.04265717 0.380173</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_06">
+          <pose>0.1801824 0.0001110535 0.6227647 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.1019143 0.3973221 0.588259</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_07">
+          <pose>-0.01768848 0.002811103 0.3758245 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.4110423 0.3934784 0.07022961</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="chair_south_2">
+      <static>true</static>
+      <pose>2.64 -2.74 0 0 0 -1.570796</pose>
+      <link name="body">
+        <visual name="dining_chair_mesh">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>model://apartment_assets/dining_chair/meshes/aws_ChairA_01_visual.DAE</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name="solid_00">
+          <pose>-0.01996961 -0.2159642 0.4851687 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.4223399 0.0517168 0.2938338</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_01">
+          <pose>-0.01996961 0.2083617 0.4851687 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.4223399 0.06692171 0.2938338</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_02">
+          <pose>-0.1830778 -0.2159732 0.1900865 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.07696387 0.04265709 0.3801729</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_03">
+          <pose>-0.1830778 0.2121719 0.1900865 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.07696387 0.04265721 0.380173</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_04">
+          <pose>0.154674 -0.2097413 0.1900865 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08604003 0.04265712 0.3801729</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_05">
+          <pose>0.154674 0.2059402 0.1900865 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08604003 0.04265717 0.380173</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_06">
+          <pose>0.1801824 0.0001110535 0.6227647 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.1019143 0.3973221 0.588259</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="solid_07">
+          <pose>-0.01768848 0.002811103 0.3758245 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.4110423 0.3934784 0.07022961</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="rover" canonical_link="base_link">
+      <pose>0 0 0.14 0 0 0</pose>
+      <link name="base_link">
+        <inertial>
+          <pose>-0.07 0 0 0 0 0</pose>
+          <mass>5</mass>
+          <inertia>
+            <ixx>0.06</ixx>
+            <iyy>0.12</iyy>
+            <izz>0.17</izz>
+          </inertia>
+        </inertial>
+        <collision name="chassis">
+          <geometry>
+            <box>
+              <size>0.46 0.34 0.14</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.46 0.34 0.14</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.05 0.56 0.78 1</ambient>
+            <diffuse>0.05 0.56 0.78 1</diffuse>
+          </material>
+        </visual>
+        <collision name="rear_ball">
+          <pose>-0.18 0 -0.10 0 0 0</pose>
+          <geometry>
+            <sphere>
+              <radius>0.04</radius>
+            </sphere>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.01</mu>
+                <mu2>0.01</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="rear_ball_visual">
+          <pose>-0.18 0 -0.10 0 0 0</pose>
+          <geometry>
+            <sphere>
+              <radius>0.04</radius>
+            </sphere>
+          </geometry>
+        </visual>
+        <visual name="lidar_housing">
+          <pose>0 0 0.115 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.05</radius>
+              <length>0.08</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.12 0.13 0.15 1</ambient>
+            <diffuse>0.12 0.13 0.15 1</diffuse>
+          </material>
+        </visual>
+        <sensor name="scan" type="gpu_lidar">
+          <pose>0 0 0.16 0 0 0</pose>
+          <topic>/scan</topic>
+          <always_on>true</always_on>
+          <update_rate>10</update_rate>
+          <lidar>
+            <scan>
+              <horizontal>
+                <samples>360</samples>
+                <resolution>1</resolution>
+                <min_angle>-3.14159265359</min_angle>
+                <max_angle>3.14159265359</max_angle>
+              </horizontal>
+            </scan>
+            <range>
+              <min>0.08</min>
+              <max>12</max>
+              <resolution>0.01</resolution>
+            </range>
+            <noise>
+              <type>gaussian</type>
+              <mean>0</mean>
+              <stddev>0.01</stddev>
+            </noise>
+          </lidar>
+        </sensor>
+        <sensor name="rgbd" type="rgbd_camera">
+          <pose>0.18 0 0.26 0 0.1745329252 0</pose>
+          <topic>/rgbd</topic>
+          <always_on>true</always_on>
+          <update_rate>10</update_rate>
+          <camera>
+            <optical_frame_id>rgbd_optical_frame</optical_frame_id>
+            <horizontal_fov>1.2217304764</horizontal_fov>
+            <image>
+              <width>320</width>
+              <height>240</height>
+              <format>R8G8B8</format>
+            </image>
+            <clip>
+              <near>0.15</near>
+              <far>6.0</far>
+            </clip>
+          </camera>
+        </sensor>
+      </link>
+      <link name="left_wheel">
+        <pose>0 0.21 -0.04 1.57079632679 0 0</pose>
+        <inertial>
+          <mass>0.6</mass>
+          <inertia>
+            <ixx>0.001625</ixx>
+            <iyy>0.001625</iyy>
+            <izz>0.003</izz>
+          </inertia>
+        </inertial>
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.10</radius>
+              <length>0.05</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.10</radius>
+              <length>0.05</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.12 0.13 0.15 1</ambient>
+            <diffuse>0.12 0.13 0.15 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <joint name="left_wheel_joint" type="revolute">
+        <parent>base_link</parent>
+        <child>left_wheel</child>
+        <axis>
+          <xyz expressed_in="__model__">0 1 0</xyz>
+        </axis>
+      </joint>
+      <link name="right_wheel">
+        <pose>0 -0.21 -0.04 1.57079632679 0 0</pose>
+        <inertial>
+          <mass>0.6</mass>
+          <inertia>
+            <ixx>0.001625</ixx>
+            <iyy>0.001625</iyy>
+            <izz>0.003</izz>
+          </inertia>
+        </inertial>
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.10</radius>
+              <length>0.05</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.10</radius>
+              <length>0.05</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.12 0.13 0.15 1</ambient>
+            <diffuse>0.12 0.13 0.15 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <joint name="right_wheel_joint" type="revolute">
+        <parent>base_link</parent>
+        <child>right_wheel</child>
+        <axis>
+          <xyz expressed_in="__model__">0 1 0</xyz>
+        </axis>
+      </joint>
+      <plugin filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
+        <left_joint>left_wheel_joint</left_joint>
+        <right_joint>right_wheel_joint</right_joint>
+        <wheel_separation>0.42</wheel_separation>
+        <wheel_radius>0.10</wheel_radius>
+        <max_linear_acceleration>0.6</max_linear_acceleration>
+        <min_linear_acceleration>-0.6</min_linear_acceleration>
+        <topic>/cmd_vel</topic>
+        <odom_topic>/odom</odom_topic>
+        <tf_topic>/tf</tf_topic>
+        <frame_id>odom</frame_id>
+        <child_frame_id>base_link</child_frame_id>
+        <odom_publish_frequency>30</odom_publish_frequency>
+      </plugin>
+    </model>
+  </world>
+</sdf>

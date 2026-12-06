@@ -1,0 +1,15 @@
+Starting >>> perception_sim
+Finished <<< perception_sim [0.56s]
+Starting >>> active_lidar_search
+Finished <<< active_lidar_search [2.62s]
+
+Summary: 2 packages finished [3.46s]
+.................................                                        [100%]
+33 passed in 0.75s
+arena launch exit 0
+residential launch exit 0
+residential_observation launch exit 0
+enhanced_residential_observation launch exit 0
+residential_navigation launch exit 0
+residential_active_search launch exit 0
+original search launch exit 0

@@ -1,0 +1,157 @@
+Arguments (pass arguments as '<name>:=<value>'):
+
+    'environment':
+        no description given
+        (default: 'b14')
+
+    'target':
+        no description given
+        (default: 'living_floor')
+
+    'policy':
+        no description given
+        (default: 'nbv')
+
+    'max_views':
+        no description given
+        (default: '16')
+
+    'max_seconds':
+        no description given
+        (default: '300.0')
+
+    'sim_seconds':
+        no description given
+        (default: '130.0')
+
+    'travel_weight':
+        no description given
+        (default: '.012')
+
+    'gui':
+        no description given
+        (default: 'true')
+
+    'rviz':
+        no description given
+        (default: 'true')
+
+    'autostart':
+        no description given
+        (default: 'true')
+
+    'decision_log':
+        no description given
+        (default: '')
+
+    'target_seed':
+        no description given
+        (default: '')
+
+    'target_room':
+        no description given
+        (default: '')
+
+    'target_region':
+        no description given
+        (default: 'any')
+
+    'clutter_level':
+        no description given
+        (default: '0')
+
+    'clutter_seed':
+        no description given
+        (default: '0')
+
+    'blocked_door':
+        no description given
+        (default: 'false')
+
+    'update_belief':
+        no description given
+        (default: 'true')
+
+    'fixed_coverage':
+        no description given
+        (default: 'false')
+
+    'live_constraints':
+        no description given
+        (default: 'true')
+
+    'recover_live':
+        no description given
+        (default: 'false')
+
+    'start':
+        no description given
+        (default: 'default')
+
+    'turn_equivalent':
+        no description given
+        (default: '.20')
+
+    'outside_prior':
+        no description given
+        (default: '.15')
+
+    'detection_peak':
+        no description given
+        (default: '.82')
+
+    'detection_full_range':
+        no description given
+        (default: '.85')
+
+    'detection_max_range':
+        no description given
+        (default: '2.40')
+
+    'detection_min_pixels':
+        no description given
+        (default: '2.0')
+
+    'detection_full_pixels':
+        no description given
+        (default: '12.0')
+
+    'observe':
+        Disable the RGB-D observer for missing-stream verification
+        (default: 'true')
+
+    'goal_timeout':
+        no description given
+        (default: '85.0')
+
+    'contact_audit':
+        no description given
+        (default: 'false')
+
+    'opportunistic_detection':
+        no description given
+        (default: 'true')
+
+    'visible_replan_history':
+        no description given
+        (default: '5')
+
+    'adaptive_event_log':
+        no description given
+        (default: '')
+
+    'adaptive_replan':
+        no description given
+        (default: 'true')
+
+    'live_navigation':
+        no description given
+        (default: 'false')
+
+    'presentation':
+        no description given
+        (default: 'false')
+
+    'navigation_scan_topic':
+        Optional alternate navigation scan input for safety tests
+        (default: '/scan')

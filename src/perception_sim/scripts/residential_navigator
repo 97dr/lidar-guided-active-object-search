@@ -1,0 +1,573 @@
+#!/usr/bin/env python3
+"""Phase 4A localization, planning and drive control for the enhanced apartment."""
+from collections import deque
+import json
+import math
+import signal
+import tempfile
+from pathlib import Path as FilePath
+import time
+
+from geometry_msgs.msg import Point, Point32, PolygonStamped, PoseStamped, TransformStamped, Twist
+from nav_msgs.msg import OccupancyGrid, Odometry, Path
+from nav_msgs.srv import GetPlan
+import numpy as np
+import rclpy
+from rclpy.node import Node
+from rclpy.signals import SignalHandlerOptions
+from rclpy.qos import DurabilityPolicy, QoSProfile, qos_profile_sensor_data
+from sensor_msgs.msg import LaserScan
+from std_msgs.msg import String, UInt64
+from std_srvs.srv import Trigger
+from tf2_ros import TransformBroadcaster
+from visualization_msgs.msg import Marker
+
+from perception_sim.navigation import (
+    BODY_RADIUS, STALE_AFTER, TRACKING_RADIUS, Follower, Grid, Planner, compose, interpolate, inverse,
+    quaternion_yaw, scan_points, stopping_clear,
+)
+from perception_sim.scan_localization import ScanMatcher
+from perception_sim.viewpoint_search import ScanEvidence, lidar_clears_hits
+from perception_sim.search_visualization import AdaptiveMarkers
+from perception_sim.navigation import LiveRoutes, rotation
+
+
+def seconds(stamp):
+    return stamp.sec+stamp.nanosec*1e-9
+
+
+def orientation(quat,yaw):
+    quat.z = math.sin(yaw/2)
+    quat.w = math.cos(yaw/2)
+
+
+def pose_message(pose,stamp,frame='map'):
+    msg = PoseStamped()
+    msg.header.frame_id, msg.header.stamp = frame,stamp
+    msg.pose.position.x,msg.pose.position.y = map(float,pose[:2])
+    orientation(msg.pose.orientation,pose[2])
+    return msg
+
+
+class Navigator(Node):
+    def __init__(self):
+        super().__init__('residential_navigator')
+        self.planner = Planner(Grid.load(self.declare_parameter('map_file','').value))
+        lidar_grid = Grid.load(self.declare_parameter('lidar_map_file','').value)
+        self.matcher = ScanMatcher(lidar_grid)
+        self.live_navigation = self.declare_parameter('live_navigation', False).value
+        self.scan_evidence = ScanEvidence(lidar_grid) if self.live_navigation else None
+        self.residuals = deque(maxlen=2)
+        self.world_scans = deque(maxlen=2)
+        self.remembered_hits = np.empty((0, 2))
+        self.adaptive_replan = self.declare_parameter('adaptive_replan', True).value
+        self.adaptive_markers = AdaptiveMarkers(self)
+        destination = self.declare_parameter('adaptive_event_log', '').value
+        self.adaptive_log = (FilePath(destination).open('x', buffering=1) if destination else
+                             tempfile.NamedTemporaryFile(mode='w', prefix='lidar_plans_', suffix='.jsonl',
+                                                         delete=False, buffering=1))
+        self.get_logger().info(f'Adaptive plan log {self.adaptive_log.name}')
+        self.plan_sequence = self.replan_count = 0
+        self.active_plan_id = self.pending_plan_id = None
+        self.original_length = None
+        self.replan_started_at = None
+        self.goal = None
+        self.replans = 0
+        self.replan_stopped = False
+        self.obstacle_seen = False
+        self.path = None
+        self.spawn = np.array(self.declare_parameter('initial_pose',[0.,0.,0.]).value)
+        self.timeout = self.declare_parameter('goal_timeout_sec',85.).value
+        if self.timeout <= 0:
+            raise ValueError('goal_timeout_sec must be positive')
+        self.transform = None
+        self.tf = TransformBroadcaster(self)
+        self.odom = deque(maxlen=90)
+        self.odom_arrival = self.scan_arrival = self.match_arrival = -math.inf
+        self.scan_stamp = self.processed_stamp = self.matched_stamp = -math.inf
+        self.scan = None
+        self.obstacles = np.empty((0,2))
+        self.follower = None
+        self.plan_cost, self.plan_ms = None,None
+        self.route_hit_count = 0
+        self.match = None
+        self.match_ms = None
+        self.velocity = (0.,0.)
+        self.state,self.reason = 'idle','Waiting for localization'
+        self.goal_id = 0
+        self.stop_until = 0.
+        self.settled_since = None
+        self.trajectory = Path()
+        self.trajectory.header.frame_id = 'map'
+
+        durable = QoSProfile(depth=1,durability=DurabilityPolicy.TRANSIENT_LOCAL)
+        self.map_pub = self.create_publisher(OccupancyGrid,'/navigation/map',durable)
+        self.map_marker_pub = self.create_publisher(Marker,'/navigation/map_cells',durable)
+        self.path_pub = self.create_publisher(Path,'/navigation/path',durable)
+        self.status_pub = self.create_publisher(String,'/navigation/status',durable)
+        self.event_pub = self.create_publisher(String, '/navigation/adaptive_events', 20)
+        self.goal_pub = self.create_publisher(PoseStamped,'/navigation/current_goal',durable)
+        self.traj_pub = self.create_publisher(Path,'/navigation/trajectory',durable)
+        self.pose_pub = self.create_publisher(PoseStamped,'/navigation/localized_pose',10)
+        self.footprint_pub = self.create_publisher(PolygonStamped,'/navigation/footprint',10)
+        self.cmd_pub = self.create_publisher(Twist,'/cmd_vel',10)
+        self.create_subscription(Odometry,'/odom',self.receive_odom,20)
+        self.create_subscription(LaserScan,'/scan',self.receive_scan,qos_profile_sensor_data)
+        self.create_subscription(PoseStamped,'/navigation/goal',self.receive_goal,10)
+        self.create_service(GetPlan,'/navigation/plan',self.request_plan)
+        self.create_service(Trigger,'/navigation/cancel',self.cancel)
+        self.create_service(Trigger, '/navigation/reset_plan_history', self.reset_plan_history)
+        self.create_subscription(UInt64, '/navigation/cancel_goal', self.cancel_goal, 10)
+        self.create_timer(.05,self.tick)
+        self.create_timer(.20,self.publish_status)
+        self.publish_map()
+
+    def publish_map(self):
+        grid = self.planner.grid
+        msg = OccupancyGrid()
+        msg.header.frame_id = 'map'
+        msg.info.resolution = grid.resolution
+        msg.info.height,msg.info.width = grid.occupied.shape
+        msg.info.origin.position.x,msg.info.origin.position.y = map(float,grid.origin)
+        msg.info.origin.orientation.w = 1.
+        msg.data = (100*grid.occupied).ravel().tolist()
+        self.map_pub.publish(msg)
+        # RViz's indexed Map shader can fail on WSLg. Render the same occupied
+        # cells by a single batched marker while preserving the standard map topic.
+        marker = Marker(header=msg.header, ns='static_collision_prior',
+                        type=Marker.CUBE_LIST, action=Marker.ADD)
+        marker.pose.orientation.w = 1.
+        marker.scale.x = marker.scale.y = grid.resolution
+        marker.scale.z = .012
+        marker.color.r,marker.color.g,marker.color.b,marker.color.a = .31,.39,.49,.92
+        y,x = np.nonzero(grid.occupied)
+        centers = grid.origin+(np.column_stack((x,y))+.5)*grid.resolution
+        marker.points = [Point(x=float(a),y=float(b),z=-.025) for a,b in centers]
+        self.map_marker_pub.publish(marker)
+
+    def receive_odom(self,msg):
+        stamp = seconds(msg.header.stamp)
+        if msg.header.frame_id != 'odom' or msg.child_frame_id != 'base_link':
+            return
+        if self.odom and stamp <= self.odom[-1][0]:
+            return
+        p = msg.pose.pose
+        pose = np.array((p.position.x,p.position.y,quaternion_yaw(p.orientation)))
+        velocity = (msg.twist.twist.linear.x,msg.twist.twist.angular.z)
+        if not (np.isfinite(pose).all() and np.isfinite(velocity).all()):
+            return
+        self.odom.append((stamp,pose,msg.header.stamp))
+        self.odom_arrival = time.monotonic()
+        self.velocity = velocity
+        if self.transform is None:
+            self.transform = compose(self.spawn,inverse(pose))
+        if self.match is not None and self.odom_arrival-self.match_arrival <= STALE_AFTER:
+            self.broadcast(msg.header.stamp)
+
+    def receive_scan(self,msg):
+        stamp = seconds(msg.header.stamp)
+        if msg.header.frame_id != 'lidar_link' or stamp <= self.scan_stamp:
+            return
+        if (len(msg.ranges) < 180 or len(msg.ranges)*abs(msg.angle_increment) < 6.2
+                or not np.isfinite((msg.angle_increment,msg.range_min,msg.range_max)).all()):
+            return
+        points = scan_points(msg)
+        if len(points) < 45:
+            return
+        self.scan_stamp,self.scan_arrival = stamp,time.monotonic()
+        self.scan,self.obstacles = msg,points
+
+    def broadcast(self,stamp):
+        msg = TransformStamped()
+        msg.header.frame_id,msg.header.stamp = 'map',stamp
+        msg.child_frame_id = 'odom'
+        msg.transform.translation.x,msg.transform.translation.y = map(float,self.transform[:2])
+        orientation(msg.transform.rotation,self.transform[2])
+        self.tf.sendTransform(msg)
+
+    def localize(self,now):
+        if (self.scan is None or len(self.odom) < 2 or self.scan_stamp <= self.processed_stamp
+                or now-self.scan_arrival > STALE_AFTER or self.scan_stamp > self.odom[-1][0]):
+            return
+        self.processed_stamp = self.scan_stamp
+        pairs = zip(self.odom,list(self.odom)[1:])
+        bracket = next(((a,b) for a,b in pairs if a[0] <= self.scan_stamp <= b[0]),None)
+        if bracket is None:
+            return
+        (t0,pose0,_),(t1,pose1,_) = bracket
+        if t1-t0 > .16:
+            return
+        wheel = interpolate(pose0,pose1,(self.scan_stamp-t0)/(t1-t0))
+        prediction = compose(self.transform,wheel)
+        start = time.perf_counter()
+        match = self.matcher.match(scan_points(self.scan,2),prediction,
+                                   wide=now-self.match_arrival > .30)
+        self.match_ms = (time.perf_counter()-start)*1000
+        if match is None:
+            return
+        self.match,self.match_arrival,self.matched_stamp = match,now,self.scan_stamp
+        self.transform = compose(match.pose,inverse(wheel))
+        if self.scan_evidence is not None:
+            # All current rover profiles place the lidar on the base vertical axis.
+            points = self.obstacles @ rotation(match.pose[2]).T + match.pose[:2]
+            self.residuals.append((now, self.scan_evidence.extra_returns(points)))
+            self.world_scans.append((now, match.pose[:2], points))
+        stamp = self.scan.header.stamp
+        self.pose_pub.publish(pose_message(match.pose,stamp))
+        self.publish_motion_view(match.pose,stamp)
+
+    def publish_motion_view(self,pose,stamp):
+        footprint = PolygonStamped()
+        footprint.header.frame_id,footprint.header.stamp = 'base_link',stamp
+        footprint.polygon.points = [Point32(x=float(BODY_RADIUS*math.cos(a)),
+                                            y=float(BODY_RADIUS*math.sin(a)),z=.025)
+                                   for a in np.arange(24)*2*np.pi/24]
+        self.footprint_pub.publish(footprint)
+        poses = self.trajectory.poses
+        if poses:
+            p = poses[-1].pose.position
+            if math.hypot(pose[0]-p.x,pose[1]-p.y) < .045:
+                return
+        self.trajectory.header.stamp = stamp
+        self.trajectory.poses = [*poses[-999:],pose_message(pose,stamp)]
+        self.traj_pub.publish(self.trajectory)
+
+    def health(self,now):
+        if not self.odom or now-self.odom_arrival > STALE_AFTER:
+            return 'Stale or missing wheel odometry'
+        if (self.scan is None or now-self.scan_arrival > STALE_AFTER
+                or abs(self.odom[-1][0]-self.scan_stamp) > .33):
+            return 'Stale or missing LiDAR'
+        if now-self.match_arrival > STALE_AFTER or self.odom[-1][0]-self.matched_stamp > .48:
+            return 'Stale or unreliable LiDAR localization'
+        return ''
+
+    def map_pose(self):
+        return compose(self.transform,self.odom[-1][1])
+
+    def stopped(self):
+        return self.settled_since is not None and time.monotonic()-self.settled_since >= .25
+
+    def goal_values(self,msg):
+        if msg.header.frame_id != 'map':
+            raise ValueError('Use a PoseStamped in map')
+        p,q = msg.pose.position,msg.pose.orientation
+        values = np.array((p.x,p.y,quaternion_yaw(q)))
+        if (not np.isfinite(values).all() or not math.isfinite(q.x*q.x+q.y*q.y+q.z*q.z+q.w*q.w)
+                or abs(q.x*q.x+q.y*q.y+q.z*q.z+q.w*q.w-1) > .02
+                or abs(q.x)+abs(q.y) > .02):
+            raise ValueError('Expected finite planar position and a unit yaw quaternion')
+        return values
+
+    def plan_message(self,points,yaw,stamp):
+        path = Path()
+        path.header.frame_id,path.header.stamp = 'map',stamp
+        for i,xy in enumerate(points):
+            if i+1 < len(points):
+                dx,dy = points[i+1]-xy
+                heading = math.atan2(dy,dx)
+            else:
+                heading = yaw
+            path.poses.append(pose_message((*xy,heading),stamp))
+        return path
+
+    def request_plan(self,request,response):
+        stamp = self.odom[-1][2] if self.odom else request.goal.header.stamp
+        response.plan = self.plan_message([],0.,stamp)
+        try:
+            goal = self.goal_values(request.goal)
+            if request.start.header.frame_id:
+                start = self.goal_values(request.start)
+            else:
+                reason = self.health(time.monotonic())
+                if reason:
+                    raise ValueError(reason)
+                start = self.map_pose()
+            plan = self.planner.plan(start[:2],goal[:2])
+        except ValueError:
+            return response
+        response.plan = self.plan_message(plan.points,goal[2],stamp)
+        return response
+
+    def live_hits(self, now):
+        return ScanEvidence.confirmed([points for receipt, points in self.residuals
+                                       if now - receipt < STALE_AFTER])
+
+    def adaptive_event(self, name, **data):
+        stamp = seconds(self.odom[-1][2]) if self.odom else 0.
+        payload = json.dumps(dict(event=name, sim_s=stamp, goal_id=self.goal_id, **data))
+        try:
+            self.adaptive_log.write(payload + '\n')
+        except OSError:
+            self.get_logger().error('Adaptive event log could not be written', once=True)
+        self.event_pub.publish(String(data=payload))
+
+    def reset_plan_history(self, _, response):
+        if self.follower is not None:
+            response.message = 'Finish or cancel the active goal before resetting its visualization'
+            return response
+        self.adaptive_markers.reset_paths()
+        self.replan_count = 0
+        self.original_length = None
+        self.active_plan_id = self.pending_plan_id = None
+        self.adaptive_event('plan_history_reset')
+        response.success = True
+        response.message = 'Plan visualization cleared; event log retained'
+        return response
+
+    def publish_plan(self, plan):
+        self.path = self.plan_message(plan.points, self.goal[2], self.odom[-1][2])
+        self.path_pub.publish(self.path)
+
+
+    def recover_path(self, now):
+        self.drive()
+        if not self.stopped():
+            if now > self.replan_deadline:
+                self.finish('failed', 'Could not settle for path replanning', now)
+            return
+        if not self.replan_stopped:
+            self.replan_stopped = True
+            self.adaptive_event('actual_stop', pose=self.map_pose().tolist(), plan_id=self.pending_plan_id)
+        if now < self.next_replan:
+            return
+        hits = self.live_hits(now)
+        fresh = [(origin, points) for receipt, origin, points in self.world_scans if now - receipt < STALE_AFTER]
+        self.remembered_hits = self.remembered_hits[~lidar_clears_hits(self.remembered_hits, fresh)]
+        combined = np.vstack((hits, self.remembered_hits))
+        _, unique = np.unique(np.floor(combined / .12), axis=0, return_index=True)
+        hits = combined[unique]
+        started = time.perf_counter()
+        try:
+            if not len(hits) and (now - self.odom_arrival > STALE_AFTER or
+                                  not stopping_clear(self.obstacles, 0., True)):
+                raise ValueError('Current footprint not clear')
+            pose = self.map_pose()
+            plan = LiveRoutes(self.planner, hits).plan(pose[:2], self.goal[:2], departure_yaw=pose[2])
+        except ValueError as error:
+            if now >= self.replan_deadline:
+                self.adaptive_event('viewpoint_unreachable', hits=hits.tolist(), plan_id=self.pending_plan_id,
+                                    planning_ms=(time.perf_counter()-started)*1000, detail=str(error))
+                self.adaptive_markers.obstacles(hits)
+                self.adaptive_markers.status('VIEWPOINT UNREACHABLE')
+                self.finish('failed', 'Viewpoint unreachable after live replanning', now)
+            else:
+                self.next_replan = now + .45
+            return
+        self.replans += 1
+        old_length = self.plan_cost
+        self.plan_cost, self.plan_ms = plan.length, (time.perf_counter()-started)*1000
+        self.route_hit_count = len(hits)
+        egress = len(hits) and np.any(np.linalg.norm(hits - pose[:2], axis=1) < self.planner.radius + .10)
+        delta = plan.points[1] - plan.points[0]
+        reverse = egress and delta @ np.array((math.cos(pose[2]), math.sin(pose[2]))) < 0.
+        self.follower = Follower(plan, self.goal[2], time.monotonic(), reverse_first=bool(reverse))
+        self.state, self.reason = 'navigating', 'Following replanned route'
+        self.publish_plan(plan)
+        self.active_plan_id, self.pending_plan_id = self.pending_plan_id, None
+        self.adaptive_markers.replan(self.active_plan_id, plan.points)
+        recovery_ms = (time.monotonic() - self.replan_started_at) * 1000
+        self.adaptive_event('path_replanned', plan_id=self.active_plan_id, original_length_m=old_length,
+                            experiment_original_length_m=self.original_length,
+                            recovery_ms=recovery_ms, reason='Live LiDAR obstruction',
+                            path_length_m=plan.length, planning_ms=self.plan_ms, hits=hits.tolist(), reverse_egress=bool(reverse),
+                            points=plan.points.tolist())
+        self.adaptive_markers.obstacles(hits)
+        self.adaptive_markers.status(
+            f'RESUMING SEARCH · P{self.active_plan_id} · {self.replan_count} replans\n'
+            f'LiDAR obstruction · {old_length:.2f} → {plan.length:.2f} m · {self.plan_ms:.0f} ms')
+        self.publish_status()
+
+    def receive_goal(self,msg):
+        now = time.monotonic()
+        if self.follower is not None:
+            self.finish('cancelled','Stopped for a replacement goal; resend once ready',now)
+            return
+        self.goal_id += 1
+        self.plan_cost,self.plan_ms = None,None
+        try:
+            goal = self.goal_values(msg)
+            reason = self.health(now)
+            if reason:
+                raise ValueError(reason)
+            if not self.stopped():
+                raise ValueError('Wait for the rover to stop')
+            start = time.perf_counter()
+            hits = self.live_hits(now)
+            plan = LiveRoutes(self.planner, hits).plan(self.map_pose()[:2], goal[:2])
+            self.route_hit_count = len(hits)
+            self.plan_ms = (time.perf_counter()-start)*1000
+        except ValueError as error:
+            self.finish('rejected',str(error),now)
+            return
+        self.goal = goal
+        self.replans = 0
+        self.replan_stopped = self.obstacle_seen = False
+        self.remembered_hits = np.empty((0, 2))
+        self.follower = Follower(plan,goal[2],now)
+        self.deadline = now+self.timeout
+        self.plan_cost = plan.length
+        self.state,self.reason = 'navigating','Following the planned path'
+        stamp = self.odom[-1][2]
+        self.goal_pub.publish(pose_message(goal,stamp))
+        self.publish_plan(plan)
+        self.active_plan_id = None
+        original = self.original_length is None and not len(hits)
+        if self.original_length is None:
+            if original:
+                self.original_length = plan.length
+                self.active_plan_id = 0
+                self.adaptive_markers.original_path(plan.points)
+            else:
+                try:
+                    reference = self.planner.plan(plan.points[0], goal[:2])
+                except ValueError:
+                    self.get_logger().warn('No static reference path available for this goal')
+                else:
+                    self.original_length = reference.length
+                    self.adaptive_markers.original_path(reference.points)
+                    self.adaptive_event('static_reference', plan_id=0, points=reference.points.tolist(),
+                                        path_length_m=reference.length)
+        self.adaptive_event('path_dispatched', plan_id=self.active_plan_id,
+                            points=plan.points.tolist(), path_length_m=plan.length,
+                            planning_ms=self.plan_ms)
+        name = 'P0' if original else 'current route'
+        self.adaptive_markers.status(f'NAVIGATING · {name} · {self.replan_count} replans')
+        self.publish_status()
+
+    def cancel_goal(self, msg):
+        if self.follower is not None and msg.data == self.goal_id:
+            self.finish('cancelled', 'Cancelled for matching goal ID', time.monotonic())
+
+    def cancel(self,_,response):
+        response.success = self.follower is not None
+        response.message = 'Cancelled' if response.success else 'No active goal'
+        if response.success:
+            self.finish('cancelled',response.message,time.monotonic())
+        return response
+
+    def finish(self,state,reason,now):
+        if self.pending_plan_id is not None:
+            self.adaptive_event('replan_ended_without_path', plan_id=self.pending_plan_id,
+                                outcome=state, reason=reason)
+            self.pending_plan_id = None
+        self.follower = None
+        self.state,self.reason = state,reason
+        self.stop_until = now+.8
+        self.drive()
+        if state == 'rejected':
+            stamp = self.odom[-1][2] if self.odom else self.get_clock().now().to_msg()
+            self.path_pub.publish(self.plan_message([],0.,stamp))
+        self.publish_status()
+
+    def drive(self,linear=0.,angular=0.):
+        cmd = Twist()
+        cmd.linear.x,cmd.angular.z = float(linear),float(angular)
+        self.cmd_pub.publish(cmd)
+
+    def tick(self):
+        now = time.monotonic()
+        self.localize(now)
+        if (now-self.odom_arrival <= STALE_AFTER and abs(self.velocity[0]) < .026
+                and abs(self.velocity[1]) < .055):
+            if self.settled_since is None:
+                self.settled_since = now
+        else:
+            self.settled_since = None
+        if self.follower is None:
+            if now < self.stop_until:
+                self.drive()
+            return
+        problem = self.health(now)
+        if not problem and now >= self.deadline:
+            problem = 'Navigation timeout'
+        if problem:
+            self.finish('failed',problem,now)
+            return
+        if self.state == 'replanning':
+            self.recover_path(now)
+            return
+        pose = self.map_pose()
+        hits = self.live_hits(now)
+        if len(hits):
+            # Only a residual near the active route counts as an obstruction event.
+            a, b = pose[:2], self.follower.points[self.follower.index]
+            delta = b - a
+            fraction = np.clip((hits - a) @ delta / max(delta @ delta, 1e-9), 0., 1.)
+            if np.any(np.linalg.norm(hits - a - fraction[:, None] * delta, axis=1) < self.planner.radius + .10):
+                self.remembered_hits = hits
+                if not self.obstacle_seen:
+                    self.obstacle_seen = True
+                    self.adaptive_event('obstacle_detected', hits=hits.tolist(), pose=pose.tolist())
+                    self.adaptive_markers.obstacles(hits)
+                    self.adaptive_markers.status('OBSTACLE DETECTED')
+        try:
+            linear,angular,reached = self.follower.command(pose,now)
+        except ValueError as error:
+            self.finish('failed',str(error),now)
+            return
+        if reached:
+            self.drive()
+            if self.stopped():
+                self.finish('succeeded','Goal and heading reached',now)
+            return
+        if not self.planner.segment_clear(pose[:2],self.follower.points[self.follower.index],
+                                          radius=TRACKING_RADIUS):
+            self.finish('failed','Localized path lost static clearance',now)
+            return
+        speed = linear if abs(linear) >= abs(self.velocity[0]) else self.velocity[0]
+        if not stopping_clear(self.obstacles,speed,abs(angular)>.06 or abs(self.velocity[1])>.06):
+            if self.live_navigation and self.adaptive_replan and self.replans < 1 and not self.follower.aligning:
+                self.drive()
+                self.state, self.reason = 'replanning', 'Stopped for live path replanning'
+                self.replan_deadline, self.next_replan = now + 3., now + .2
+                self.replan_stopped = False
+                self.plan_sequence += 1
+                self.replan_count += 1
+                self.pending_plan_id = self.plan_sequence
+                self.replan_started_at = now
+                self.adaptive_event('stop_requested', pose=pose.tolist(), plan_id=self.pending_plan_id,
+                                    reason='Live LiDAR obstruction')
+                self.adaptive_markers.status('REPLANNING PATH')
+                self.publish_status()
+            else:
+                self.finish('failed','Live LiDAR obstacle in stopping envelope',now)
+            return
+        self.drive(linear,angular)
+
+    def publish_status(self):
+        now = time.monotonic()
+        problem = self.health(now)
+        settled = self.follower is None and self.stopped() and not problem and now >= self.stop_until
+        self.status_pub.publish(String(data=json.dumps({
+            'goal_id':self.goal_id,'state':self.state,'reason':self.reason,
+            'ready_to_observe':settled,'localization_ok':not problem,'health':problem,
+            'live_route_hits': self.route_hit_count,
+            'plan_id': self.active_plan_id,
+            'pending_replan_id': self.pending_plan_id,
+            'replan_count': self.replan_count,
+            'path_length_m':self.plan_cost,'planning_ms':self.plan_ms,
+            'scan_match_ms':self.match_ms,
+            'scan_inliers':None if self.match is None else self.match.inliers,
+        })))
+
+
+def main():
+    signal.signal(signal.SIGINT,signal.default_int_handler)
+    signal.signal(signal.SIGTERM,signal.default_int_handler)
+    rclpy.init(signal_handler_options=SignalHandlerOptions.NO)
+    node = Navigator()
+    try:
+        rclpy.spin(node)
+    except (KeyboardInterrupt,rclpy.executors.ExternalShutdownException):
+        pass
+    finally:
+        if rclpy.ok() and node.follower is not None:
+            node.drive()
+        node.adaptive_log.close()
+        node.destroy_node()
+        rclpy.try_shutdown()
+
+
+if __name__ == '__main__':
+    main()

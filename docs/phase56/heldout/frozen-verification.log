@@ -1,0 +1,14 @@
+src/perception_sim/scripts/residential_active_search: OK
+src/perception_sim/scripts/residential_navigator: OK
+src/perception_sim/scripts/target_observer: OK
+src/perception_sim/perception_sim/randomized_apartment.py: OK
+src/perception_sim/perception_sim/viewpoint_search.py: OK
+src/perception_sim/perception_sim/search_geometry.py: OK
+src/perception_sim/launch/residential_active_search.launch.py: OK
+src/perception_sim/launch/residential_navigation.launch.py: OK
+src/perception_sim/launch/multiroom_search.launch.py: OK
+src/perception_sim/worlds/multiroom14_residential.sdf: OK
+src/perception_sim/maps/multiroom14_collision.pgm: OK
+src/perception_sim/maps/multiroom14_collision.yaml: OK
+src/perception_sim/maps/multiroom14_lidar_slice.pgm: OK
+src/perception_sim/maps/multiroom14_lidar_slice.yaml: OK

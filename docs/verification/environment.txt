@@ -1,0 +1,12 @@
+Ubuntu 24.04.5 LTS
+Python 3.12.3
+python3-numpy	1:1.26.4+ds-6ubuntu1
+python3-opencv:amd64	4.6.0+dfsg-13.1ubuntu1
+python3-pytest	7.4.4-1
+python3-scipy	1.11.4-6build1
+ros-jazzy-gz-msgs-vendor	0.0.8-1noble.20261031.121010
+ros-jazzy-gz-sim-vendor	0.0.13-1noble.20261031.125555
+ros-jazzy-gz-transport-vendor	0.0.9-1noble.20261031.122401
+ros-jazzy-rclpy	7.1.13-1noble.20261105.084753
+ros-jazzy-ros-gz	1.0.25-1noble.20261105.155008
+ros-jazzy-rviz2	14.1.24-1noble.20261105.153247

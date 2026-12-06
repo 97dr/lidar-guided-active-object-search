@@ -1,0 +1,15 @@
+{
+  "messages": {
+    "/world/residential/model/rover/link/right_wheel/sensor/audit_right_wheel_collision/contact": 71848,
+    "/world/residential/model/rover/link/left_wheel/sensor/audit_left_wheel_collision/contact": 71856,
+    "/world/residential/model/rover/link/base_link/sensor/audit_base_link_rear_ball/contact": 71791
+  },
+  "collision_pairs": {
+    "floor::body::slab / rover::right_wheel::collision": 64433,
+    "floor::body::slab / rover::left_wheel::collision": 52399,
+    "floor::body::slab / rover::base_link::rear_ball": 62467,
+    "floor::body::living_rug / rover::right_wheel::collision": 7423,
+    "floor::body::living_rug / rover::left_wheel::collision": 19465,
+    "floor::body::living_rug / rover::base_link::rear_ball": 9328
+  }
+}

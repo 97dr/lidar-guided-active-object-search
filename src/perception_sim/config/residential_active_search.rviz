@@ -1,0 +1,192 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Floor reference
+      Enabled: false
+      Plane Cell Count: 12
+    - Class: rviz_default_plugins/Map
+      Name: OccupancyGrid (indexed shader)
+      Enabled: false
+      Alpha: 0.40
+      Draw Behind: true
+      Topic:
+        Value: /navigation/map
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+    - Class: rviz_default_plugins/Marker
+      Name: Static collision prior
+      Enabled: true
+      Topic:
+        Value: /navigation/map_cells
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+    - Class: rviz_default_plugins/LaserScan
+      Name: 2D LiDAR returns
+      Enabled: true
+      Style: Points
+      Size (Pixels): 5
+      Color Transformer: FlatColor
+      Color: 105; 238; 204
+      Topic:
+        Value: /scan
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+    - Class: rviz_default_plugins/TF
+      Name: Sensor frames
+      Enabled: false
+      Show Arrows: true
+      Show Axes: true
+      Show Names: true
+      Marker Scale: 0.30
+    - Class: rviz_default_plugins/Image
+      Name: Raw RGB
+      Enabled: false
+      Topic:
+        Value: /rgbd/image
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+    - Class: rviz_default_plugins/Image
+      Name: RGB target observation
+      Enabled: true
+      Topic:
+        Value: /target/annotated
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+    - Class: rviz_default_plugins/Image
+      Name: Aligned depth
+      Enabled: true
+      Normalize Range: false
+      Min Value: 0.15
+      Max Value: 6
+      Topic:
+        Value: /rgbd/depth_image
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+    - Class: rviz_default_plugins/PointCloud2
+      Name: RGB-D cloud
+      Enabled: false
+      Style: Points
+      Size (Pixels): 2
+      Decay Time: 0
+      Color Transformer: RGB8
+      Topic:
+        Value: /rgbd/points
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+    - Class: rviz_default_plugins/Marker
+      Name: 3D target estimate
+      Enabled: true
+      Topic:
+        Value: /target/marker
+        Reliability Policy: Reliable
+        Durability Policy: Volatile
+    - Class: rviz_default_plugins/Pose
+      Name: Localized rover heading
+      Enabled: true
+      Shape: Arrow
+      Color: 73; 218; 255
+      Shaft Length: 0.32
+      Head Length: 0.14
+      Topic:
+        Value: /navigation/localized_pose
+        Reliability Policy: Reliable
+        Durability Policy: Volatile
+    - Class: rviz_default_plugins/Path
+      Name: Planned path
+      Enabled: true
+      Color: 255; 177; 66
+      Line Style: Billboards
+      Line Width: 0.04
+      Topic:
+        Value: /navigation/path
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+    - Class: rviz_default_plugins/Path
+      Name: Estimated trajectory
+      Enabled: true
+      Color: 74; 161; 255
+      Line Style: Billboards
+      Line Width: 0.025
+      Topic:
+        Value: /navigation/trajectory
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+    - Class: rviz_default_plugins/Polygon
+      Name: Physical footprint envelope
+      Enabled: true
+      Color: 116; 238; 237
+      Topic:
+        Value: /navigation/footprint
+        Reliability Policy: Reliable
+        Durability Policy: Volatile
+    - Class: rviz_default_plugins/Pose
+      Name: Goal and observation heading
+      Enabled: true
+      Shape: Arrow
+      Color: 255; 177; 66
+      Shaft Length: 0.28
+      Head Length: 0.14
+      Topic:
+        Value: /navigation/current_goal
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Belief (amber floor, violet elevated)
+      Enabled: true
+      Topic:
+        Value: /active_search/belief
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+    - Class: rviz_default_plugins/Marker
+      Name: Supports tested by valid negatives
+      Enabled: false
+      Topic:
+        Value: /active_search/covered
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+    - Class: rviz_default_plugins/Marker
+      Name: Reachable view headings
+      Enabled: true
+      Topic:
+        Value: /active_search/candidates
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+    - Class: rviz_default_plugins/Marker
+      Name: Selected observation pose
+      Enabled: true
+      Topic:
+        Value: /active_search/selected
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+    - Class: rviz_default_plugins/Marker
+      Name: Camera field of view
+      Enabled: true
+      Topic:
+        Value: /active_search/camera_fov
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+    - Class: rviz_default_plugins/Marker
+      Name: Confirmed remote (persistent)
+      Enabled: true
+      Topic:
+        Value: /active_search/confirmed_position
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+  Global Options:
+    Fixed Frame: map
+    Background Color: 21; 27; 36
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/MoveCamera
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Name: Top down
+      Scale: 58
+Window Geometry:
+  Width: 1010
+  Height: 730

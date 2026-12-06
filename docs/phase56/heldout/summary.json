@@ -1,0 +1,295 @@
+{
+  "groups": {
+    "fixed": {
+      "trials": 4,
+      "successes": 1,
+      "wilson95": [
+        0.04558726029536886,
+        0.6993581599030918
+      ],
+      "terminations": {
+        "simulation_time_budget": 3,
+        "target_confirmed": 1
+      },
+      "all_runs": {
+        "elapsed_sim_s": {
+          "n": 4,
+          "median": 130.175
+        },
+        "actual_travel_m": {
+          "n": 4,
+          "median": 12.592581157901243
+        },
+        "median_decision_ms": {
+          "n": 4,
+          "median": 16.62596099959046
+        },
+        "real_time_factor": {
+          "n": 4,
+          "median": 0.9958070078419163
+        },
+        "peak_rss_kib": {
+          "n": 4,
+          "median": 216860.0
+        },
+        "wall_runtime_s": {
+          "n": 4,
+          "median": 135.79679533900162
+        }
+      },
+      "successful_only": {
+        "elapsed_sim_s": {
+          "n": 1,
+          "median": 41.99
+        },
+        "actual_travel_m": {
+          "n": 1,
+          "median": 3.6536597463918374
+        },
+        "median_decision_ms": {
+          "n": 1,
+          "median": 14.05774799786741
+        },
+        "real_time_factor": {
+          "n": 1,
+          "median": 0.99976582532877
+        },
+        "peak_rss_kib": {
+          "n": 1,
+          "median": 212908
+        },
+        "wall_runtime_s": {
+          "n": 1,
+          "median": 46.40932308600168
+        }
+      }
+    },
+    "nearest": {
+      "trials": 4,
+      "successes": 0,
+      "wilson95": [
+        0.0,
+        0.4898908403969213
+      ],
+      "terminations": {
+        "viewpoint_budget": 4
+      },
+      "all_runs": {
+        "elapsed_sim_s": {
+          "n": 4,
+          "median": 80.184
+        },
+        "actual_travel_m": {
+          "n": 4,
+          "median": 1.070826052534605
+        },
+        "median_decision_ms": {
+          "n": 4,
+          "median": 11.903605500265257
+        },
+        "real_time_factor": {
+          "n": 4,
+          "median": 0.9985696475694424
+        },
+        "peak_rss_kib": {
+          "n": 4,
+          "median": 212624.0
+        },
+        "wall_runtime_s": {
+          "n": 4,
+          "median": 86.02153066450046
+        }
+      },
+      "successful_only": {
+        "elapsed_sim_s": {
+          "n": 0,
+          "median": null
+        },
+        "actual_travel_m": {
+          "n": 0,
+          "median": null
+        },
+        "median_decision_ms": {
+          "n": 0,
+          "median": null
+        },
+        "real_time_factor": {
+          "n": 0,
+          "median": null
+        },
+        "peak_rss_kib": {
+          "n": 0,
+          "median": null
+        },
+        "wall_runtime_s": {
+          "n": 0,
+          "median": null
+        }
+      }
+    },
+    "nbv": {
+      "trials": 4,
+      "successes": 1,
+      "wilson95": [
+        0.04558726029536886,
+        0.6993581599030918
+      ],
+      "terminations": {
+        "target_confirmed": 1,
+        "simulation_time_budget": 3
+      },
+      "all_runs": {
+        "elapsed_sim_s": {
+          "n": 4,
+          "median": 130.049
+        },
+        "actual_travel_m": {
+          "n": 4,
+          "median": 7.430807896965925
+        },
+        "median_decision_ms": {
+          "n": 4,
+          "median": 128.03348075067333
+        },
+        "real_time_factor": {
+          "n": 4,
+          "median": 0.99699019278662
+        },
+        "peak_rss_kib": {
+          "n": 4,
+          "median": 213286.0
+        },
+        "wall_runtime_s": {
+          "n": 4,
+          "median": 135.38225889349997
+        }
+      },
+      "successful_only": {
+        "elapsed_sim_s": {
+          "n": 1,
+          "median": 39.906
+        },
+        "actual_travel_m": {
+          "n": 1,
+          "median": 4.9884750119154395
+        },
+        "median_decision_ms": {
+          "n": 1,
+          "median": 154.47007100010524
+        },
+        "real_time_factor": {
+          "n": 1,
+          "median": 0.9945344717802446
+        },
+        "peak_rss_kib": {
+          "n": 1,
+          "median": 212936
+        },
+        "wall_runtime_s": {
+          "n": 1,
+          "median": 45.1629587699972
+        }
+      }
+    }
+  },
+  "pairs": {
+    "l0-0": {
+      "fixed": {
+        "success": false,
+        "elapsed_sim_s": 130.182,
+        "actual_travel_m": 12.584503396222562,
+        "termination": "simulation_time_budget"
+      },
+      "nearest": {
+        "success": false,
+        "elapsed_sim_s": 79.858,
+        "actual_travel_m": 1.0702730445730637,
+        "termination": "viewpoint_budget"
+      },
+      "nbv": {
+        "success": true,
+        "elapsed_sim_s": 39.906,
+        "actual_travel_m": 4.9884750119154395,
+        "termination": "target_confirmed"
+      }
+    },
+    "l1-0": {
+      "nbv": {
+        "success": false,
+        "elapsed_sim_s": 130.08,
+        "actual_travel_m": 11.055962611709527,
+        "termination": "simulation_time_budget"
+      },
+      "fixed": {
+        "success": false,
+        "elapsed_sim_s": 130.168,
+        "actual_travel_m": 12.623873745489888,
+        "termination": "simulation_time_budget"
+      },
+      "nearest": {
+        "success": false,
+        "elapsed_sim_s": 80.96,
+        "actual_travel_m": 1.0698523045137147,
+        "termination": "viewpoint_budget"
+      }
+    },
+    "l2-0": {
+      "nearest": {
+        "success": false,
+        "elapsed_sim_s": 80.382,
+        "actual_travel_m": 1.0800711885131562,
+        "termination": "viewpoint_budget"
+      },
+      "nbv": {
+        "success": false,
+        "elapsed_sim_s": 130.018,
+        "actual_travel_m": 7.01031041775299,
+        "termination": "simulation_time_budget"
+      },
+      "fixed": {
+        "success": true,
+        "elapsed_sim_s": 41.99,
+        "actual_travel_m": 3.6536597463918374,
+        "termination": "target_confirmed"
+      }
+    },
+    "l3-0": {
+      "fixed": {
+        "success": false,
+        "elapsed_sim_s": 130.19,
+        "actual_travel_m": 12.600658919579923,
+        "termination": "simulation_time_budget"
+      },
+      "nearest": {
+        "success": false,
+        "elapsed_sim_s": 79.986,
+        "actual_travel_m": 1.0713790604961462,
+        "termination": "viewpoint_budget"
+      },
+      "nbv": {
+        "success": false,
+        "elapsed_sim_s": 130.202,
+        "actual_travel_m": 7.8513053761788605,
+        "termination": "simulation_time_budget"
+      }
+    }
+  },
+  "paired_success": {
+    "fixed versus nearest": {
+      "pairs": 4,
+      "left_only": 1,
+      "right_only": 0
+    },
+    "fixed versus nbv": {
+      "pairs": 4,
+      "left_only": 1,
+      "right_only": 1
+    },
+    "nearest versus nbv": {
+      "pairs": 4,
+      "left_only": 0,
+      "right_only": 1
+    }
+  },
+  "incomplete": 0
+}

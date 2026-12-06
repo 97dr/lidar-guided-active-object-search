@@ -1,0 +1,6 @@
+Starting >>> perception_sim
+Finished <<< perception_sim [0.55s]
+Starting >>> active_lidar_search
+Finished <<< active_lidar_search [1.02s]
+
+Summary: 2 packages finished [1.71s]

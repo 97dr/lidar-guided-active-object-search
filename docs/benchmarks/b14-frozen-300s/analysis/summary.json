@@ -1,0 +1,840 @@
+{
+  "overall": {
+    "fixed": {
+      "success": 9,
+      "n": 20,
+      "rate": 0.45,
+      "wilson_95": [
+        0.25819502085709295,
+        0.6579179916924003
+      ],
+      "all_trial": {
+        "elapsed_sim_s": {
+          "n": 20,
+          "median": 300.129,
+          "min": 40.418,
+          "max": 300.22
+        },
+        "actual_travel_m": {
+          "n": 20,
+          "median": 26.918319444843597,
+          "min": 3.654418141174179,
+          "max": 28.481062629007234
+        },
+        "valid_observations": {
+          "n": 20,
+          "median": 16.5,
+          "min": 6.0,
+          "max": 19.0
+        },
+        "invalid_observations": {
+          "n": 20,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "navigation_failures": {
+          "n": 20,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 2.0
+        },
+        "same_goal_replans": {
+          "n": 20,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "viewpoint_reselections": {
+          "n": 20,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "non_floor_contact_samples": {
+          "n": 20,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "median_decision_ms": {
+          "n": 20,
+          "median": 14.68648574996223,
+          "min": 8.103564000066399,
+          "max": 101.82236800028477
+        },
+        "median_localization_xy_m": {
+          "n": 20,
+          "median": 0.007130792317014976,
+          "min": 0.005133097727264219,
+          "max": 0.008478446295472552
+        },
+        "real_time_factor": {
+          "n": 20,
+          "median": 0.9984143578522287,
+          "min": 0.9970204394266621,
+          "max": 0.9998180672734874
+        },
+        "wall_runtime_s": {
+          "n": 20,
+          "median": 304.39291639499993,
+          "min": 46.21122425400017,
+          "max": 306.307973578
+        },
+        "rooms_visited": {
+          "n": 20,
+          "median": 2.0,
+          "min": 0.0,
+          "max": 2.0
+        }
+      },
+      "successful_only": {
+        "time_to_confirmation_s": {
+          "n": 9,
+          "median": 138.548,
+          "min": 40.418,
+          "max": 257.986
+        },
+        "actual_travel_m": {
+          "n": 9,
+          "median": 13.62983981674697,
+          "min": 3.654418141174179,
+          "max": 24.317574110321033
+        },
+        "localization_error_m": {
+          "n": 9,
+          "median": 0.02964590007003413,
+          "min": 0.009509126428020227,
+          "max": 0.12547414535181897
+        }
+      },
+      "outcomes": {
+        "target_confirmed": 9,
+        "simulation_time_budget": 11
+      },
+      "failed_only": {
+        "simulation_time_budget": 11
+      },
+      "navigation_failure_reasons": {
+        "Viewpoint unreachable after live replanning": 2,
+        "Live goal has insufficient clearance": 1
+      },
+      "contact_runs": 0,
+      "contact_audited_runs": 20
+    },
+    "nearest": {
+      "success": 1,
+      "n": 20,
+      "rate": 0.05,
+      "wilson_95": [
+        0.008881219432873136,
+        0.23613589351256675
+      ],
+      "all_trial": {
+        "elapsed_sim_s": {
+          "n": 20,
+          "median": 267.281,
+          "min": 238.338,
+          "max": 270.486
+        },
+        "actual_travel_m": {
+          "n": 20,
+          "median": 4.435639886425311,
+          "min": 4.429689282507229,
+          "max": 4.443791367336288
+        },
+        "valid_observations": {
+          "n": 20,
+          "median": 48.0,
+          "min": 42.0,
+          "max": 48.0
+        },
+        "invalid_observations": {
+          "n": 20,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "navigation_failures": {
+          "n": 20,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "same_goal_replans": {
+          "n": 20,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "viewpoint_reselections": {
+          "n": 20,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "non_floor_contact_samples": {
+          "n": 20,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "median_decision_ms": {
+          "n": 20,
+          "median": 8.80730000017138,
+          "min": 7.161735000408953,
+          "max": 10.538782999901741
+        },
+        "median_localization_xy_m": {
+          "n": 20,
+          "median": 0.0056309116764656705,
+          "min": 0.0051975818448194,
+          "max": 0.006387064191122706
+        },
+        "real_time_factor": {
+          "n": 20,
+          "median": 0.9984707347755479,
+          "min": 0.997872621067179,
+          "max": 0.9992419121469027
+        },
+        "wall_runtime_s": {
+          "n": 20,
+          "median": 272.60798072700027,
+          "min": 243.69515394200016,
+          "max": 274.82527985900015
+        },
+        "rooms_visited": {
+          "n": 20,
+          "median": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        }
+      },
+      "successful_only": {
+        "time_to_confirmation_s": {
+          "n": 1,
+          "median": 238.338,
+          "min": 238.338,
+          "max": 238.338
+        },
+        "actual_travel_m": {
+          "n": 1,
+          "median": 4.429689282507229,
+          "min": 4.429689282507229,
+          "max": 4.429689282507229
+        },
+        "localization_error_m": {
+          "n": 1,
+          "median": 0.021276542170548536,
+          "min": 0.021276542170548536,
+          "max": 0.021276542170548536
+        }
+      },
+      "outcomes": {
+        "viewpoint_budget": 19,
+        "target_confirmed": 1
+      },
+      "failed_only": {
+        "viewpoint_budget": 19
+      },
+      "navigation_failure_reasons": {},
+      "contact_runs": 0,
+      "contact_audited_runs": 20
+    },
+    "nbv": {
+      "success": 12,
+      "n": 20,
+      "rate": 0.6,
+      "wilson_95": [
+        0.3865779423152061,
+        0.7811960325858074
+      ],
+      "all_trial": {
+        "elapsed_sim_s": {
+          "n": 20,
+          "median": 248.49,
+          "min": 30.364,
+          "max": 300.836
+        },
+        "actual_travel_m": {
+          "n": 20,
+          "median": 21.134561401822147,
+          "min": 3.8288329262445906,
+          "max": 26.993416247053315
+        },
+        "valid_observations": {
+          "n": 20,
+          "median": 17.5,
+          "min": 2.0,
+          "max": 24.0
+        },
+        "invalid_observations": {
+          "n": 20,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "navigation_failures": {
+          "n": 20,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "same_goal_replans": {
+          "n": 20,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "viewpoint_reselections": {
+          "n": 20,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "non_floor_contact_samples": {
+          "n": 20,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "median_decision_ms": {
+          "n": 20,
+          "median": 77.29542550021051,
+          "min": 7.686061999947924,
+          "max": 92.76335099957578
+        },
+        "median_localization_xy_m": {
+          "n": 20,
+          "median": 0.006781428923253222,
+          "min": 0.004682688307825286,
+          "max": 0.007247132774503011
+        },
+        "real_time_factor": {
+          "n": 20,
+          "median": 0.9984166440881354,
+          "min": 0.9949427070724111,
+          "max": 0.9999495448421621
+        },
+        "wall_runtime_s": {
+          "n": 20,
+          "median": 252.95225874200037,
+          "min": 34.60386896,
+          "max": 306.803626463
+        },
+        "rooms_visited": {
+          "n": 20,
+          "median": 2.0,
+          "min": 0.0,
+          "max": 4.0
+        }
+      },
+      "successful_only": {
+        "time_to_confirmation_s": {
+          "n": 12,
+          "median": 127.10399999999998,
+          "min": 30.364,
+          "max": 259.97
+        },
+        "actual_travel_m": {
+          "n": 12,
+          "median": 9.87984479687467,
+          "min": 3.8288329262445906,
+          "max": 21.694896809618964
+        },
+        "localization_error_m": {
+          "n": 12,
+          "median": 0.02941233909450424,
+          "min": 0.00896633285710766,
+          "max": 0.035426348509328326
+        }
+      },
+      "outcomes": {
+        "target_confirmed": 12,
+        "simulation_time_budget": 8
+      },
+      "failed_only": {
+        "simulation_time_budget": 8
+      },
+      "navigation_failure_reasons": {
+        "Viewpoint unreachable after live replanning": 1,
+        "unspecified": 1
+      },
+      "contact_runs": 0,
+      "contact_audited_runs": 20
+    }
+  },
+  "clutter": {
+    "0": {
+      "fixed": {
+        "success": 3,
+        "n": 5,
+        "rate": 0.6,
+        "wilson_95": [
+          0.23071993220883708,
+          0.8823817688407467
+        ]
+      },
+      "nearest": {
+        "success": 0,
+        "n": 5,
+        "rate": 0.0,
+        "wilson_95": [
+          0,
+          0.43449149475208104
+        ]
+      },
+      "nbv": {
+        "success": 4,
+        "n": 5,
+        "rate": 0.8,
+        "wilson_95": [
+          0.3755282641185388,
+          0.9637768390302125
+        ]
+      }
+    },
+    "1": {
+      "fixed": {
+        "success": 2,
+        "n": 5,
+        "rate": 0.4,
+        "wilson_95": [
+          0.1176182311592533,
+          0.769280067791163
+        ]
+      },
+      "nearest": {
+        "success": 1,
+        "n": 5,
+        "rate": 0.2,
+        "wilson_95": [
+          0.03622316096978745,
+          0.6244717358814613
+        ]
+      },
+      "nbv": {
+        "success": 3,
+        "n": 5,
+        "rate": 0.6,
+        "wilson_95": [
+          0.23071993220883708,
+          0.8823817688407467
+        ]
+      }
+    },
+    "2": {
+      "fixed": {
+        "success": 2,
+        "n": 5,
+        "rate": 0.4,
+        "wilson_95": [
+          0.1176182311592533,
+          0.769280067791163
+        ]
+      },
+      "nearest": {
+        "success": 0,
+        "n": 5,
+        "rate": 0.0,
+        "wilson_95": [
+          0,
+          0.43449149475208104
+        ]
+      },
+      "nbv": {
+        "success": 3,
+        "n": 5,
+        "rate": 0.6,
+        "wilson_95": [
+          0.23071993220883708,
+          0.8823817688407467
+        ]
+      }
+    },
+    "3": {
+      "fixed": {
+        "success": 2,
+        "n": 5,
+        "rate": 0.4,
+        "wilson_95": [
+          0.1176182311592533,
+          0.769280067791163
+        ]
+      },
+      "nearest": {
+        "success": 0,
+        "n": 5,
+        "rate": 0.0,
+        "wilson_95": [
+          0,
+          0.43449149475208104
+        ]
+      },
+      "nbv": {
+        "success": 2,
+        "n": 5,
+        "rate": 0.4,
+        "wilson_95": [
+          0.1176182311592533,
+          0.769280067791163
+        ]
+      }
+    }
+  },
+  "cumulative_by_300s": {
+    "fixed": {
+      "60": {
+        "success": 1,
+        "n": 20,
+        "rate": 0.05,
+        "wilson_95": [
+          0.008881219432873136,
+          0.23613589351256675
+        ]
+      },
+      "120": {
+        "success": 4,
+        "n": 20,
+        "rate": 0.2,
+        "wilson_95": [
+          0.0806563532712,
+          0.41602172202575993
+        ]
+      },
+      "180": {
+        "success": 8,
+        "n": 20,
+        "rate": 0.4,
+        "wilson_95": [
+          0.21880396741419272,
+          0.613422057684794
+        ]
+      },
+      "240": {
+        "success": 8,
+        "n": 20,
+        "rate": 0.4,
+        "wilson_95": [
+          0.21880396741419272,
+          0.613422057684794
+        ]
+      },
+      "300": {
+        "success": 9,
+        "n": 20,
+        "rate": 0.45,
+        "wilson_95": [
+          0.25819502085709295,
+          0.6579179916924003
+        ]
+      }
+    },
+    "nearest": {
+      "60": {
+        "success": 0,
+        "n": 20,
+        "rate": 0.0,
+        "wilson_95": [
+          0,
+          0.16113012549493322
+        ]
+      },
+      "120": {
+        "success": 0,
+        "n": 20,
+        "rate": 0.0,
+        "wilson_95": [
+          0,
+          0.16113012549493322
+        ]
+      },
+      "180": {
+        "success": 0,
+        "n": 20,
+        "rate": 0.0,
+        "wilson_95": [
+          0,
+          0.16113012549493322
+        ]
+      },
+      "240": {
+        "success": 1,
+        "n": 20,
+        "rate": 0.05,
+        "wilson_95": [
+          0.008881219432873136,
+          0.23613589351256675
+        ]
+      },
+      "300": {
+        "success": 1,
+        "n": 20,
+        "rate": 0.05,
+        "wilson_95": [
+          0.008881219432873136,
+          0.23613589351256675
+        ]
+      }
+    },
+    "nbv": {
+      "60": {
+        "success": 5,
+        "n": 20,
+        "rate": 0.25,
+        "wilson_95": [
+          0.11186005278940309,
+          0.4687050099580636
+        ]
+      },
+      "120": {
+        "success": 6,
+        "n": 20,
+        "rate": 0.3,
+        "wilson_95": [
+          0.14547527396899385,
+          0.5189767762289793
+        ]
+      },
+      "180": {
+        "success": 9,
+        "n": 20,
+        "rate": 0.45,
+        "wilson_95": [
+          0.25819502085709295,
+          0.6579179916924003
+        ]
+      },
+      "240": {
+        "success": 10,
+        "n": 20,
+        "rate": 0.5,
+        "wilson_95": [
+          0.2992949144298199,
+          0.7007050855701801
+        ]
+      },
+      "300": {
+        "success": 12,
+        "n": 20,
+        "rate": 0.6,
+        "wilson_95": [
+          0.3865779423152061,
+          0.7811960325858074
+        ]
+      }
+    }
+  },
+  "paired": {
+    "nearest_minus_fixed": {
+      "a_only": 8,
+      "b_only": 0,
+      "both": 1,
+      "neither": 11,
+      "success_difference": -0.4,
+      "paired_bootstrap_95": [
+        -0.6,
+        -0.2
+      ],
+      "exact_mcnemar_two_sided_p": 0.0078125,
+      "paired_differences": {
+        "all_elapsed_sim_s": {
+          "n": 20,
+          "median": -30.849000000000018
+        },
+        "both_confirmed_elapsed_sim_s": {
+          "n": 1,
+          "median": 59.75399999999999
+        },
+        "all_actual_travel_m": {
+          "n": 20,
+          "median": -22.47751781606955
+        },
+        "both_confirmed_actual_travel_m": {
+          "n": 1,
+          "median": -15.04580378779458
+        },
+        "all_median_decision_ms": {
+          "n": 20,
+          "median": -4.9523962500188645
+        },
+        "both_confirmed_median_decision_ms": {
+          "n": 1,
+          "median": -1.4545054996233375
+        }
+      }
+    },
+    "nbv_minus_fixed": {
+      "a_only": 0,
+      "b_only": 3,
+      "both": 9,
+      "neither": 8,
+      "success_difference": 0.15,
+      "paired_bootstrap_95": [
+        0.0,
+        0.3
+      ],
+      "exact_mcnemar_two_sided_p": 0.25,
+      "paired_differences": {
+        "all_elapsed_sim_s": {
+          "n": 20,
+          "median": -0.027999999999991587
+        },
+        "both_confirmed_elapsed_sim_s": {
+          "n": 9,
+          "median": -97.38
+        },
+        "all_actual_travel_m": {
+          "n": 20,
+          "median": -3.2092156149697004
+        },
+        "both_confirmed_actual_travel_m": {
+          "n": 9,
+          "median": -8.730930064638951
+        },
+        "all_median_decision_ms": {
+          "n": 20,
+          "median": 0.605351750095906
+        },
+        "both_confirmed_median_decision_ms": {
+          "n": 9,
+          "median": 54.91686050027056
+        }
+      }
+    },
+    "nbv_minus_nearest": {
+      "a_only": 0,
+      "b_only": 11,
+      "both": 1,
+      "neither": 8,
+      "success_difference": 0.55,
+      "paired_bootstrap_95": [
+        0.35,
+        0.75
+      ],
+      "exact_mcnemar_two_sided_p": 0.0009765625,
+      "paired_differences": {
+        "all_elapsed_sim_s": {
+          "n": 20,
+          "median": -16.424000000000007
+        },
+        "both_confirmed_elapsed_sim_s": {
+          "n": 1,
+          "median": -207.974
+        },
+        "all_actual_travel_m": {
+          "n": 20,
+          "median": 16.70048019370864
+        },
+        "both_confirmed_actual_travel_m": {
+          "n": 1,
+          "median": -0.6008563562626383
+        },
+        "all_median_decision_ms": {
+          "n": 20,
+          "median": 67.84413800039601
+        },
+        "both_confirmed_median_decision_ms": {
+          "n": 1,
+          "median": 56.3713659998939
+        }
+      }
+    }
+  },
+  "observability": {
+    "broader": {
+      "fixed": {
+        "success": 9,
+        "n": 16,
+        "rate": 0.5625,
+        "wilson_95": [
+          0.33178195606776517,
+          0.7690163666481448
+        ]
+      },
+      "nearest": {
+        "success": 1,
+        "n": 16,
+        "rate": 0.0625,
+        "wilson_95": [
+          0.01111905730833121,
+          0.2832926836802987
+        ]
+      },
+      "nbv": {
+        "success": 11,
+        "n": 16,
+        "rate": 0.6875,
+        "wilson_95": [
+          0.4440393186673406,
+          0.8583556494803894
+        ]
+      }
+    },
+    "lattice_unobservable": {
+      "fixed": {
+        "success": 0,
+        "n": 2,
+        "rate": 0.0,
+        "wilson_95": [
+          0,
+          0.6576280471103807
+        ]
+      },
+      "nearest": {
+        "success": 0,
+        "n": 2,
+        "rate": 0.0,
+        "wilson_95": [
+          0,
+          0.6576280471103807
+        ]
+      },
+      "nbv": {
+        "success": 0,
+        "n": 2,
+        "rate": 0.0,
+        "wilson_95": [
+          0,
+          0.6576280471103807
+        ]
+      }
+    },
+    "limited": {
+      "fixed": {
+        "success": 0,
+        "n": 2,
+        "rate": 0.0,
+        "wilson_95": [
+          0,
+          0.6576280471103807
+        ]
+      },
+      "nearest": {
+        "success": 0,
+        "n": 2,
+        "rate": 0.0,
+        "wilson_95": [
+          0,
+          0.6576280471103807
+        ]
+      },
+      "nbv": {
+        "success": 1,
+        "n": 2,
+        "rate": 0.5,
+        "wilson_95": [
+          0.09452865480086614,
+          0.9054713451991339
+        ]
+      }
+    }
+  },
+  "wall_time_sum_s": 14082.270176048001,
+  "definitions": {
+    "cumulative": "Observed confirmations by deadline over all 20 planned trials per policy",
+    "uncertainty": "Marginal Wilson intervals and scenario-paired bootstrap differences; exact unadjusted McNemar tests are descriptive",
+    "contact": "Number of audited non-floor contact samples; missing contact telemetry is unknown",
+    "decision_latency": "Median of per-trial medians, rather than treating decisions as independent trials"
+  }
+}

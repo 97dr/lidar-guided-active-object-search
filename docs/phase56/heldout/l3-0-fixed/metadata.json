@@ -1,0 +1,17 @@
+{
+  "scenario": "l3-0",
+  "seed": null,
+  "target": "5.097365319968172,-3.3602670970616777,0.785720595,-136.94328364060223",
+  "policy": "fixed",
+  "budget": 16,
+  "travel_weight": 0.0008,
+  "live_constraints": true,
+  "reference_marker_m": [
+    5.065946155564042,
+    -3.389624142351458,
+    0.809720595
+  ],
+  "fixtures": null,
+  "start_pose": "default",
+  "sim_seconds": 130.0
+}

@@ -1,0 +1,222 @@
+#!/usr/bin/env python3
+"""Timestamp-aligned RGB-D observations for the residential search experiment."""
+import json
+import time
+
+import cv2
+import message_filters
+import numpy as np
+import rclpy
+from geometry_msgs.msg import PointStamped
+from rclpy.node import Node
+from rclpy.qos import qos_profile_sensor_data
+from rclpy.time import Time
+from sensor_msgs.msg import CameraInfo, Image
+from std_msgs.msg import String
+from tf2_geometry_msgs import do_transform_point
+from tf2_ros import Buffer, TransformException, TransformListener
+from visualization_msgs.msg import Marker
+
+from perception_sim.target_detection import ColorMarkerDetector, back_project
+
+
+def image_view(msg, dtype, channels):
+    dtype = np.dtype(dtype).newbyteorder('>' if msg.is_bigendian else '<')
+    stride = channels * dtype.itemsize
+    if msg.step < msg.width * stride or len(msg.data) != msg.height * msg.step:
+        raise ValueError('Invalid image buffer')
+    return np.ndarray((msg.height, msg.width, channels), dtype=dtype,
+                      buffer=msg.data, strides=(msg.step, stride, dtype.itemsize))
+
+
+class TargetObserver(Node):
+    def __init__(self):
+        super().__init__('target_observer')
+        self.detector = ColorMarkerDetector()
+        self.presentation = self.declare_parameter('presentation', False).value
+        self.presentation_frame = None
+        self.tf = Buffer()
+        self.tf_listener = TransformListener(self.tf, self)
+        inputs = [
+            message_filters.Subscriber(self, Image, '/rgbd/image', qos_profile=qos_profile_sensor_data),
+            message_filters.Subscriber(self, Image, '/rgbd/depth_image', qos_profile=qos_profile_sensor_data),
+            message_filters.Subscriber(self, CameraInfo, '/rgbd/camera_info', qos_profile=qos_profile_sensor_data),
+        ]
+        self.sync = message_filters.TimeSynchronizer(inputs, queue_size=12)
+        self.sync.registerCallback(self.observe)
+        self.status = self.create_publisher(String, '/target/status', 10)
+        self.position = self.create_publisher(PointStamped, '/target/position', 10)
+        self.marker_pub = self.create_publisher(Marker, '/target/marker', 10)
+        if self.presentation:
+            self.heading = self.create_publisher(Marker, '/target/presentation_heading', 1)
+        self.annotated = self.create_publisher(Image, '/target/annotated', qos_profile_sensor_data)
+        self.last_frame = time.monotonic()
+        self.missing = False
+        self.pending = None
+        self.create_timer(0.03, self.check_pending)
+
+    def report(self, state, header=None, detection=None, latency=None, detail=''):
+        stamp = None if header is None else {'sec': header.stamp.sec, 'nanosec': header.stamp.nanosec}
+        self.status.publish(String(data=json.dumps({
+            'state': state, 'stamp': stamp, 'confidence': (
+                None if detection is None else detection.confidence),
+            'inference_ms': latency, 'detail': detail,
+        })))
+        if state != 'detected':
+            self.publish_marker(None)
+        if self.presentation:
+            self.publish_heading()
+            if self.presentation_frame is not None:
+                source, pixels = self.presentation_frame
+                self.publish_image(source, pixels, detection, state)
+
+    def observe(self, rgb, depth, info):
+        now = time.monotonic()
+        self.last_frame, self.missing = now, False
+        # Resolve the previous frame before processing new observations.
+        self.check_pending()
+        if self.pending is not None:
+            return
+        try:
+            if (rgb.encoding != 'rgb8' or depth.encoding != '32FC1'
+                    or (rgb.width, rgb.height) != (depth.width, depth.height)
+                    or (rgb.width, rgb.height) != (info.width, info.height)
+                    or not rgb.header.frame_id
+                    or rgb.header.frame_id != depth.header.frame_id
+                    or rgb.header.frame_id != info.header.frame_id
+                    or not (rgb.header.stamp.sec or rgb.header.stamp.nanosec)
+                    or any(info.d)):
+                raise ValueError('Expected aligned, rectified RGB-D and matching calibration')
+            intrinsics = (info.k[0], info.k[4], info.k[2], info.k[5])
+            if not np.all(np.isfinite(intrinsics)) or min(intrinsics[:2]) <= 0:
+                raise ValueError('Invalid camera intrinsics')
+            pixels = image_view(rgb, 'u1', 3)
+            if self.presentation:
+                self.presentation_frame = rgb, pixels
+            meters = image_view(depth, 'f4', 1)[:, :, 0]
+            if not np.any(np.isfinite(meters) & (meters >= 0.15) & (meters <= 6.0)):
+                raise ValueError('No valid depth measurements')
+        except ValueError as error:
+            self.report('invalid_data', rgb.header, detail=str(error))
+            return
+
+        start = time.perf_counter()
+        detection = self.detector.detect(pixels)
+        latency = (time.perf_counter() - start) * 1000
+        if detection is None:
+            if not self.presentation:
+                self.publish_image(rgb, pixels, None, 'No target')
+            self.report('negative', rgb.header, latency=latency)
+            return
+        estimate = back_project(detection, meters, intrinsics)
+        if estimate is None:
+            if not self.presentation:
+                self.publish_image(rgb, pixels, detection, 'Invalid target depth')
+            self.report('invalid_data', rgb.header, detection, latency, 'Insufficient target depth')
+            return
+
+        point = PointStamped()
+        point.header = rgb.header
+        point.point.x, point.point.y, point.point.z = estimate
+        self.pending = point, detection, latency, now + 0.35
+        if not self.presentation:
+            self.publish_image(rgb, pixels, detection, f'Target {detection.confidence:.2f}')
+        self.check_pending()
+
+    def check_pending(self):
+        now = time.monotonic()
+        if self.pending is not None:
+            point, detection, latency, deadline = self.pending
+            try:
+                transform = self.tf.lookup_transform(
+                    'odom', point.header.frame_id, Time.from_msg(point.header.stamp))
+            except TransformException:
+                if now >= deadline:
+                    self.pending = None
+                    self.report('invalid_data', point.header, detection, latency, 'No TF at capture time')
+            else:
+                result = do_transform_point(point, transform)
+                result.header.stamp = point.header.stamp
+                self.pending = None
+                self.position.publish(result)
+                self.publish_marker(result)
+                self.report('detected', point.header, detection, latency)
+        if not self.missing and now - self.last_frame > 1.0:
+            self.missing = True
+            self.report('missing_data', detail='No synchronized RGB, depth and calibration')
+
+    def publish_image(self, source, pixels, detection, label):
+        if not self.annotated.get_subscription_count():
+            return
+        output = pixels.copy()
+        if self.presentation:
+            self.draw_presentation(output, detection, label)
+        else:
+            if detection:
+                x0, y0, x1, y1 = detection.box
+                cv2.rectangle(output, (x0, y0), (x1-1, y1-1), (0, 255, 100), 1)
+            cv2.putText(output, label, (8, 18), cv2.FONT_HERSHEY_SIMPLEX,
+                        0.45, (255, 255, 255), 1, cv2.LINE_AA)
+        message = Image(header=source.header, height=source.height, width=source.width,
+                        encoding='rgb8', step=source.width * 3, data=output.tobytes())
+        self.annotated.publish(message)
+
+    def draw_presentation(self, image, detection, state):
+        label, color = {
+            'detected': ('TARGET DETECTED', (113, 246, 170)),
+            'negative': ('TARGET NOT DETECTED', (255, 215, 110)),
+            'invalid_data': ('INVALID OBSERVATION', (255, 120, 117)),
+            'missing_data': ('WAITING FOR RGB-D', (255, 160, 115)),
+        }[state]
+        if detection is not None:
+            x0, y0, x1, y1 = detection.box
+            cv2.rectangle(image, (x0-3, y0-3), (x1+2, y1+2), (18, 23, 30), 5)
+            cv2.rectangle(image, (x0-3, y0-3), (x1+2, y1+2), color, 2)
+        image[:31] = (18, 23, 30)
+        image[:31, :4] = color
+        cv2.putText(image, label, (11, 21), cv2.FONT_HERSHEY_SIMPLEX,
+                    0.70, color, 2, cv2.LINE_AA)
+
+    def publish_heading(self):
+        arrow = Marker()
+        arrow.header.frame_id = 'base_link'
+        arrow.frame_locked = True
+        arrow.ns = 'rover_heading'
+        arrow.type = Marker.ARROW
+        arrow.pose.position.z = 0.13
+        arrow.pose.orientation.w = 1.0
+        arrow.scale.x, arrow.scale.y, arrow.scale.z = 0.42, 0.07, 0.07
+        arrow.color.r, arrow.color.g, arrow.color.b, arrow.color.a = 0.17, 0.83, 1.0, 1.0
+        self.heading.publish(arrow)
+
+    def publish_marker(self, point):
+        marker = Marker()
+        marker.header.frame_id = 'odom'
+        marker.ns = 'remote'
+        marker.action = Marker.DELETE
+        if point is not None:
+            marker.header = point.header
+            marker.type = Marker.SPHERE
+            marker.action = Marker.ADD
+            marker.pose.position = point.point
+            marker.pose.orientation.w = 1.0
+            marker.scale.x = marker.scale.y = marker.scale.z = (0.18 if self.presentation else 0.055)
+            marker.color.r, marker.color.g, marker.color.b, marker.color.a = 1.0, 0.15, 0.6, 1.0
+            marker.lifetime.nanosec = 500_000_000
+        self.marker_pub.publish(marker)
+
+
+def main():
+    rclpy.init()
+    node = TargetObserver()
+    try:
+        rclpy.spin(node)
+    except (KeyboardInterrupt, rclpy.executors.ExternalShutdownException):
+        pass
+    finally:
+        node.destroy_node()
+        rclpy.try_shutdown()
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,120 @@
+[INFO] [launch]: All log files can be found below /tmp/phase56_ros/2026-12-03-03-22-26-837012-ck-119183
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gz-1]: process started with pid [119207]
+[INFO] [parameter_bridge-2]: process started with pid [119208]
+[INFO] [static_transform_publisher-3]: process started with pid [119209]
+[INFO] [parameter_bridge-4]: process started with pid [119210]
+[INFO] [static_transform_publisher-5]: process started with pid [119226]
+[INFO] [static_transform_publisher-6]: process started with pid [119229]
+[INFO] [target_observer-7]: process started with pid [119231]
+[INFO] [residential_navigator-8]: process started with pid [119232]
+[INFO] [residential_active_search-9]: process started with pid [119233]
+[gz-1] [audit] Gazebo Sim RNG seed 31005
+[static_transform_publisher-3] [INFO] [1796286147.437175934] [static_transform_publisher_IpljAANpAMwPVGrJ]: Spinning until stopped - publishing transform
+[static_transform_publisher-3] translation: ('0.000000', '0.000000', '0.160000')
+[static_transform_publisher-3] rotation: ('0.000000', '0.000000', '0.000000', '1.000000')
+[static_transform_publisher-3] from 'base_link' to 'lidar_link'
+[static_transform_publisher-6] [INFO] [1796286147.495358009] [static_transform_publisher_JhXJH8vd0YFxkuwr]: Spinning until stopped - publishing transform
+[static_transform_publisher-6] translation: ('0.000000', '0.000000', '0.000000')
+[static_transform_publisher-6] rotation: ('-0.500000', '0.500000', '-0.500000', '0.500000')
+[static_transform_publisher-6] from 'rgbd_link' to 'rgbd_optical_frame'
+[static_transform_publisher-5] [INFO] [1796286147.497833521] [static_transform_publisher_bABhtFlzmt4NiY4o]: Spinning until stopped - publishing transform
+[static_transform_publisher-5] translation: ('0.180000', '0.000000', '0.260000')
+[static_transform_publisher-5] rotation: ('0.000000', '0.087156', '0.000000', '0.996195')
+[static_transform_publisher-5] from 'base_link' to 'rgbd_link'
+[parameter_bridge-4] [INFO] [1796286148.491896466] [rgbd_bridge]: Creating GZ->ROS Bridge: [/rgbd/image (gz.msgs.Image) -> /rgbd/image (sensor_msgs/msg/Image)] (Lazy 1)
+[parameter_bridge-4] [INFO] [1796286148.497110586] [rgbd_bridge]: Creating GZ->ROS Bridge: [/rgbd/depth_image (gz.msgs.Image) -> /rgbd/depth_image (sensor_msgs/msg/Image)] (Lazy 1)
+[parameter_bridge-4] [INFO] [1796286148.498367063] [rgbd_bridge]: Creating GZ->ROS Bridge: [/rgbd/camera_info (gz.msgs.CameraInfo) -> /rgbd/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 1)
+[parameter_bridge-4] [INFO] [1796286148.500732261] [rgbd_bridge]: Creating GZ->ROS Bridge: [/rgbd/points (gz.msgs.PointCloudPacked) -> /rgbd/points (sensor_msgs/msg/PointCloud2)] (Lazy 1)
+[parameter_bridge-2] [INFO] [1796286148.503384397] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1796286148.567753861] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/scan (gz.msgs.LaserScan) -> /scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1796286148.668990664] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/odom (gz.msgs.Odometry) -> /odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[gz-1] [1;32m[Msg] [0m[1;32mGazebo Sim Server v[0m[1;32m8.15.0[0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mSetting seed value: [0m[1;32m31005[0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mLoading SDF world file[[0m[1;32m/tmp/residential_navigation_klewveku/apartment.sdf[0m[1;32m].[0m
+[gz-1] [1;32m[Msg] [0m[1;32mServing entity system service on [[0m[1;32m/[0m[1;32mentity/system/add[0m[1;32m][0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mCreate[0m[1;32m service on [[0m[1;32m/world/residential/create_multiple[0m[1;32m] (async)[0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mCreate[0m[1;32m service on [[0m[1;32m/world/residential/create_multiple/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mRemove[0m[1;32m service on [[0m[1;32m/world/residential/remove[0m[1;32m] (async)[0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mRemove[0m[1;32m service on [[0m[1;32m/world/residential/remove/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mPose[0m[1;32m service on [[0m[1;32m/world/residential/set_pose[0m[1;32m] (async)[0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mPose[0m[1;32m service on [[0m[1;32m/world/residential/set_pose/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mPose[0m[1;32m service on [[0m[1;32m/world/residential/set_pose_vector[0m[1;32m] (async)[0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mPose[0m[1;32m service on [[0m[1;32m/world/residential/set_pose_vector/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mLight configuration[0m[1;32m service on [[0m[1;32m/world/residential/light_config[0m[1;32m] (async)[0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mLight configuration[0m[1;32m service on [[0m[1;32m/world/residential/light_config/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mPhysics[0m[1;32m service on [[0m[1;32m/world/residential/set_physics[0m[1;32m] (async)[0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mPhysics[0m[1;32m service on [[0m[1;32m/world/residential/set_physics/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mSphericalCoordinates[0m[1;32m service on [[0m[1;32m/world/residential/set_spherical_coordinates[0m[1;32m] (async)[0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mSphericalCoordinates[0m[1;32m service on [[0m[1;32m/world/residential/set_spherical_coordinates/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mEnable collision[0m[1;32m service on [[0m[1;32m/world/residential/enable_collision[0m[1;32m] (async)[0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mEnable collision[0m[1;32m service on [[0m[1;32m/world/residential/enable_collision/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mDisable collision[0m[1;32m service on [[0m[1;32m/world/residential/disable_collision[0m[1;32m] (async)[0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mDisable collision[0m[1;32m service on [[0m[1;32m/world/residential/disable_collision/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mMaterial[0m[1;32m service on [[0m[1;32m/world/residential/visual_config[0m[1;32m] (async)[0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mMaterial[0m[1;32m service on [[0m[1;32m/world/residential/visual_config/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mMaterial[0m[1;32m service on [[0m[1;32m/world/residential/wheel_slip[0m[1;32m] (async)[0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mMaterial[0m[1;32m service on [[0m[1;32m/world/residential/wheel_slip/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mDiffDrive subscribing to twist messages on [[0m[1;32m/cmd_vel[0m[1;32m][0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mLoaded level [[0m[1;32mdefault[0m[1;32m][0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mServing world controls on [[0m[1;32m/world/residential[0m[1;32m/control], [[0m[1;32m/world/residential[0m[1;32m/control/state] and [[0m[1;32m/world/residential[0m[1;32m/playback/control][0m[1;32m[0m
+[parameter_bridge-2] [INFO] [1796286148.772038945] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/tf (gz.msgs.Pose_V) -> /tf (tf2_msgs/msg/TFMessage)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1796286148.777608080] [ros_gz_bridge]: Creating ROS->GZ Bridge: [/cmd_vel (geometry_msgs/msg/Twist) -> /cmd_vel (gz.msgs.Twist)] (Lazy 0)
+[residential_active_search-9] [INFO] [1796286149.004025059] [residential_active_search]: Decision log /path/to/ros2_ws/docs/phase56/heldout/l1-0-nbv/decisions.jsonl
+[residential_active_search-9] [INFO] [1796286153.124759720] [residential_active_search]: View 314 [-4.225  2.025  1.571]. Highest eligible utility 0.00574 = 0.01024 - 0.0008 × (5.315 m + 0.314 m)
+[parameter_bridge-2] [INFO] [1796286153.188097671] [ros_gz_bridge]: Passing message from ROS geometry_msgs/msg/Twist to Gazebo gz.msgs.Twist (showing msg only once per type)
+[residential_active_search-9] [INFO] [1796286191.882841870] [residential_active_search]: View 319 [-4.225  2.025 -0.785]. Highest eligible utility 0.00683 = 0.00724 - 0.0008 × (0.047 m + 0.477 m)
+[residential_active_search-9] [INFO] [1796286199.462202183] [residential_active_search]: View 313 [-4.225  2.025  0.785]. Highest eligible utility 0.00650 = 0.00681 - 0.0008 × (0.077 m + 0.307 m)
+[residential_active_search-9] [INFO] [1796286213.118878594] [residential_active_search]: View 324 [-3.375  2.025 -3.142]. Highest eligible utility 0.00653 = 0.00754 - 0.0008 × (0.800 m + 0.463 m)
+[residential_active_search-9] [INFO] [1796286228.488632663] [residential_active_search]: View 320 [-3.375  2.025  0.   ]. Highest eligible utility 0.00667 = 0.00723 - 0.0008 × (0.080 m + 0.621 m)
+[residential_active_search-9] [INFO] [1796286237.940611937] [residential_active_search]: View 401 [-3.375  2.875  0.785]. Highest eligible utility 0.00607 = 0.00688 - 0.0008 × (0.869 m + 0.150 m)
+[residential_active_search-9] [INFO] [1796286250.086929096] [residential_active_search]: View 408 [-2.525  2.875  0.   ]. Highest eligible utility 0.00573 = 0.00656 - 0.0008 × (0.862 m + 0.165 m)
+[residential_active_search-9] [INFO] [1796286259.015119354] [residential_active_search]: View 424 [-0.825  2.875  0.   ]. Highest eligible utility 0.00526 = 0.00667 - 0.0008 × (1.756 m + 0.009 m)
+[residential_active_search-9] [INFO] [1796286271.186689264] [residential_active_search]: View 432 [0.875 2.875 0.   ]. Highest eligible utility 0.00637 = 0.00788 - 0.0008 × (1.874 m + 0.006 m)
+[residential_active_search-9] [INFO] [1796286285.918677247] [residential_active_search]: Search finished: simulation_time_budget after 10 view attempts
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [residential_active_search-9]: sending signal 'SIGINT' to process[residential_active_search-9]
+[INFO] [residential_navigator-8]: sending signal 'SIGINT' to process[residential_navigator-8]
+[INFO] [target_observer-7]: sending signal 'SIGINT' to process[target_observer-7]
+[INFO] [static_transform_publisher-6]: sending signal 'SIGINT' to process[static_transform_publisher-6]
+[INFO] [static_transform_publisher-5]: sending signal 'SIGINT' to process[static_transform_publisher-5]
+[INFO] [parameter_bridge-4]: sending signal 'SIGINT' to process[parameter_bridge-4]
+[INFO] [static_transform_publisher-3]: sending signal 'SIGINT' to process[static_transform_publisher-3]
+[INFO] [parameter_bridge-2]: sending signal 'SIGINT' to process[parameter_bridge-2]
+[INFO] [gz-1]: sending signal 'SIGINT' to process[gz-1]
+[static_transform_publisher-5] [INFO] [1796286286.160094666] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[static_transform_publisher-6] [INFO] [1796286286.160657660] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-4] [INFO] [1796286286.160826643] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[static_transform_publisher-3] [INFO] [1796286286.162309964] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-2] [INFO] [1796286286.164609534] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [static_transform_publisher-5]: process has finished cleanly [pid 119226]
+[INFO] [static_transform_publisher-3]: process has finished cleanly [pid 119209]
+[INFO] [static_transform_publisher-6]: process has finished cleanly [pid 119229]
+[INFO] [parameter_bridge-2]: process has finished cleanly [pid 119208]
+[INFO] [parameter_bridge-4]: process has finished cleanly [pid 119210]
+[INFO] [target_observer-7]: process has finished cleanly [pid 119231]
+[gz-1] [1;32m[Msg] [0m[1;32mServing GUI information on [[0m[1;32m/world/residential[0m[1;32m/[0m[1;32mgui/info[0m[1;32m][0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mWorld [[0m[1;32mresidential[0m[1;32m] initialized with [[0m[1;32mdefault[0m[1;32m] physics profile.[0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mServing world SDF generation service on [[0m[1;32m/world/residential[0m[1;32m/[0m[1;32mgenerate_world_sdf[0m[1;32m][0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mServing world names on [[0m[1;32m/gazebo/worlds[0m[1;32m][0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mResource path add service on [[0m[1;32m/gazebo/resource_paths/add[0m[1;32m].[0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mResource path get service on [[0m[1;32m/gazebo/resource_paths/get[0m[1;32m].[0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mResource path resolve service on [[0m[1;32m/gazebo/resource_paths/resolve[0m[1;32m].[0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mResource paths published on [[0m[1;32m/gazebo/resource_paths[0m[1;32m].[0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mServer control service on [[0m[1;32m/server_control[0m[1;32m].[0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mFound no publishers on /stats, adding root stats topic[0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mFound no publishers on /clock, adding root clock topic[0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mLoading plugin [[0m[1;32mgz-rendering-ogre2[0m[1;32m][0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mServing scene information on [[0m[1;32m/world/residential[0m[1;32m/[0m[1;32mscene/info[0m[1;32m][0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mServing graph information on [[0m[1;32m/world/residential[0m[1;32m/[0m[1;32mscene/graph[0m[1;32m][0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mServing full state on [[0m[1;32m/world/residential[0m[1;32m/[0m[1;32mstate[0m[1;32m][0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mServing full state (async) on [[0m[1;32m/world/residential[0m[1;32m/[0m[1;32mstate_async[0m[1;32m][0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mPublishing scene information on [[0m[1;32m/world/residential/scene/info[0m[1;32m][0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mPublishing entity deletions on [[0m[1;32m/world/residential/scene/deletion[0m[1;32m][0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mPublishing state changes on [[0m[1;32m/world/residential/state[0m[1;32m][0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mPublishing pose messages on [[0m[1;32m/world/residential[0m[1;32m/[0m[1;32mpose/info[0m[1;32m][0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mPublishing dynamic pose messages on [[0m[1;32m/world/residential[0m[1;32m/[0m[1;32mdynamic_pose/info[0m[1;32m][0m[1;32m[0m
+[INFO] [residential_active_search-9]: process has finished cleanly [pid 119233]
+[INFO] [residential_navigator-8]: process has finished cleanly [pid 119232]
+[INFO] [gz-1]: process has finished cleanly [pid 119207]
+[INFO] [launch]: process[gz-1] was required: shutting down launched system

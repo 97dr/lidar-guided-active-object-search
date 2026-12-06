@@ -1,0 +1,2 @@
+case,state,reason,measured_linear_mps,measured_angular_radps,truth_x_m,estimated_front_gap_m
+blocked,failed,Live LiDAR obstacle in stopping envelope,0.0,0.0,0.5979264987119599,0.22207350128804013

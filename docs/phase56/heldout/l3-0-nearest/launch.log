@@ -1,0 +1,110 @@
+[INFO] [launch]: All log files can be found below /tmp/phase56_ros/2026-12-03-03-35-18-844409-ck-123816
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gz-1]: process started with pid [123848]
+[INFO] [parameter_bridge-2]: process started with pid [123849]
+[INFO] [static_transform_publisher-3]: process started with pid [123850]
+[INFO] [parameter_bridge-4]: process started with pid [123852]
+[INFO] [static_transform_publisher-5]: process started with pid [123865]
+[INFO] [static_transform_publisher-6]: process started with pid [123866]
+[INFO] [target_observer-7]: process started with pid [123868]
+[INFO] [residential_navigator-8]: process started with pid [123869]
+[INFO] [residential_active_search-9]: process started with pid [123871]
+[gz-1] [audit] Gazebo Sim RNG seed 31015
+[static_transform_publisher-3] [INFO] [1796286919.306085345] [static_transform_publisher_Q2qgan3HWku6NvKC]: Spinning until stopped - publishing transform
+[static_transform_publisher-3] translation: ('0.000000', '0.000000', '0.160000')
+[static_transform_publisher-3] rotation: ('0.000000', '0.000000', '0.000000', '1.000000')
+[static_transform_publisher-3] from 'base_link' to 'lidar_link'
+[static_transform_publisher-5] [INFO] [1796286919.342060482] [static_transform_publisher_A76pKhMI2O7P1TdU]: Spinning until stopped - publishing transform
+[static_transform_publisher-5] translation: ('0.180000', '0.000000', '0.260000')
+[static_transform_publisher-5] rotation: ('0.000000', '0.087156', '0.000000', '0.996195')
+[static_transform_publisher-5] from 'base_link' to 'rgbd_link'
+[static_transform_publisher-6] [INFO] [1796286919.346578544] [static_transform_publisher_30NJLjvnju1OVVSf]: Spinning until stopped - publishing transform
+[static_transform_publisher-6] translation: ('0.000000', '0.000000', '0.000000')
+[static_transform_publisher-6] rotation: ('-0.500000', '0.500000', '-0.500000', '0.500000')
+[static_transform_publisher-6] from 'rgbd_link' to 'rgbd_optical_frame'
+[gz-1] [1;32m[Msg] [0m[1;32mGazebo Sim Server v[0m[1;32m8.15.0[0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mSetting seed value: [0m[1;32m31015[0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mLoading SDF world file[[0m[1;32m/tmp/residential_navigation_z4er83f3/apartment.sdf[0m[1;32m].[0m
+[gz-1] [1;32m[Msg] [0m[1;32mServing entity system service on [[0m[1;32m/[0m[1;32mentity/system/add[0m[1;32m][0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mCreate[0m[1;32m service on [[0m[1;32m/world/residential/create_multiple[0m[1;32m] (async)[0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mCreate[0m[1;32m service on [[0m[1;32m/world/residential/create_multiple/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mRemove[0m[1;32m service on [[0m[1;32m/world/residential/remove[0m[1;32m] (async)[0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mRemove[0m[1;32m service on [[0m[1;32m/world/residential/remove/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mPose[0m[1;32m service on [[0m[1;32m/world/residential/set_pose[0m[1;32m] (async)[0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mPose[0m[1;32m service on [[0m[1;32m/world/residential/set_pose/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mPose[0m[1;32m service on [[0m[1;32m/world/residential/set_pose_vector[0m[1;32m] (async)[0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mPose[0m[1;32m service on [[0m[1;32m/world/residential/set_pose_vector/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mLight configuration[0m[1;32m service on [[0m[1;32m/world/residential/light_config[0m[1;32m] (async)[0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mLight configuration[0m[1;32m service on [[0m[1;32m/world/residential/light_config/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mPhysics[0m[1;32m service on [[0m[1;32m/world/residential/set_physics[0m[1;32m] (async)[0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mPhysics[0m[1;32m service on [[0m[1;32m/world/residential/set_physics/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mSphericalCoordinates[0m[1;32m service on [[0m[1;32m/world/residential/set_spherical_coordinates[0m[1;32m] (async)[0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mSphericalCoordinates[0m[1;32m service on [[0m[1;32m/world/residential/set_spherical_coordinates/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mEnable collision[0m[1;32m service on [[0m[1;32m/world/residential/enable_collision[0m[1;32m] (async)[0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mEnable collision[0m[1;32m service on [[0m[1;32m/world/residential/enable_collision/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mDisable collision[0m[1;32m service on [[0m[1;32m/world/residential/disable_collision[0m[1;32m] (async)[0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mDisable collision[0m[1;32m service on [[0m[1;32m/world/residential/disable_collision/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mMaterial[0m[1;32m service on [[0m[1;32m/world/residential/visual_config[0m[1;32m] (async)[0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mMaterial[0m[1;32m service on [[0m[1;32m/world/residential/visual_config/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mMaterial[0m[1;32m service on [[0m[1;32m/world/residential/wheel_slip[0m[1;32m] (async)[0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mMaterial[0m[1;32m service on [[0m[1;32m/world/residential/wheel_slip/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mDiffDrive subscribing to twist messages on [[0m[1;32m/cmd_vel[0m[1;32m][0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mLoaded level [[0m[1;32mdefault[0m[1;32m][0m[1;32m[0m
+[gz-1] [1;32m[Msg] [0m[1;32mServing world controls on [[0m[1;32m/world/residential[0m[1;32m/control], [[0m[1;32m/world/residential[0m[1;32m/control/state] and [[0m[1;32m/world/residential[0m[1;32m/playback/control][0m[1;32m[0m
+[residential_active_search-9] [INFO] [1796286920.114518727] [residential_active_search]: Decision log /path/to/ros2_ws/docs/phase56/heldout/l3-0-nearest/decisions.jsonl
+[parameter_bridge-4] [INFO] [1796286920.354794738] [rgbd_bridge]: Creating GZ->ROS Bridge: [/rgbd/image (gz.msgs.Image) -> /rgbd/image (sensor_msgs/msg/Image)] (Lazy 1)
+[parameter_bridge-4] [INFO] [1796286920.359734622] [rgbd_bridge]: Creating GZ->ROS Bridge: [/rgbd/depth_image (gz.msgs.Image) -> /rgbd/depth_image (sensor_msgs/msg/Image)] (Lazy 1)
+[parameter_bridge-4] [INFO] [1796286920.361657613] [rgbd_bridge]: Creating GZ->ROS Bridge: [/rgbd/camera_info (gz.msgs.CameraInfo) -> /rgbd/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 1)
+[parameter_bridge-4] [INFO] [1796286920.364208501] [rgbd_bridge]: Creating GZ->ROS Bridge: [/rgbd/points (gz.msgs.PointCloudPacked) -> /rgbd/points (sensor_msgs/msg/PointCloud2)] (Lazy 1)
+[parameter_bridge-2] [INFO] [1796286920.371082399] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1796286920.414723208] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/scan (gz.msgs.LaserScan) -> /scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1796286920.515344302] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/odom (gz.msgs.Odometry) -> /odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1796286920.616638369] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/tf (gz.msgs.Pose_V) -> /tf (tf2_msgs/msg/TFMessage)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1796286920.618879294] [ros_gz_bridge]: Creating ROS->GZ Bridge: [/cmd_vel (geometry_msgs/msg/Twist) -> /cmd_vel (gz.msgs.Twist)] (Lazy 0)
+[residential_active_search-9] [INFO] [1796286924.250737267] [residential_active_search]: View 216 [0.025 0.325 0.   ]. Lowest eligible obstacle-aware path cost 0.377 m
+[parameter_bridge-2] [INFO] [1796286924.291079379] [ros_gz_bridge]: Passing message from ROS geometry_msgs/msg/Twist to Gazebo gz.msgs.Twist (showing msg only once per type)
+[residential_active_search-9] [INFO] [1796286933.402020397] [residential_active_search]: View 217 [0.025 0.325 0.785]. Lowest eligible obstacle-aware path cost 0.059 m
+[residential_active_search-9] [INFO] [1796286937.386072665] [residential_active_search]: View 218 [0.025 0.325 1.571]. Lowest eligible obstacle-aware path cost 0.054 m
+[residential_active_search-9] [INFO] [1796286941.581407650] [residential_active_search]: View 219 [0.025 0.325 2.356]. Lowest eligible obstacle-aware path cost 0.052 m
+[residential_active_search-9] [INFO] [1796286945.781572924] [residential_active_search]: View 220 [ 0.025  0.325 -3.142]. Lowest eligible obstacle-aware path cost 0.056 m
+[residential_active_search-9] [INFO] [1796286949.979763048] [residential_active_search]: View 221 [ 0.025  0.325 -2.356]. Lowest eligible obstacle-aware path cost 0.058 m
+[residential_active_search-9] [INFO] [1796286954.250107388] [residential_active_search]: View 222 [ 0.025  0.325 -1.571]. Lowest eligible obstacle-aware path cost 0.058 m
+[residential_active_search-9] [INFO] [1796286958.450282702] [residential_active_search]: View 223 [ 0.025  0.325 -0.785]. Lowest eligible obstacle-aware path cost 0.054 m
+[residential_active_search-9] [INFO] [1796286962.650246351] [residential_active_search]: View 215 [-0.825  0.325 -0.785]. Lowest eligible obstacle-aware path cost 0.850 m
+[residential_active_search-9] [INFO] [1796286978.401191146] [residential_active_search]: View 214 [-0.825  0.325 -1.571]. Lowest eligible obstacle-aware path cost 0.056 m
+[residential_active_search-9] [INFO] [1796286982.450726422] [residential_active_search]: View 213 [-0.825  0.325 -2.356]. Lowest eligible obstacle-aware path cost 0.056 m
+[residential_active_search-9] [INFO] [1796286986.573856473] [residential_active_search]: View 212 [-0.825  0.325 -3.142]. Lowest eligible obstacle-aware path cost 0.053 m
+[residential_active_search-9] [INFO] [1796286990.774485422] [residential_active_search]: View 211 [-0.825  0.325  2.356]. Lowest eligible obstacle-aware path cost 0.053 m
+[residential_active_search-9] [INFO] [1796286994.830796087] [residential_active_search]: View 210 [-0.825  0.325  1.571]. Lowest eligible obstacle-aware path cost 0.060 m
+[residential_active_search-9] [INFO] [1796286998.949527482] [residential_active_search]: View 209 [-0.825  0.325  0.785]. Lowest eligible obstacle-aware path cost 0.057 m
+[residential_active_search-9] [INFO] [1796287002.989088642] [residential_active_search]: Search finished: viewpoint_budget after 16 view attempts
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [residential_active_search-9]: sending signal 'SIGINT' to process[residential_active_search-9]
+[INFO] [residential_navigator-8]: sending signal 'SIGINT' to process[residential_navigator-8]
+[INFO] [target_observer-7]: sending signal 'SIGINT' to process[target_observer-7]
+[INFO] [static_transform_publisher-6]: sending signal 'SIGINT' to process[static_transform_publisher-6]
+[INFO] [static_transform_publisher-5]: sending signal 'SIGINT' to process[static_transform_publisher-5]
+[INFO] [parameter_bridge-4]: sending signal 'SIGINT' to process[parameter_bridge-4]
+[INFO] [static_transform_publisher-3]: sending signal 'SIGINT' to process[static_transform_publisher-3]
+[INFO] [parameter_bridge-2]: sending signal 'SIGINT' to process[parameter_bridge-2]
+[INFO] [gz-1]: sending signal 'SIGINT' to process[gz-1]
+[static_transform_publisher-6] [INFO] [1796287003.223966950] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[static_transform_publisher-5] [INFO] [1796287003.225081652] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-4] [INFO] [1796287003.226075374] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[static_transform_publisher-3] [INFO] [1796287003.226998617] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-2] [INFO] [1796287003.227998447] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [parameter_bridge-2]: process has finished cleanly [pid 123849]
+[INFO] [static_transform_publisher-5]: process has finished cleanly [pid 123865]
+[INFO] [static_transform_publisher-6]: process has finished cleanly [pid 123866]
+[INFO] [static_transform_publisher-3]: process has finished cleanly [pid 123850]
+[INFO] [parameter_bridge-4]: process has finished cleanly [pid 123852]
+[INFO] [target_observer-7]: process has finished cleanly [pid 123868]
+[INFO] [residential_active_search-9]: process has finished cleanly [pid 123871]
+[INFO] [residential_navigator-8]: process has finished cleanly [pid 123869]
+[ERROR] [gz-1]: process[gz-1] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+[INFO] [gz-1]: sending signal 'SIGTERM' to process[gz-1]
+[ERROR] [gz-1]: process[gz-1] failed to terminate '10.0' seconds after receiving 'SIGTERM', escalating to 'SIGKILL'
+[INFO] [gz-1]: sending signal 'SIGKILL' to process[gz-1]
+[ERROR] [gz-1]: process has died [pid 123848, exit code -9, cmd 'gz sim -r -v 3 -s --headless-rendering /tmp/residential_navigation_z4er83f3/apartment.sdf'].
+[gz-1] [1;32m[Msg] [0m[1;32mServing GUI information on [[0m[1;32m/world/residential[0m[1;
+[INFO] [launch]: process[gz-1] was required: shutting down launched system

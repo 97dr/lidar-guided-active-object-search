@@ -1,0 +1,242 @@
+[
+  {
+    "scenario": "l0-0",
+    "level": 0,
+    "room_stations": {
+      "living": 17,
+      "bedroom": 8,
+      "kitchen": 17,
+      "dining": 12
+    },
+    "reachable_stations": 69,
+    "nearest_hypothesis_center_m": 0.07206841892751983
+  },
+  {
+    "scenario": "l0-1",
+    "level": 0,
+    "room_stations": {
+      "living": 17,
+      "bedroom": 8,
+      "kitchen": 17,
+      "dining": 12
+    },
+    "reachable_stations": 69,
+    "nearest_hypothesis_center_m": 0.06217745369728727
+  },
+  {
+    "scenario": "l0-2",
+    "level": 0,
+    "room_stations": {
+      "living": 17,
+      "bedroom": 8,
+      "kitchen": 17,
+      "dining": 12
+    },
+    "reachable_stations": 69,
+    "nearest_hypothesis_center_m": 0.016876456755990882
+  },
+  {
+    "scenario": "l0-3",
+    "level": 0,
+    "room_stations": {
+      "living": 17,
+      "bedroom": 8,
+      "kitchen": 17,
+      "dining": 12
+    },
+    "reachable_stations": 69,
+    "nearest_hypothesis_center_m": 0.013612577933323444
+  },
+  {
+    "scenario": "l0-4",
+    "level": 0,
+    "room_stations": {
+      "living": 17,
+      "bedroom": 8,
+      "kitchen": 17,
+      "dining": 12
+    },
+    "reachable_stations": 69,
+    "nearest_hypothesis_center_m": 0.07045466637505875
+  },
+  {
+    "scenario": "l1-0",
+    "level": 1,
+    "room_stations": {
+      "living": 17,
+      "bedroom": 5,
+      "kitchen": 17,
+      "dining": 10
+    },
+    "reachable_stations": 64,
+    "nearest_hypothesis_center_m": 0.0727278696682613
+  },
+  {
+    "scenario": "l1-1",
+    "level": 1,
+    "room_stations": {
+      "living": 15,
+      "bedroom": 8,
+      "kitchen": 17,
+      "dining": 7
+    },
+    "reachable_stations": 62,
+    "nearest_hypothesis_center_m": 0.022523419521168677
+  },
+  {
+    "scenario": "l1-2",
+    "level": 1,
+    "room_stations": {
+      "living": 16,
+      "bedroom": 8,
+      "kitchen": 17,
+      "dining": 9
+    },
+    "reachable_stations": 65,
+    "nearest_hypothesis_center_m": 0.028350669487316807
+  },
+  {
+    "scenario": "l1-3",
+    "level": 1,
+    "room_stations": {
+      "living": 17,
+      "bedroom": 5,
+      "kitchen": 17,
+      "dining": 8
+    },
+    "reachable_stations": 62,
+    "nearest_hypothesis_center_m": 0.04519885291984992
+  },
+  {
+    "scenario": "l1-4",
+    "level": 1,
+    "room_stations": {
+      "living": 17,
+      "bedroom": 6,
+      "kitchen": 17,
+      "dining": 9
+    },
+    "reachable_stations": 64,
+    "nearest_hypothesis_center_m": 0.03525790867352118
+  },
+  {
+    "scenario": "l2-0",
+    "level": 2,
+    "room_stations": {
+      "living": 13,
+      "bedroom": 5,
+      "kitchen": 17,
+      "dining": 7
+    },
+    "reachable_stations": 57,
+    "nearest_hypothesis_center_m": 0.05139117122594823
+  },
+  {
+    "scenario": "l2-1",
+    "level": 2,
+    "room_stations": {
+      "living": 12,
+      "bedroom": 6,
+      "kitchen": 17,
+      "dining": 7
+    },
+    "reachable_stations": 57,
+    "nearest_hypothesis_center_m": 0.01550699360057516
+  },
+  {
+    "scenario": "l2-2",
+    "level": 2,
+    "room_stations": {
+      "living": 14,
+      "bedroom": 6,
+      "kitchen": 17,
+      "dining": 4
+    },
+    "reachable_stations": 56,
+    "nearest_hypothesis_center_m": 0.017245845973207895
+  },
+  {
+    "scenario": "l2-3",
+    "level": 2,
+    "room_stations": {
+      "living": 13,
+      "bedroom": 7,
+      "kitchen": 17,
+      "dining": 7
+    },
+    "reachable_stations": 59,
+    "nearest_hypothesis_center_m": 0.06564932835559435
+  },
+  {
+    "scenario": "l2-4",
+    "level": 2,
+    "room_stations": {
+      "living": 14,
+      "bedroom": 3,
+      "kitchen": 17,
+      "dining": 6
+    },
+    "reachable_stations": 55,
+    "nearest_hypothesis_center_m": 0.05224889063009875
+  },
+  {
+    "scenario": "l3-0",
+    "level": 3,
+    "room_stations": {
+      "living": 12,
+      "bedroom": 3,
+      "kitchen": 17,
+      "dining": 4
+    },
+    "reachable_stations": 51,
+    "nearest_hypothesis_center_m": 0.06257908981915666
+  },
+  {
+    "scenario": "l3-1",
+    "level": 3,
+    "room_stations": {
+      "living": 11,
+      "bedroom": 4,
+      "kitchen": 17,
+      "dining": 5
+    },
+    "reachable_stations": 52,
+    "nearest_hypothesis_center_m": 0.05159357768057452
+  },
+  {
+    "scenario": "l3-2",
+    "level": 3,
+    "room_stations": {
+      "living": 14,
+      "bedroom": 3,
+      "kitchen": 17,
+      "dining": 5
+    },
+    "reachable_stations": 54,
+    "nearest_hypothesis_center_m": 0.05269808675420939
+  },
+  {
+    "scenario": "l3-3",
+    "level": 3,
+    "room_stations": {
+      "living": 14,
+      "bedroom": 4,
+      "kitchen": 17,
+      "dining": 5
+    },
+    "reachable_stations": 55,
+    "nearest_hypothesis_center_m": 0.047642371691807024
+  },
+  {
+    "scenario": "l3-4",
+    "level": 3,
+    "room_stations": {
+      "living": 11,
+      "bedroom": 3,
+      "kitchen": 17,
+      "dining": 4
+    },
+    "reachable_stations": 50,
+    "nearest_hypothesis_center_m": 0.04460732792950023
+  }
+]

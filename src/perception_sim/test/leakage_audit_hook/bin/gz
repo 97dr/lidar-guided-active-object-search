@@ -1,0 +1,7 @@
+#!/bin/sh
+if [ "$1" = sim ]; then
+    shift
+    printf "[audit] Gazebo Sim RNG seed %s\n" "$NBV_AUDIT_SEED" >&2
+    exec "$NBV_AUDIT_REAL_GZ" sim --seed "$NBV_AUDIT_SEED" "$@"
+fi
+exec "$NBV_AUDIT_REAL_GZ" "$@"

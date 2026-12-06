@@ -1,0 +1,255 @@
+{
+  "groups": {
+    "fixed": {
+      "trials": 2,
+      "successes": 0,
+      "wilson95": [
+        0.0,
+        0.6576197760453506
+      ],
+      "terminations": {
+        "simulation_time_budget": 1,
+        "no_reachable_view": 1
+      },
+      "all_runs": {
+        "elapsed_sim_s": {
+          "n": 2,
+          "median": 67.28
+        },
+        "actual_travel_m": {
+          "n": 2,
+          "median": 7.966223952152031
+        },
+        "median_decision_ms": {
+          "n": 2,
+          "median": 150.80999700148823
+        },
+        "real_time_factor": {
+          "n": 0,
+          "median": null
+        },
+        "peak_rss_kib": {
+          "n": 0,
+          "median": null
+        },
+        "wall_runtime_s": {
+          "n": 2,
+          "median": 72.90025216849972
+        }
+      },
+      "successful_only": {
+        "elapsed_sim_s": {
+          "n": 0,
+          "median": null
+        },
+        "actual_travel_m": {
+          "n": 0,
+          "median": null
+        },
+        "median_decision_ms": {
+          "n": 0,
+          "median": null
+        },
+        "real_time_factor": {
+          "n": 0,
+          "median": null
+        },
+        "peak_rss_kib": {
+          "n": 0,
+          "median": null
+        },
+        "wall_runtime_s": {
+          "n": 0,
+          "median": null
+        }
+      }
+    },
+    "nearest": {
+      "trials": 2,
+      "successes": 0,
+      "wilson95": [
+        0.0,
+        0.6576197760453506
+      ],
+      "terminations": {
+        "viewpoint_budget": 2
+      },
+      "all_runs": {
+        "elapsed_sim_s": {
+          "n": 2,
+          "median": 63.64
+        },
+        "actual_travel_m": {
+          "n": 2,
+          "median": 1.0782595289219543
+        },
+        "median_decision_ms": {
+          "n": 2,
+          "median": 12.95468950047507
+        },
+        "real_time_factor": {
+          "n": 0,
+          "median": null
+        },
+        "peak_rss_kib": {
+          "n": 0,
+          "median": null
+        },
+        "wall_runtime_s": {
+          "n": 2,
+          "median": 68.74050148099923
+        }
+      },
+      "successful_only": {
+        "elapsed_sim_s": {
+          "n": 0,
+          "median": null
+        },
+        "actual_travel_m": {
+          "n": 0,
+          "median": null
+        },
+        "median_decision_ms": {
+          "n": 0,
+          "median": null
+        },
+        "real_time_factor": {
+          "n": 0,
+          "median": null
+        },
+        "peak_rss_kib": {
+          "n": 0,
+          "median": null
+        },
+        "wall_runtime_s": {
+          "n": 0,
+          "median": null
+        }
+      }
+    },
+    "nbv": {
+      "trials": 2,
+      "successes": 1,
+      "wilson95": [
+        0.09453120463920084,
+        0.9054687953607992
+      ],
+      "terminations": {
+        "target_confirmed": 1,
+        "simulation_time_budget": 1
+      },
+      "all_runs": {
+        "elapsed_sim_s": {
+          "n": 2,
+          "median": 65.095
+        },
+        "actual_travel_m": {
+          "n": 2,
+          "median": 5.499508964270326
+        },
+        "median_decision_ms": {
+          "n": 2,
+          "median": 121.4708139996219
+        },
+        "real_time_factor": {
+          "n": 0,
+          "median": null
+        },
+        "peak_rss_kib": {
+          "n": 0,
+          "median": null
+        },
+        "wall_runtime_s": {
+          "n": 2,
+          "median": 70.14880712800004
+        }
+      },
+      "successful_only": {
+        "elapsed_sim_s": {
+          "n": 1,
+          "median": 39.968
+        },
+        "actual_travel_m": {
+          "n": 1,
+          "median": 4.990762294562411
+        },
+        "median_decision_ms": {
+          "n": 1,
+          "median": 90.62442600043141
+        },
+        "real_time_factor": {
+          "n": 0,
+          "median": null
+        },
+        "peak_rss_kib": {
+          "n": 0,
+          "median": null
+        },
+        "wall_runtime_s": {
+          "n": 1,
+          "median": 44.798567706999165
+        }
+      }
+    }
+  },
+  "pairs": {
+    "l0-0": {
+      "fixed": {
+        "success": false,
+        "elapsed_sim_s": 90.192,
+        "actual_travel_m": 8.987348327656433,
+        "termination": "simulation_time_budget"
+      },
+      "nearest": {
+        "success": false,
+        "elapsed_sim_s": 63.64,
+        "actual_travel_m": 1.078773685963315,
+        "termination": "viewpoint_budget"
+      },
+      "nbv": {
+        "success": true,
+        "elapsed_sim_s": 39.968,
+        "actual_travel_m": 4.990762294562411,
+        "termination": "target_confirmed"
+      }
+    },
+    "l2-1": {
+      "nearest": {
+        "success": false,
+        "elapsed_sim_s": 63.64,
+        "actual_travel_m": 1.0777453718805938,
+        "termination": "viewpoint_budget"
+      },
+      "nbv": {
+        "success": false,
+        "elapsed_sim_s": 90.222,
+        "actual_travel_m": 6.008255633978241,
+        "termination": "simulation_time_budget"
+      },
+      "fixed": {
+        "success": false,
+        "elapsed_sim_s": 44.368,
+        "actual_travel_m": 6.94509957664763,
+        "termination": "no_reachable_view"
+      }
+    }
+  },
+  "paired_success": {
+    "fixed versus nearest": {
+      "pairs": 2,
+      "left_only": 0,
+      "right_only": 0
+    },
+    "fixed versus nbv": {
+      "pairs": 2,
+      "left_only": 0,
+      "right_only": 1
+    },
+    "nearest versus nbv": {
+      "pairs": 2,
+      "left_only": 0,
+      "right_only": 1
+    }
+  },
+  "incomplete": 0
+}

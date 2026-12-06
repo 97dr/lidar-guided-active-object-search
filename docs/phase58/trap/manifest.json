@@ -1,0 +1,14 @@
+{
+  "cases": [
+    [
+      "b14-trap",
+      "none",
+      "b14-trap",
+      0,
+      58
+    ]
+  ],
+  "deadline": 35.0,
+  "attempts": 4,
+  "legacy": false
+}
