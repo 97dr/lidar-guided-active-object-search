@@ -2,9 +2,16 @@
 
 A simulated indoor rover uses live 2D LiDAR, a known floor plan, and a probability distribution over possible target locations to decide where to look next. The task is to find a marked remote control in a furnished apartment with clutter absent from the robot’s maps. The engineering question is how a new scan changes the next viewpoint or the route to it while the robot is already moving.
 
-**Demo video:** Edited presentation video to be added by the project owner.
+## Project Demo
 
-![RViz after autonomous target confirmation](docs/autonomous-demo/rviz-477/rviz.jpg)
+Autonomous object search in a 140 m² residential environment with randomized obstacles, LiDAR-guided path replanning, and RGB-D target confirmation.
+
+**Demo video (82 seconds):**
+
+
+https://github.com/user-attachments/assets/fc8461eb-a59d-41df-a3d6-414eca37530b
+
+
 
 ## What the system does
 
